@@ -6,7 +6,7 @@ reihenfolge: 10
 parent: "schulen"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-11-27
 sidebar:
   label: "Unterricht & Aktionen"
 quelle:
@@ -14,8 +14,14 @@ quelle:
   alterPfad: "/unterricht&aktionen"
 ---
 
-:::note
-[**Direkt zur Datenbank**](https://airtable.com/appzz4NSGtT187oNS/shrKqRGJtxsGPGw8B?iqmu6%3Aview=plaVbZnSIdQWFtgnt)
-:::
+Über 60 erprobte Bausteine für Unterricht, Aktionen und Elternarbeit rund um den Schulweg – jeweils mit Ablauf, Material, Aufwand und Dauer. Du kannst sie nach Klassenstufe, Handlungsfeld, Aufwand und Dauer filtern.
 
-[https://airtable.com/appzz4NSGtT187oNS/shrKqRGJtxsGPGw8B](https://airtable.com/appzz4NSGtT187oNS/shrKqRGJtxsGPGw8B)
+→ **[Zum Bausteine-Katalog](/bausteine/)**
+
+Schnelle Einstiege:
+
+- [Wenig Aufwand für Klasse 1–2](/bausteine/?stufe=1-2&aufwand=1)
+- [Bausteine für die Elternarbeit](/bausteine/?feld=Elternarbeit)
+- [Bausteine für Klasse 3–4 rund um Verkehrssicherheit](/bausteine/?stufe=3-4&feld=Verkehrssicherheit)
+
+Wenige Aktionen, die im Alltag wirken, bringen mehr als viele einzelne Projekte. Plane sie im Schulteam und halte sie im Schulweg-Kompass fest.

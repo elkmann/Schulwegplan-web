@@ -6,7 +6,7 @@ reihenfolge: 30
 parent: "schulen/leitfaden-weiterfuehrende-schulen"
 zugang: offen
 tags: []
-aktualisiert: 2026-03-03
+aktualisiert: 2026-11-27
 sidebar:
   label: "3 · Maßnahmenplanung"
 quelle:
@@ -55,14 +55,14 @@ Die Einbindung der Schulgemeinschaft in die Auswahl der Maßnahmen sichert die s
   Maßnahmen mit hoher Wirkung und geringem Aufwand ("Quick Wins") sollten sofort kommuniziert werden, um die Motivation im Prozess hochzuhalten.
 - Einbindung lokaler Behörden:
   Die Vorstellung der priorisierten Maßnahmen gegenüber der Stadtverwaltung ist essenziell, um die rechtliche Machbarkeit (StVO) und die Finanzierung (Fördermittel) zu klären.
-#### Implementierung (Checkliste für Notion)
+#### Checkliste
 
 - [ ] **Maßnahmen-Brainstorming:** Erfassung aller Ideen basierend auf den Mängeln aus Phase 1.
 - [ ] **Priorisierung:** Auswahl von 3-5 Kernmaßnahmen für das kommende Schuljahr.
 - [ ] **Zuständigkeiten klären:** Festlegung, wer für die Umsetzung (Schule, Stadt, Polizei, Eltern) verantwortlich ist.
 - [ ] **Zeitplan erstellen:** Definition von Meilensteinen für die Realisierung.
 - [ ] **Finanzierungsplan:** Prüfung von Budgets (Schulbudget, Fördervereine, kommunale Mittel).
-> Sichtbarkeit erzeugen: Die geplanten Maßnahmen sollten über die Schul-Website oder einen "Mobilitäts-News-Ticker" in Notion veröffentlicht werden. Dies schafft Transparenz und bindet die gesamte Elternschaft frühzeitig ein.
+> Sichtbarkeit erzeugen: Die geplanten Maßnahmen sollten über die Schul-Website oder einen „Mobilitäts-News-Ticker“ veröffentlicht werden. Dies schafft Transparenz und bindet die gesamte Elternschaft frühzeitig ein.
 
 ---
 

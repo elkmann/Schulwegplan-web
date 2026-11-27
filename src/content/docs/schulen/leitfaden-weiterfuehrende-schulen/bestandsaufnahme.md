@@ -6,7 +6,7 @@ reihenfolge: 20
 parent: "schulen/leitfaden-weiterfuehrende-schulen"
 zugang: offen
 tags: []
-aktualisiert: 2026-03-03
+aktualisiert: 2026-11-27
 sidebar:
   label: "2 · Bestandsaufnahme"
 quelle:
@@ -41,7 +41,7 @@ Die Schule kann verschiedene Bausteine kombinieren, um ein umfassendes Bild zu e
 |   |   |   |
 | --- | --- | --- |
 | **Methode** | **Durchführung** | **Nutzen** |
-| **Mobilitätsbefragung** | Online- oder Paper-Survey unter Schüler:innen und Eltern. | Ermittlung des Modal Split und der Gründe für die Verkehrsmittelwahl (z.B. Zeitgewinn vs. Angst)8888.+2 |
+| **Verkehrsmittel-Erhebung** | Handzeichenabfrage in den Klassen an mehreren Tagen einer Woche, ergänzt durch Zählungen an Fahrradständern und Haltestellen. | Ermittlung des Modal Split, also der beiden Kennzahlen aktiver Anteil und Elterntaxi-Quote. Gründe für die Verkehrsmittelwahl kommen über Schüler:innenvertretung und Klassenrat. |
 | **Partizipativer Schulwegcheck** | Begehung/Befahrung der Hauptrouten durch das Schulteam. | Identifikation von Hindernissen wie fehlenden Querungshilfen oder zu schmalen Gehwegen9999.+3 |
 | **Erreichbarkeitsanalyse** | Kartierung der Einzugsbereiche (z.B. "Wer wohnt im 15-Minuten-Radius zu Fuß/Rad?"). | Aufzeigen von Potenzialen für den Umstieg vom Auto auf aktive Mobilität10101010.+2 |
 | **Unfalldatenanalyse** | Auswertung der Unfallatlas-Daten in Kooperation mit der Polizei. | Identifikation von realen Gefahrenschwerpunkten im Umfeld11111111.+2 |
@@ -53,14 +53,14 @@ Um Jugendliche aktiv einzubinden, empfiehlt sich ein interaktiver Workshop zur B
 - **Methode:** Stationenlernen oder geführte "Streifzüge".
 - **Experten-Tipp zur Moderation:** Die Nutzung digitaler Tools wie Mapping-Apps ermöglicht es Schüler:innen, Problemstellen direkt vor Ort zu fotografieren und mit Geodaten in einer digitalen Karte zu markieren. Dies erhöht die Motivation und liefert präzise Daten für die Stadtverwaltung.
 - **Einbindung lokaler Behörden:** Die Einladung der Verkehrssicherheitsberatung der Polizei zum Schulwegcheck ist empfehlenswert. Der direkte Austausch vor Ort schafft Verständnis für beide Seiten (planerische Zwänge vs. Erleben der Jugendlichen).
-#### Implementierung (Checkliste für Notion)
+#### Checkliste
 
 - [ ] **Methoden-Mix festlegen:** Festlegung der wichtigsten Analysen für den jeweiligen Standort (z.B. Fokus auf Elterntaxis oder Radwege).
-- [ ] **Befragung starten:** Durchführung einer schulinternen Umfrage zur Verkehrsmittelwahl.
-- [ ] **Schulwegcheck terminieren:** Begehung mit Schüler:innen, Eltern und Polizei organisieren.
+- [ ] **Erhebung durchführen:** Handzeichenabfrage zur Verkehrsmittelwahl in allen Klassen, dazu Zählungen am Fahrradständer.
+- [ ] **Schulwegcheck terminieren:** Begehung mit Schulteam, Polizei, Elternvertretung und Vertreter:innen der Schüler:innen organisieren. Jugendliche können anders als Grundschulkinder gut am Schulwegcheck teilnehmen.
 - [ ] **Infrastruktur-Check:** Inventur der vorhandenen Anlagen (Anzahl und Zustand der Radständer, Beleuchtung).
 - [ ] **Datenaufbereitung:** Ergebnisse visuell darstellen (z.B. Heatmap der Problemstellen), um sie in Phase 2 zur Maßnahmenplanung zu nutzen.
-> Ressourcen nutzen: Viele Kommunen bieten bereits Vorlagen für Mobilitätsbefragungen an. Anfragen beim lokalen Straßenverkehrsamt nach vorhandenen Daten oder Analyse-Tools können Doppelarbeit vermeiden.
+> Ressourcen nutzen: Viele Daten liegen schon vor, etwa Unfalldaten der Polizei, Fahrgastzahlen der Verkehrsbetriebe oder Ergebnisse früherer Schulwegchecks. Eine Anfrage beim Tandem in der Verwaltung vermeidet Doppelarbeit. Auf breite Eltern- und Schülerbefragungen wird bewusst verzichtet: Sie zeigen überall ähnliche Muster und wecken Erwartungen, die sich nicht erfüllen lassen.
 
 ---
 

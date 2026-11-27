@@ -20,7 +20,7 @@ const { b } = Astro.props as { b: Baustein };
 // - einfache Zeilenumbrüche bleiben erhalten (breaks), Airtable trennt Abschnitte oft nur so
 const md = (b.beschreibung ?? '')
 	.replace(/^(#{1,5}) /gm, '#$1 ')
-	.replace(/\[([^\]]*)\]\((?!https?:\/\/|mailto:)[^)]*\)/g, '$1')
+	.replace(/\[([^\]]*)\]\((?!https?:\/\/|mailto:|\/)[^)]*\)/g, '$1')
 	.replace(/\S*\]\(file-service:\/\/[^)]*\)/g, '') // kaputte Airtable-Dateiverweise ohne „[“
 	.replace(/­/g, '');
 const html = b.beschreibung ? await marked.parse(md, { breaks: true }) : '';

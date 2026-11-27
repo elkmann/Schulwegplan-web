@@ -6,7 +6,7 @@ reihenfolge: 30
 parent: "kommunen"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-11-27
 sidebar:
   label: "Kommunikation"
 quelle:
@@ -38,9 +38,7 @@ Kommunikation entscheidet, ob das Mobilitätsmanagement **wirksam wird** (oder i
 - **Schüler:innen:** Beteiligung, Spaß/Kompetenz, Peer-Logik
 - **Schule (Schulleitung/Lehrkräfte):** Entlastung, fertige Materialien, klare Abläufe
 - **Politik/Verwaltung/Polizei/ÖPNV:** kompakte Entscheidungs- & Umsetzungsinfos, klare Zuständigkeiten
-Die Rollen/Personas sind gebündelt hier: [Rollen und Akteursstruktur](/kommunen/rollen/). Die operative Ausarbeitung je Anlass steht in der Komminaktionsmatrix.
-
-[https://airtable.com/appWWOO3SdKWu8oVO/shrYO2qOQaJkmEN8l](https://airtable.com/appWWOO3SdKWu8oVO/shrYO2qOQaJkmEN8l)
+Die Rollen/Personas sind gebündelt hier: [Rollen und Akteursstruktur](/kommunen/rollen/). Die Ausarbeitung je Anlass steht in der [Kommunikationsmatrix](/kommunen/kommunikation/matrix/).
 
 ### 3) Strategie-Bausteine
 
@@ -48,8 +46,7 @@ Die Rollen/Personas sind gebündelt hier: [Rollen und Akteursstruktur](/kommunen
 - **Transparenz** über Zeitplan, Zuständigkeiten, nächste Schritte
 - **Schulwegplan** als zentrales Kommunikationsinstrument
 - **Kontinuierliche Ansprache** über das Schuljahr (nicht nur Elternbrief)
-- **Feedback & Rückkopplung** (Meldestellen, Workshops, Umfragen)
-[https://airtable.com/appzjbq0dG8NagThc/shrxsLPQk5Z8xJtGu](https://airtable.com/appzjbq0dG8NagThc/shrxsLPQk5Z8xJtGu)
+- **Feedback & Rückkopplung** über Schulteam, Steuerungsgruppe, Planungswerkstatt und Meldewege des Tandems, nicht über breite Befragungen
 
 ### 4) Jahresrhythmus Schule
 
@@ -65,6 +62,6 @@ Die Rollen/Personas sind gebündelt hier: [Rollen und Akteursstruktur](/kommunen
 ### 6) Schnittstellen
 
 - **Kitas:** früh informieren (0. Elternabend), Schulumfeld gemeinsam erkunden
-- **Nachbarschulen:** früh einbinden (Befragung, Abstimmung, Maßnahmen)
+- **Nachbarschulen:** früh einbinden (Abstimmung, gemeinsame Maßnahmen im Umfeld)
 
 ![Link: Akteure und ihre Rollen](/medien/kommunen/kommunikation/01-ai-edited-image.webp)

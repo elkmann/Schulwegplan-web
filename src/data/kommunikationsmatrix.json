@@ -1,0 +1,704 @@
+[
+	{
+		"slug": "matrix_km20",
+		"name": "Ämterübergreifende Steuerungsgruppe einrichten",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "1 – Analyse & Bestandsaufnahme",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Kommunale Verwaltung"
+		],
+		"kernbotschaft": "„Wir bündeln unsere Kräfte – damit Maßnahmen nicht an Zuständigkeitsgrenzen scheitern.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Auftakttermin; Geschäftsordnung, Turnus, Protokollstruktur.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Wir bündeln unsere Kräfte – damit Maßnahmen nicht an Zuständigkeitsgrenzen scheitern.“",
+			"check": "Wirkungsziel erreicht? Steuerungsgruppe tagt regelmäßig und entscheidet zügig.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km01",
+		"name": "Einbindung Polizei in Schulwegplanung",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "1 – Analyse & Bestandsaufnahme",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Polizei"
+		],
+		"kernbotschaft": "„Ihre Expertise zu Gefahrenstellen ist für uns unverzichtbar – deshalb binden wir Sie von Anfang an ein.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Persönliches Erstgespräch zu Projektbeginn; klare Rollen und feste Ansprechperson in der Verwaltung.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Ihre Expertise zu Gefahrenstellen ist für uns unverzichtbar – deshalb binden wir Sie von Anfang an ein.“",
+			"check": "Wirkungsziel erreicht? Polizei bringt Gefahrenstellen-Expertise aktiv ein und unterstützt die Schulwegbewertung.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km18",
+		"name": "Einbindung Unfallkasse – Materialien und Förderung",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "1 – Analyse & Bestandsaufnahme",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Unfallkasse"
+		],
+		"kernbotschaft": "„Ihr Präventionswissen ist ein Schlüssel für sichere Schulwege.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Erstgespräch; klare Darstellung der erwünschten Unterstützung.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Ihr Präventionswissen ist ein Schlüssel für sichere Schulwege.“",
+			"check": "Wirkungsziel erreicht? Unfallkasse wird fester Projektpartner.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km29",
+		"name": "Erstgespräch Schulleitung – Projektvorstellung",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "1 – Analyse & Bestandsaufnahme",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Schulleitung"
+		],
+		"kernbotschaft": "„Sie sind nicht allein.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Persönliches Gespräch; Erfolgsbeispiele anderer Schulen.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Sie sind nicht allein.“",
+			"check": "Wirkungsziel erreicht? Schulleitung stimmt zu und benennt eine Ansprechperson.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km28",
+		"name": "Schüler:innen-Beteiligung Schulwegplanung (weiterführende Schule)",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "1 – Analyse & Bestandsaufnahme",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Schüler:innen"
+		],
+		"kernbotschaft": "„Du bist Expert:in für deinen Schulweg.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Workshop oder digitale Befragung; SV und Klassenrat als Multiplikatoren.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Du bist Expert:in für deinen Schulweg.“",
+			"check": "Wirkungsziel erreicht? Schüler:innen erleben echte Beteiligung und sehen, dass Vorschläge aufgegriffen werden.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km23",
+		"name": "Startgespräch Schulleitung – SMM als Gewinn vorstellen",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "1 – Analyse & Bestandsaufnahme",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Schulleitung"
+		],
+		"kernbotschaft": "„Wir machen das gemeinsam – und nehmen Ihnen die Hauptlast ab.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Persönliches Gespräch; Konzeptpapier und Beispielberichte.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Wir machen das gemeinsam – und nehmen Ihnen die Hauptlast ab.“",
+			"check": "Wirkungsziel erreicht? Schulleitung stimmt zu und benennt eine Ansprechperson.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km21",
+		"name": "Abstimmung Schülerverkehr mit Verkehrsbetrieben",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "2 – Konzeptentwicklung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Verkehrsbetriebe"
+		],
+		"kernbotschaft": "„Wir liefern Ihnen konkrete Daten zu Schülerströmen.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Regelmäßiger Abstimmungstermin; Daten aus Schülerbefragung.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Wir liefern Ihnen konkrete Daten zu Schülerströmen.“",
+			"check": "Wirkungsziel erreicht? Fahrpläne und Haltestellen werden an Bedarfe angepasst.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km31",
+		"name": "Kommunikationskonzept-Workshop für Mobilitätsmanager:innen",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "2 – Konzeptentwicklung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Kommunales Mobilitätsmanagement"
+		],
+		"kernbotschaft": "„Nach diesem Workshop haben Sie einen Kommunikationsplan, der funktioniert.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Workshop mit Gruppenarbeit; Kommunikationsmatrix als Arbeitsinstrument.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Nach diesem Workshop haben Sie einen Kommunikationsplan, der funktioniert.“",
+			"check": "Wirkungsziel erreicht? Individueller Kommunikationsplan liegt vor.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km02",
+		"name": "Sachstandsbericht im Fachausschuss – Projektstart",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "2 – Konzeptentwicklung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Politik"
+		],
+		"kernbotschaft": "„Mit SMM investieren wir in die Sicherheit und Selbstständigkeit unserer Kinder.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Fachausschuss; kompakte Beschlussvorlage (max. 2 Seiten) mit Visualisierungen.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Mit SMM investieren wir in die Sicherheit und Selbstständigkeit unserer Kinder.“",
+			"check": "Wirkungsziel erreicht? Ratsmitglieder unterstützen den Grundsatzbeschluss und stellen Ressourcen bereit.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km11",
+		"name": "Zwischenpräsentation – Ergebnisse und Maßnahmen vorstellen",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "2 – Konzeptentwicklung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Schulleitung"
+		],
+		"kernbotschaft": "„Ihre Mitwirkung hat konkrete Ergebnisse gebracht.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Zwischenpräsentation als Meilenstein; Ergebnisbericht und Maßnahmenübersicht.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Ihre Mitwirkung hat konkrete Ergebnisse gebracht.“",
+			"check": "Wirkungsziel erreicht? Schulleitung trägt die Maßnahmen mit und kommuniziert sie aktiv.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km07",
+		"name": "Fachausschuss – SMM als kommunale Strategie vorstellen",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "3 – Beschlussfassung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Politik"
+		],
+		"kernbotschaft": "„Mit SMM erreichen wir Verkehrssicherheit und gesunde Kinder – sichtbar und messbar.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Fachausschuss; Beschlussvorlage mit Kosten-Nutzen-Übersicht.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Mit SMM erreichen wir Verkehrssicherheit und gesunde Kinder – sichtbar und messbar.“",
+			"check": "Wirkungsziel erreicht? Ausschuss empfiehlt dem Rat einen Grundsatzbeschluss.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km09",
+		"name": "Grundsatzbeschluss schulisches Mobilitätsmanagement",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "3 – Beschlussfassung",
+		"geltung": "allgemein",
+		"absender": "Politik",
+		"zielgruppen": [
+			"Politik"
+		],
+		"kernbotschaft": "„Alle Schulkinder verdienen sichere und eigenständige Schulwege – wir schaffen die Rahmenbedingungen.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Ratssitzung; Vorstellung durch Bürgermeister:in/Dezernat; Pressemitteilung vorbereitet.",
+			"do": "Botschaft senden (Absender: Politik): „Alle Schulkinder verdienen sichere und eigenständige Schulwege – wir schaffen die Rahmenbedingungen.“",
+			"check": "Wirkungsziel erreicht? Rat fasst verbindlichen Grundsatzbeschluss mit Ressourcenzusage.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km13",
+		"name": "Schulkonferenz – Verankerung im Schulprogramm",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "3 – Beschlussfassung",
+		"geltung": "allgemein",
+		"absender": "Schulleitung",
+		"zielgruppen": [
+			"Schulleitung"
+		],
+		"kernbotschaft": "„Als Schulgemeinschaft zeigen wir: Sichere, eigenständige Schulwege sind uns wichtig.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Schulkonferenz; Beschlussvorlage und Präsentation von der Verwaltung vorbereitet.",
+			"do": "Botschaft senden (Absender: Schulleitung): „Als Schulgemeinschaft zeigen wir: Sichere, eigenständige Schulwege sind uns wichtig.“",
+			"check": "Wirkungsziel erreicht? Schulkonferenz nimmt SMM ins Schulprogramm auf.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km22",
+		"name": "Schulkonferenzbeschluss vorbereiten",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "3 – Beschlussfassung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Schulleitung"
+		],
+		"kernbotschaft": "„Wir geben sicheren Schulwegen den Stellenwert, den sie verdienen.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Aufbereitete Präsentation und Beschlussvorlage liegen vor.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Wir geben sicheren Schulwegen den Stellenwert, den sie verdienen.“",
+			"check": "Wirkungsziel erreicht? Schulkonferenz verankert eigenständige Mobilität im Schulprogramm.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km27",
+		"name": "0. Elternabend vor Einschulung – Schulweg als Chance",
+		"zeitpunkt": "Vor Einschulung / Schulwechsel",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Schulleitung",
+		"zielgruppen": [
+			"Eltern"
+		],
+		"kernbotschaft": "„Ihr Kind kann das!“",
+		"pdca": {
+			"plan": "Rahmen schaffen: 0. Elternabend in Schule oder Kita; Schulwegplan und Trainingsanleitung.",
+			"do": "Botschaft senden (Absender: Schulleitung): „Ihr Kind kann das!“",
+			"check": "Wirkungsziel erreicht? Eltern üben in den Sommerferien und planen von Anfang an den eigenständigen Schulweg.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km38",
+		"name": "Anwohner:innen-Information vor Maßnahmenumsetzung",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Anwohner:innen"
+		],
+		"kernbotschaft": "„So sieht der Plan aus – sicherer Schulweg und mehr Lebensqualität im Quartier.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Infoveranstaltung oder persönliches Anschreiben; Vorher-Nachher-Visualisierungen.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „So sieht der Plan aus – sicherer Schulweg und mehr Lebensqualität im Quartier.“",
+			"check": "Wirkungsziel erreicht? Anwohner:innen akzeptieren und unterstützen die Maßnahmen.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km19",
+		"name": "Elternbrief Schuljahresbeginn – eigenständige Schulwege",
+		"zeitpunkt": "Schuljahresbeginn",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Schulleitung",
+		"zielgruppen": [
+			"Eltern"
+		],
+		"kernbotschaft": "„Schon 7 von 10 Familien an unserer Schule sind zu Fuß unterwegs. Kommen Sie dazu!“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Schuljahresbeginn als Neustart; Schulwegplan und Materialien verfügbar.",
+			"do": "Botschaft senden (Absender: Schulleitung): „Schon 7 von 10 Familien an unserer Schule sind zu Fuß unterwegs. Kommen Sie dazu!“",
+			"check": "Wirkungsziel erreicht? Eltern nehmen den eigenständigen Schulweg als Normalfall wahr.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km15",
+		"name": "Frühjahr – Radfahrtraining und Radfahrprüfung begleiten",
+		"zeitpunkt": "Frühjahr – Radfahren & Aktionen",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Polizei",
+		"zielgruppen": [
+			"Eltern"
+		],
+		"kernbotschaft": "„Radfahren lernen heißt Freiheit gewinnen.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Radfahrausbildung Kl. 3/4; Polizei führt Prüfung durch.",
+			"do": "Botschaft senden (Absender: Polizei): „Radfahren lernen heißt Freiheit gewinnen.“",
+			"check": "Wirkungsziel erreicht? Eltern üben aktiv und lassen das Kind nach der Prüfung eigenständig fahren.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km26",
+		"name": "Gemeinsame Schulwegbegehung mit Polizei und Eltern",
+		"zeitpunkt": "Vor Einschulung / Schulwechsel",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Polizei",
+		"zielgruppen": [
+			"Polizei"
+		],
+		"kernbotschaft": "„Gemeinsam mit der Polizei zeigen wir Ihnen, warum der Schulweg sicher ist.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Begehungstermin organisiert, Eltern eingeladen, Schulwegplan als Grundlage.",
+			"do": "Botschaft senden (Absender: Polizei): „Gemeinsam mit der Polizei zeigen wir Ihnen, warum der Schulweg sicher ist.“",
+			"check": "Wirkungsziel erreicht? Eltern gewinnen durch die Autorität der Polizei Vertrauen.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km24",
+		"name": "Herbstbrief – sicher sichtbar in der dunklen Jahreszeit",
+		"zeitpunkt": "Herbst – Sichtbarkeit & Dunkelheit",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Schulleitung",
+		"zielgruppen": [
+			"Eltern"
+		],
+		"kernbotschaft": "„Gesehen werden – sicher ankommen.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Zeitumstellung als Anlass; Reflektoren als Give-away.",
+			"do": "Botschaft senden (Absender: Schulleitung): „Gesehen werden – sicher ankommen.“",
+			"check": "Wirkungsziel erreicht? Der eigenständige Schulweg wird auch im Herbst fortgesetzt.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km35",
+		"name": "Interkommunaler Erfahrungsaustausch",
+		"zeitpunkt": "Kontinuierlich",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Kommunales Mobilitätsmanagement"
+		],
+		"kernbotschaft": "„Im Netzwerk lernen Sie von Kommunen, die ähnliche Wege gehen.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Netzwerktreffen (z. B. Zukunftsnetz Mobilität NRW); Materialplattform.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Im Netzwerk lernen Sie von Kommunen, die ähnliche Wege gehen.“",
+			"check": "Wirkungsziel erreicht? Erprobte Werkzeuge werden genutzt und weitergegeben.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km10",
+		"name": "Kollegiale Fortbildung Mobilitätsbildung",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Lehrkräfte / mobilitätsbeauftragte Lehrkraft"
+		],
+		"kernbotschaft": "„Konkrete Ideen, die Sie morgen im Unterricht einsetzen können.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Pädagogischer Tag oder Fachkonferenz; externe Expert:innen unterstützen.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Konkrete Ideen, die Sie morgen im Unterricht einsetzen können.“",
+			"check": "Wirkungsziel erreicht? Lehrkraft wird Ansprechperson für Mobilität im Kollegium.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km03",
+		"name": "Sachstandsbericht – regelmäßige Information über Fortschritte",
+		"zeitpunkt": "Kontinuierlich",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Politik"
+		],
+		"kernbotschaft": "„Das Programm läuft – hier sehen Sie, was erreicht wurde und was als Nächstes kommt.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Regelmäßiger TOP im Fachausschuss; Fortschrittsbericht mit Kennzahlen.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Das Programm läuft – hier sehen Sie, was erreicht wurde und was als Nächstes kommt.“",
+			"check": "Wirkungsziel erreicht? Politik bestätigt die Richtung und stellt bei Bedarf Ressourcen bereit.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km30",
+		"name": "Sachstandsbericht an beteiligte Ämter",
+		"zeitpunkt": "Kontinuierlich",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Kommunale Verwaltung"
+		],
+		"kernbotschaft": "„Hier sehen Sie, was Ihre Arbeit bereits bewirkt hat.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Steuerungsgruppen-Sitzung; kompakter Sachstandsbericht.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Hier sehen Sie, was Ihre Arbeit bereits bewirkt hat.“",
+			"check": "Wirkungsziel erreicht? Ämter setzen Aufgaben termingerecht um.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km12",
+		"name": "Schuljahresbeginn Klasse 1 – Schulweggemeinschaften starten",
+		"zeitpunkt": "Schuljahresbeginn",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Schulleitung",
+		"zielgruppen": [
+			"Eltern"
+		],
+		"kernbotschaft": "„Gemeinsam zur Schule – Ihr Kind gewinnt Freundschaften, Sie gewinnen Zeit.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Klassenpflegschaft als Vernetzungsort; Kontaktliste oder Matching-Tool.",
+			"do": "Botschaft senden (Absender: Schulleitung): „Gemeinsam zur Schule – Ihr Kind gewinnt Freundschaften, Sie gewinnen Zeit.“",
+			"check": "Wirkungsziel erreicht? Mindestens 3 Schulweggemeinschaften pro Jahrgang in den ersten Schulwochen.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km16",
+		"name": "Schulwechsel Klasse 4→5 – neue Wege eigenständig entdecken",
+		"zeitpunkt": "Vor Einschulung / Schulwechsel",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Schulleitung",
+		"zielgruppen": [
+			"Eltern"
+		],
+		"kernbotschaft": "„Neuer Schulweg, neue Freiheit!“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Infoabend der weiterführenden Schule; Schulwegplan, ÖPNV-Infos, Schnuppertage.",
+			"do": "Botschaft senden (Absender: Schulleitung): „Neuer Schulweg, neue Freiheit!“",
+			"check": "Wirkungsziel erreicht? Eltern verzichten von Anfang an auf regelmäßiges Fahren.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km08",
+		"name": "Schulwegplan-Übergabe vor Einschulung (Grundschule)",
+		"zeitpunkt": "Vor Einschulung / Schulwechsel",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Schulleitung",
+		"zielgruppen": [
+			"Eltern"
+		],
+		"kernbotschaft": "„Ihr Kind kann das! Mit dem Schulwegplan üben Sie gemeinsam den sichersten Weg.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Schulwegplan liegt vor; 0. Elternabend oder Kita-Infoabend als Anlass.",
+			"do": "Botschaft senden (Absender: Schulleitung): „Ihr Kind kann das! Mit dem Schulwegplan üben Sie gemeinsam den sichersten Weg.“",
+			"check": "Wirkungsziel erreicht? Eltern üben den Weg vor der Einschulung und entscheiden sich ab Tag 1 für den eigenständigen Schulweg.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km32",
+		"name": "Schulwegtraining mit der Klasse (Grundschule)",
+		"zeitpunkt": "Schuljahresbeginn",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Lehrkräfte / mobilitätsbeauftragte Lehrkraft",
+		"zielgruppen": [
+			"Schüler:innen"
+		],
+		"kernbotschaft": "„Nach dem Training bist du ein echter Schulweg-Profi!“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Training organisiert; Polizei und Lehrkraft begleiten.",
+			"do": "Botschaft senden (Absender: Lehrkräfte / mobilitätsbeauftragte Lehrkraft): „Nach dem Training bist du ein echter Schulweg-Profi!“",
+			"check": "Wirkungsziel erreicht? Kinder fühlen sich sicher und erzählen zu Hause davon.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km39",
+		"name": "Sichtbarkeitsaktion Herbst (Grundschule)",
+		"zeitpunkt": "Herbst – Sichtbarkeit & Dunkelheit",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Lehrkräfte / mobilitätsbeauftragte Lehrkraft",
+		"zielgruppen": [
+			"Eltern"
+		],
+		"kernbotschaft": "„Sichtbar unterwegs – auch im Herbst!“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Zeitumstellung; Material über Unfallkasse oder Schule.",
+			"do": "Botschaft senden (Absender: Lehrkräfte / mobilitätsbeauftragte Lehrkraft): „Sichtbar unterwegs – auch im Herbst!“",
+			"check": "Wirkungsziel erreicht? Eltern rüsten ihr Kind aus und behalten den eigenständigen Weg bei.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km05",
+		"name": "Verbesserungen im Schülerverkehr kommunizieren",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Verkehrsbetriebe",
+		"zielgruppen": [
+			"Verkehrsbetriebe"
+		],
+		"kernbotschaft": "„Ab sofort fährt der Bus häufiger und hält näher an der Schule.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Verbesserungen umgesetzt; gemeinsame Pressemitteilung mit Kommune vorbereitet.",
+			"do": "Botschaft senden (Absender: Verkehrsbetriebe): „Ab sofort fährt der Bus häufiger und hält näher an der Schule.“",
+			"check": "Wirkungsziel erreicht? Eltern und Schüler:innen nehmen Verbesserungen wahr und nutzen den ÖPNV häufiger.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km17",
+		"name": "Verkehrszähmer-Programm in der Klasse (Grundschule)",
+		"zeitpunkt": "Kontinuierlich",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Lehrkräfte / mobilitätsbeauftragte Lehrkraft",
+		"zielgruppen": [
+			"Schüler:innen"
+		],
+		"kernbotschaft": "„Jeder Schulweg zu Fuß zählt!“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Programm eingerichtet, Stempelkarten verteilt, Klasse macht gemeinsam mit.",
+			"do": "Botschaft senden (Absender: Lehrkräfte / mobilitätsbeauftragte Lehrkraft): „Jeder Schulweg zu Fuß zählt!“",
+			"check": "Wirkungsziel erreicht? Kinder gehen motiviert zu Fuß und übertragen die Begeisterung auf ihre Familien.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km14",
+		"name": "Vorstellung Unterrichtsmaterialien Mobilitätsbildung",
+		"zeitpunkt": "Schuljahresbeginn",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Schulleitung",
+		"zielgruppen": [
+			"Lehrkräfte / mobilitätsbeauftragte Lehrkraft"
+		],
+		"kernbotschaft": "„Mobilitätsbildung macht Ihren Unterricht lebendig – mit fertigen Materialien.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Lehrerkonferenz; Materialpaket sofort einsetzbar; Schulleitung unterstützt.",
+			"do": "Botschaft senden (Absender: Schulleitung): „Mobilitätsbildung macht Ihren Unterricht lebendig – mit fertigen Materialien.“",
+			"check": "Wirkungsziel erreicht? Lehrkraft plant die erste Unterrichtseinheit zum Schulweg.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km36",
+		"name": "Zu-Fuß-zur-Schule-Tag – Erfolge feiern",
+		"zeitpunkt": "Schuljahresbeginn",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Lehrkräfte / mobilitätsbeauftragte Lehrkraft",
+		"zielgruppen": [
+			"Eltern"
+		],
+		"kernbotschaft": "„Ihr Kind war dabei! Gemeinsam machen wir den Schulweg zum Erlebnis.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Aktionstag im September; Stempelaktion parallel.",
+			"do": "Botschaft senden (Absender: Lehrkräfte / mobilitätsbeauftragte Lehrkraft): „Ihr Kind war dabei! Gemeinsam machen wir den Schulweg zum Erlebnis.“",
+			"check": "Wirkungsziel erreicht? Eltern behalten das Zu-Fuß-Gehen nach dem Aktionstag bei.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km25",
+		"name": "Zu-Fuß-zur-Schule-Tag organisieren",
+		"zeitpunkt": "Herbst – Sichtbarkeit & Dunkelheit",
+		"phase": "4 – Umsetzung",
+		"geltung": "allgemein",
+		"absender": "Schulleitung",
+		"zielgruppen": [
+			"Lehrkräfte / mobilitätsbeauftragte Lehrkraft"
+		],
+		"kernbotschaft": "„Ihre Schüler:innen erleben, wie viel Spaß eigenständige Mobilität macht.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Internationaler Aktionstag als fester Termin; Leitfaden und Materialpaket.",
+			"do": "Botschaft senden (Absender: Schulleitung): „Ihre Schüler:innen erleben, wie viel Spaß eigenständige Mobilität macht.“",
+			"check": "Wirkungsziel erreicht? Lehrkraft organisiert den Tag und teilt Erfahrungen im Kollegium.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km33",
+		"name": "Erfolge sichtbar machen – Bericht an Politik",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "5 – Evaluation & Verstetigung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Politik"
+		],
+		"kernbotschaft": "„Ihre Entscheidung wirkt – hier sind die Ergebnisse.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Evaluationsbericht; Vorher-Nachher-Visualisierung; Pressetermin.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Ihre Entscheidung wirkt – hier sind die Ergebnisse.“",
+			"check": "Wirkungsziel erreicht? Politik sichert die Fortsetzung.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km34",
+		"name": "Jahresauswertung – Wirksamkeit sichtbar machen",
+		"zeitpunkt": "Schuljahresende – Evaluation",
+		"phase": "5 – Evaluation & Verstetigung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Schulleitung"
+		],
+		"kernbotschaft": "„Es wirkt! Das ist Ihr Verdienst als Schulgemeinschaft.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Schuljahresende; Bericht mit Vorher-Nachher-Vergleich.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Es wirkt! Das ist Ihr Verdienst als Schulgemeinschaft.“",
+			"check": "Wirkungsziel erreicht? Schulleitung beschließt die Fortführung.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km04",
+		"name": "Pressetermin – Erfolge öffentlich feiern",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "5 – Evaluation & Verstetigung",
+		"geltung": "allgemein",
+		"absender": "Politik",
+		"zielgruppen": [
+			"Politik"
+		],
+		"kernbotschaft": "„Unsere Kommune investiert in sichere Schulwege – mehr Kinder kommen eigenständig zur Schule.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Abschluss einer Maßnahme oder Evaluationsergebnis als Anlass; Bürgermeister:in eingebunden.",
+			"do": "Botschaft senden (Absender: Politik): „Unsere Kommune investiert in sichere Schulwege – mehr Kinder kommen eigenständig zur Schule.“",
+			"check": "Wirkungsziel erreicht? Positive Medienresonanz sichert die Fortführung.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km06",
+		"name": "Rückmeldung an Anwohner:innen nach Umsetzung",
+		"zeitpunkt": "Anlassbezogen",
+		"phase": "5 – Evaluation & Verstetigung",
+		"geltung": "allgemein",
+		"absender": "Kommunales Mobilitätsmanagement",
+		"zielgruppen": [
+			"Anwohner:innen"
+		],
+		"kernbotschaft": "„Die Maßnahmen wirken. Danke für Ihre Geduld – sagen Sie uns, wenn noch etwas fehlt.“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Evaluationsergebnisse; Infoschreiben oder Quartiersrundgang.",
+			"do": "Botschaft senden (Absender: Kommunales Mobilitätsmanagement): „Die Maßnahmen wirken. Danke für Ihre Geduld – sagen Sie uns, wenn noch etwas fehlt.“",
+			"check": "Wirkungsziel erreicht? Anwohner:innen werden zu Verbündeten.",
+			"act": null
+		}
+	},
+	{
+		"slug": "matrix_km37",
+		"name": "Verkehrszähmer – Ergebnisse feiern",
+		"zeitpunkt": "Kontinuierlich",
+		"phase": "5 – Evaluation & Verstetigung",
+		"geltung": "allgemein",
+		"absender": "Schulleitung",
+		"zielgruppen": [
+			"Eltern"
+		],
+		"kernbotschaft": "„Gemeinsam geschafft – danke an alle Familien!“",
+		"pdca": {
+			"plan": "Rahmen schaffen: Ergebnisse aufbereitet; Schulversammlung oder Elternabend.",
+			"do": "Botschaft senden (Absender: Schulleitung): „Gemeinsam geschafft – danke an alle Familien!“",
+			"check": "Wirkungsziel erreicht? Eltern bleiben langfristig motiviert.",
+			"act": null
+		}
+	}
+]

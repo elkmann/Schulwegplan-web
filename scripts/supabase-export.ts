@@ -102,6 +102,18 @@ function handlungsfelder(roh: string | null): string[] {
 	return [...s];
 }
 
+/**
+ * Beschreibung für die Website aufbereiten:
+ * - erste Zeile entfernen, wenn sie nur den Titel als Überschrift wiederholt
+ * - interne Produktionsnotizen („Icon-Briefing …“) entfernen
+ */
+function bereinige(md: string | null): string | null {
+	if (!md) return md;
+	let t = md.replace(/^\s*#{1,3} [^\n]*\n/, '');
+	t = t.replace(/^\*\*Icon-Briefing[^\n]*\n?/gm, '');
+	return t.trim();
+}
+
 const aufwandStufe: Record<string, number> = { Niedrig: 1, Mittel: 2, Hoch: 3, 'Sehr hoch': 4 };
 
 /** Dauer lesbar machen und einer Filterkategorie zuordnen */
@@ -178,7 +190,7 @@ async function main() {
 			kurz: z.kurzbeschreibung?.trim() ?? '',
 			zugang: z.zugang,
 			// Geschützte Inhalte gehören nicht in die öffentliche Datei
-			beschreibung: offen ? (z.beschreibung ?? '') : null,
+			beschreibung: offen ? (bereinige(z.beschreibung) ?? '') : null,
 			material: offen ? (z.material ?? null) : null,
 			quelle: z.quelle_url ?? null,
 			schulstufe: z.schulstufe,
@@ -199,6 +211,44 @@ async function main() {
 	mkdirSync(dirname(ZIEL_JSON), { recursive: true });
 	writeFileSync(ZIEL_JSON, JSON.stringify(bausteine, null, '\t') + '\n');
 	console.log(`✓ src/data/bausteine.json (${bausteine.length} Bausteine, ${bilderNeu} Bilder neu geladen)`);
+
+	await exportiereMatrix();
+}
+
+/**
+ * Kommunikationsmatrix aus dem COM-B-Atlas (comb_massnahmen) → src/data/kommunikationsmatrix.json
+ * Matrix-Anlässe sind im Atlas an der Kurzbeschreibung „Kommunikationsanlass aus der Kommunikationsmatrix“ erkennbar.
+ */
+async function exportiereMatrix() {
+	const felder = [
+		'slug,name,zeitpunkt,prozessphase,geltung,wie,pdca_plan,pdca_do,pdca_check,pdca_act',
+		'absender:comb_akteure!federfuehrung_id(name)',
+		'comb_ansatz_massnahme(comb_ansatzpunkte(comb_akteure(name)))',
+	].join(',');
+	const url = `${URL_}/rest/v1/comb_massnahmen?select=${encodeURIComponent(felder)}&kurzbeschreibung=ilike.*Kommunikationsmatrix*&order=prozessphase.asc,name.asc`;
+	const res = await fetch(url, { headers: kopf });
+	if (!res.ok) throw new Error(`Supabase (Matrix) ${res.status}: ${await res.text()}`);
+	const zeilen: any[] = await res.json();
+	const anlaesse = zeilen.map((z) => {
+		const zielgruppen = [
+			...new Set<string>(
+				(z.comb_ansatz_massnahme ?? []).map((v: any) => v.comb_ansatzpunkte?.comb_akteure?.name).filter(Boolean),
+			),
+		].sort((a, b) => a.localeCompare(b, 'de'));
+		return {
+			slug: z.slug,
+			name: z.name,
+			zeitpunkt: z.zeitpunkt,
+			phase: z.prozessphase,
+			geltung: z.geltung,
+			absender: z.absender?.name ?? null,
+			zielgruppen,
+			kernbotschaft: (z.wie ?? '').replace(/^Kernbotschaft:\s*/, '').trim(),
+			pdca: { plan: z.pdca_plan, do: z.pdca_do, check: z.pdca_check, act: z.pdca_act },
+		};
+	});
+	writeFileSync(join(WURZEL, 'src/data/kommunikationsmatrix.json'), JSON.stringify(anlaesse, null, '\t') + '\n');
+	console.log(`✓ src/data/kommunikationsmatrix.json (${anlaesse.length} Kommunikationsanlässe aus dem COM-B-Atlas)`);
 }
 
 main().catch((e) => {

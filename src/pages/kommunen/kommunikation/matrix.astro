@@ -1,0 +1,138 @@
+---
+/**
+ * Kommunikationsmatrix /kommunen/kommunikation/matrix/
+ * Daten: COM-B-Atlas in Supabase (comb_massnahmen), exportiert von scripts/supabase-export.ts
+ * nach src/data/kommunikationsmatrix.json. Gepflegt wird ausschließlich im Atlas.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import anlaesse from '../../../data/kommunikationsmatrix.json';
+
+const phasen = [...new Set(anlaesse.map((a) => a.phase))].sort();
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-').replace(/^-|-$/g, '');
+const headings = phasen.map((p) => ({ depth: 2, slug: slug(p), text: p.replace(/^\d+ – /, '') }));
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Kommunikationsmatrix',
+		description: `${anlaesse.length} Kommunikationsanlässe im schulischen Mobilitätsmanagement – wer wann wem welche Botschaft sendet, geordnet nach Prozessphasen.`,
+		bereich: 'kommunen',
+	}}
+	headings={headings}
+>
+	<p>
+		Die Matrix ordnet {anlaesse.length} Kommunikationsanlässe den fünf Phasen des schulischen Mobilitätsmanagements zu. Zu jedem Anlass gehören Zielgruppe, Absender, Zeitpunkt und eine Kernbotschaft. Wie die Botschaften wirken, erklärt die Seite{' '}
+		<a href="/kommunen/kommunikation/verhaltenspsychologie/">Verhaltenspsychologische Grundlagen</a>; die Rollen der Beteiligten stehen unter <a href="/kommunen/rollen/">Rollen und Akteursstruktur</a>.
+	</p>
+
+	{
+		phasen.map((p) => (
+			<section>
+				<h2 id={slug(p)}>{p.replace(/^\d+ – /, '')}</h2>
+				<div class="liste not-content">
+					{anlaesse
+						.filter((a) => a.phase === p)
+						.map((a) => (
+							<article class="anlass">
+								<h3>{a.name}</h3>
+								<dl>
+									<div>
+										<dt>An</dt>
+										<dd>{a.zielgruppen.join(', ')}</dd>
+									</div>
+									<div>
+										<dt>Von</dt>
+										<dd>{a.absender}</dd>
+									</div>
+									<div>
+										<dt>Wann</dt>
+										<dd>{a.zeitpunkt}</dd>
+									</div>
+								</dl>
+								{a.kernbotschaft && <p class="botschaft">{a.kernbotschaft}</p>}
+								{(a.pdca.plan || a.pdca.check) && (
+									<details>
+										<summary>Vorbereitung und Erfolgskontrolle</summary>
+										{a.pdca.plan && (
+											<p>
+												<strong>Plan:</strong> {a.pdca.plan}
+											</p>
+										)}
+										{a.pdca.check && (
+											<p>
+												<strong>Check:</strong> {a.pdca.check}
+											</p>
+										)}
+										{a.pdca.act && (
+											<p>
+												<strong>Act:</strong> {a.pdca.act}
+											</p>
+										)}
+									</details>
+								)}
+							</article>
+						))}
+				</div>
+			</section>
+		))
+	}
+</StarlightPage>
+
+<style>
+	.liste {
+		display: grid;
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+	.anlass {
+		padding: 1rem 1.2rem;
+		border-radius: var(--swn-radius);
+		border: 1px solid var(--sl-color-hairline);
+		border-inline-start: 5px solid var(--swn-kommunen);
+		background: var(--sl-color-black);
+	}
+	.anlass h3 {
+		margin: 0 0 0.5rem;
+		font-size: var(--sl-text-lg);
+		color: var(--sl-color-white);
+	}
+	dl {
+		display: grid;
+		gap: 0.2rem;
+		margin: 0;
+		font-size: var(--sl-text-sm);
+	}
+	dl div {
+		display: grid;
+		grid-template-columns: 3.5rem 1fr;
+		gap: 0.5rem;
+	}
+	dt {
+		font-weight: 700;
+		color: var(--sl-color-gray-3);
+	}
+	dd {
+		margin: 0;
+		color: var(--sl-color-gray-2);
+	}
+	.botschaft {
+		margin: 0.75rem 0 0;
+		padding: 0.6rem 0.9rem;
+		border-radius: 0.5rem;
+		background: var(--swn-kommunen-hell);
+		color: var(--sl-color-white);
+		font-style: italic;
+	}
+	details {
+		margin-top: 0.6rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+	summary {
+		cursor: pointer;
+		color: var(--sl-color-text-accent);
+	}
+	details p {
+		margin: 0.4rem 0 0;
+	}
+</style>

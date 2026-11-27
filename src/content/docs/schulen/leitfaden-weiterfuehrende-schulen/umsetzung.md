@@ -6,7 +6,7 @@ reihenfolge: 40
 parent: "schulen/leitfaden-weiterfuehrende-schulen"
 zugang: offen
 tags: []
-aktualisiert: 2026-03-03
+aktualisiert: 2026-11-27
 sidebar:
   label: "4 · Umsetzung"
 quelle:
@@ -24,7 +24,7 @@ Nach der Planung (Phase 2) folgt die Realisierungsphase. Die Herausforderung bes
 
 Verkehrsplanerische Perspektive (Monitoring & Evaluation):
 
-Die Wirksamkeit baulicher oder organisatorischer Maßnahmen muss überprüft werden. Hierbei kommen Kennzahlen (KPIs) zum Einsatz, wie etwa die Auslastungsquote neuer Radabstellanlagen oder die Veränderung des Modal Splits bei Nachbefragungen. Eine kontinuierliche Datenpflege ermöglicht es, gegenüber der Stadtverwaltung fundierte Argumente für weitere Ausbaustufen zu liefern.
+Die Wirksamkeit baulicher oder organisatorischer Maßnahmen muss überprüft werden. Hierbei kommen Kennzahlen (KPIs) zum Einsatz, wie etwa die Auslastungsquote neuer Radabstellanlagen oder die Veränderung des Modal Splits bei der jährlich wiederholten Handzeichenabfrage. Eine kontinuierliche Datenpflege ermöglicht es, gegenüber der Stadtverwaltung fundierte Argumente für weitere Ausbaustufen zu liefern.
 
 Verhaltenspsychologische Perspektive (Belohnung & Routine):
 
@@ -54,7 +54,7 @@ Einmal pro Schuljahr sollte ein Audit-Workshop durchgeführt werden, um den Fort
   Laden Sie die Schulleitung und Vertreter der Stadtverwaltung zu einer "Ergebnis-Präsentation" ein. Wenn Schüler:innen ihre Erfolge selbst präsentieren, erhöht dies die politische Schlagkraft für weitere Forderungen.
 - Öffentlichkeitsarbeit:
   Nutzen Sie lokale Medien, um über die Fortschritte zu berichten. Dies stärkt das Image der Schule als innovativer Bildungsstandort.
-#### Implementierung (Checkliste für Notion)
+#### Checkliste
 
 - [ ] **Erfolgskontrolle:** Durchführung einer kurzen Nachbefragung zum Mobilitätsverhalten (Vergleich mit Phase 1).
 - [ ] **Curriculum-Check:** Aufnahme von mindestens einem Mobilitäts-Modul pro Doppeljahrgangsstufe in den schulinternen Lehrplan.

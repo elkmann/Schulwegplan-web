@@ -6,7 +6,7 @@ reihenfolge: 40
 parent: "kommunen"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-11-27
 sidebar:
   label: "Evaluation"
 quelle:
@@ -16,93 +16,86 @@ quelle:
 
 ### Ziel der Evaluation
 
-Die regelmäßige Evaluation des schulischen Mobilitätsmanagements stellt sicher, dass die geplanten Maßnahmen ihre erwartete Wirkung entfalten und zur Erreichung der definierten Ziele beitragen. Dabei stehen folgende Aspekte im Fokus:
+Die Evaluation zeigt, ob die Maßnahmen wirken, und hält den Prozess in Bewegung. Sichtbare Erfolge vor Ort motivieren Verwaltung und Politik, dranzubleiben. Im Fokus stehen:
 
-- **Überprüfung der Zielerreichung** im Hinblick auf Veränderungen im Mobilitätsverhalten der Schüler:innen.
-- **Identifikation von Hindernissen und Anpassungsbedarf** bei der Umsetzung von Maßnahmen.
-- **Effiziente Steuerung und Weiterentwicklung** des schulischen Mobilitätsmanagements im Sinne eines kontinuierlichen Verbesserungskonzepts.
-### Verankerung der Evaluation im Umsetzungskonzept
+- **Zielerreichung:** Ändert sich das Mobilitätsverhalten der Kinder und Familien?
+- **Umsetzung:** Wurden die vereinbarten Maßnahmen umgesetzt, und wo hakt es?
+- **Nachsteuern:** Was wird verstärkt, was geändert, welche Ziele gelten im nächsten Schuljahr?
 
-Die Evaluation ist eng mit dem **Umsetzungskonzept** verknüpft. Jede Maßnahme wird auf ihre Umsetzung und Wirksamkeit überprüft, wobei die gewonnenen Erkenntnisse direkt zur Weiterentwicklung des Konzepts beitragen. Für den Evaluationsprozess muss eine klar benannte und informierte Zuständigkeit festgelegt werden. Zudem sind die notwendigen Ressourcen für die Durchführung einzuplanen. Die zuständige Stelle koordiniert alle Prozesse, stimmt sich mit den relevanten Fachbereichen ab und sorgt dafür, dass die Ergebnisse sowohl in die kommunale Steuerung als auch in die Weiterentwicklung des schulischen Mobilitätsmanagements einfließen.
+### Zwei Kennzahlen statt breiter Befragungen
+
+Gemessen wird mit **zwei Kennzahlen**, einmal vor den Maßnahmen und danach einmal im Jahr zur gleichen Zeit:
+
+| Kennzahl | Was sie zeigt | Wie erhoben |
+| --- | --- | --- |
+| **Elterntaxi-Quote** | Anteil der Kinder, die mit dem Auto gebracht werden | Handzeichenabfrage in den Klassen, ergänzt durch eine Zählung der Bring-Pkw vor Schulbeginn |
+| **Aktiver Anteil** | Anteil der Kinder, die zu Fuß, mit Rad, Roller oder Bus kommen | Handzeichenabfrage in den Klassen („Wie bist du heute gekommen?“), möglichst an mehreren Tagen einer Woche |
+
+Beide Erhebungen kosten wenig Zeit, lassen sich jedes Jahr wiederholen und sind über Schulen hinweg vergleichbar. Auf breite Eltern- oder Schülerbefragungen wird bewusst verzichtet: Sie zeigen über Schulen und Kommunen hinweg nahezu gleiche Muster, wecken Erwartungen und erzeugen lange Wunschlisten. Rückmeldungen von Eltern und Kindern kommen über Planungswerkstatt, Wirkstatt, Begehung und Schulteam.
 
 ### Organisation der Evaluation
 
-Die Evaluation sollte auf mehreren Ebenen erfolgen:
+#### Kommunale Ebene
 
-#### Zentrale Koordination:
+- Das **Tandem** aus Verkehrs- bzw. Mobilitätsplanung und Schulverwaltung sammelt die Kennzahlen und den Umsetzungsstand der Maßnahmen.
+- Die **Steuerungsgruppe** prüft **einmal im Jahr** die Umsetzung, vergleicht die Kennzahlen mit den Zielen und steuert nach (PDCA). Sie tagt insgesamt ein- bis zweimal im Jahr.
 
-- Die Mobilitätsmanager:in koordiniert den gesamten Evaluationsprozess.
-- Die **kommunale Arbeitsgruppe**, bestehend aus Vertreter:innen der Verkehrsplanung, Schulverwaltung, Ordnungsbehörde, Bauverwaltung, Polizei und weiteren relevanten Akteur:innen, trifft sich **mindestens zweimal jährlich**, um Fortschritte und Herausforderungen zu besprechen.
-#### Schulische Ebene:
+#### Schulische Ebene
 
-- **Projektkoordinator:innen an den Schulen** übernehmen die Erhebung schulbezogener Daten und kommunizieren mit der zentralen Koordination.
-- Beteiligung von Schüler:innen, Eltern und Lehrkräften durch Umfragen, Workshops und Feedbackrunden.
-#### Datenbasierte Analyse:
+- Das **Schulteam** führt Zählung und Handzeichenabfrage durch, schaut einmal im Jahr mit Kommune und Elternvertretung zurück und schreibt den **Schulweg-Kompass** fort.
 
-- **Vierteljährliche Datenerhebung** zur Erfassung kurzfristiger Trends.
-- **Jährliche Berichterstattung**, um übergeordnete Entwicklungen sichtbar zu machen.
-#### Anpassung des Maßnahmenplans:
+#### Ziele formulieren
 
-- Basierend auf den Evaluationsbefunden werden Schulweg- und Maßnahmenpläne überprüft und bei Bedarf angepasst.
-- Neue oder angepasste Ziele werden nach dem **SMART-Prinzip** formuliert (**s**pezifisch, **m**essbar, **a**ttraktiv/**a**kzeptiert, **r**ealistisch, **t**erminiert).
-### Evaluationsindikatoren und Zuständigkeiten
+Neue oder angepasste Ziele werden nach dem **SMART-Prinzip** formuliert: **s**pezifisch, **m**essbar, **a**kzeptiert, **r**ealistisch, **t**erminiert. Ein Beispiel: „Bis zum Ende des Schuljahres sinkt die Elterntaxi-Quote von 25 auf 20 Prozent.“
 
-Die Erfolgsmessung basiert auf verschiedenen Indikatoren, die sich in **vier Kategorien** unterteilen:
+### Ergänzende Indikatoren
 
-#### Verhaltensbezogene Indikatoren
+Neben den beiden Kennzahlen helfen einige Indikatoren, den Umsetzungsstand zu verfolgen. Sie werden aus vorhandenen Daten gewonnen und nicht eigens erhoben.
 
-| Indikator | Hinweise | Zuständigkeit | Methode |
-| --- | --- | --- | --- |
-| Anteil Radverkehr |  | Schulen, Verkehrsplanung | Schülerbefragung, Fahrradzählungen |
-| Schulwegunfälle |  | Unfallkommission mit Polizei, Straßen- und Verkehrsplanung, Straßenverkehrsbehörde | Unfallstatistik (Polizei) |
-| Modal Split (Verteilung der Verkehrsmittel) | Counter Zähler-App auf dem Smartphone | Schulen, Mobilitätsmanager:in | Schülerbefragungen, Zählungen |
-| Anzahl der Elterntaxis | Kann gut von Studierenden durchgeführt werden. | Ordnungsamt, Schulen | Zählungen an Schulstandorten |
-| Verkehrszähmer-Programm |  | Schulverwaltung, Schulen | Abfrage bei den Schulen |
+#### Umsetzung und Infrastruktur
 
-Diese Indikatoren erfassen den Fortschritt der Infrastrukturmaßnahmen und deren Umsetzung.
+Diese Indikatoren zeigen, ob vereinbarte Maßnahmen umgesetzt sind.
 
-#### Infrastruktur- und Umsetzungsindikatoren
-
-| Indikator | Zuständigkeit | Methode |
+| Indikator | Zuständigkeit | Quelle |
 | --- | --- | --- |
-| Anzahl realisierter Schulwegmaßnahmen (z. B. Querungshilfen, Gehwege) | Bauamt, Verkehrsplanung | Baufortschrittskontrollen |
-| Qualität der Schulwege (Barrierefreiheit, Sicherheit) | Verkehrsplanung, Schulen | Ortsbegehungen, Schülerfeedback |
-| Umsetzung von Walking Bus/Bici-Bus | Schulen, Elternvertretungen | Anzahl der aktiven Gruppen |
+| Umgesetzte Maßnahmen aus dem Maßnahmenplan (z. B. Querungshilfen, Gehwege, Schulstraße) | Tandem, Tiefbau | Maßnahmenplan, Baufortschritt |
+| Schulwegunfälle | Unfallkommission mit Polizei und Straßenverkehrsbehörde | Unfallstatistik der Polizei |
+| Aktive Laufbus- und Fahrradbus-Gruppen | Schulteams | Anzahl der Gruppen |
+| Teilnahme an Programmen wie den Verkehrszähmern | Schulverwaltung, Schulen | Abfrage bei den Schulen |
 
-Diese Indikatoren messen die Qualität der internen Zusammenarbeit und der Partizipation.
+#### Prozess und Beteiligung
 
-#### Prozess- und Beteiligungsindikatoren
+Diese Indikatoren zeigen, ob die Strukturen tragen.
 
-| Indikator | Methode | Zuständigkeit |
+| Indikator | Zuständigkeit | Quelle |
 | --- | --- | --- |
-| Anzahl durchgeführter Workshops zur Verkehrserziehung | Schulberichte | Schulverwaltung, Polizei |
-| Beteiligung von Eltern und Schüler:innen | Umfragen, Teilnahmezahlen | Schulen, Schulverwaltung |
-| Anzahl der Sitzungen der kommunalen Arbeitsgruppe | Protokolle | Mobilitätsmanagement |
+| Schulen mit Schulteam und unterschriebenem Schulweg-Kompass | Tandem | Schulweg-Kompass |
+| Sitzungen der Steuerungsgruppe und Stand der Jahresziele | Tandem | Protokolle |
+| Planungswerkstätten, Schulwegchecks, Wirkstätten | Tandem, Schulen | Teilnahmezahlen |
 
-Diese Indikatoren messen die Wahrnehmung des schulischen Mobilitätsmanagements in der Öffentlichkeit.
+#### Öffentlichkeit und Akzeptanz
 
-#### Öffentlichkeitswirksamkeit und Akzeptanz
+Diese Indikatoren zeigen, wie SMM vor Ort wahrgenommen wird.
 
-| Indikator | Methode | Zuständigkeit |
+| Indikator | Zuständigkeit | Quelle |
 | --- | --- | --- |
-| [Berichterstattung in lokalen Medien](/kommunen/evaluation/berichterstattung-in-lokalen-medien/) | Medienanalyse | Öffentlichkeitsarbeit, Schulen |
-| Zufriedenheit der Eltern mit den Maßnahmen | Elternbefragungen | Schulen, Mobilitätsmanagement |
-| Präsenz in Schulwebseiten und sozialen Medien | Webanalyse | Schulen, Schulverwaltung |
+| [Berichterstattung in lokalen Medien](/kommunen/evaluation/berichterstattung-in-lokalen-medien/) | Öffentlichkeitsarbeit, Schulen | Medienauswertung |
+| Präsenz auf Schulwebseiten und in sozialen Medien | Schulen, Schulverwaltung | Sichtung |
 
-#### Berichterstattung und Kommunikation
+### Berichterstattung und Kommunikation
 
-Die Ergebnisse der Evaluation werden strukturiert aufbereitet und kommuniziert:
+- **Jahresauswertung** in der Steuerungsgruppe mit Kennzahlen, Umsetzungsstand und Zielen für das nächste Schuljahr
+- **Rückmeldung an die Schulen** und Elternvertretungen, z. B. beim Zurückschauen im Schulteam
+- **Öffentliche Kommunikation** von Erfolgen: Pressemitteilungen, Schulwebseiten, Bericht im Fachausschuss
 
-- **Jahresbericht**: Enthält alle wesentlichen Evaluationsdaten und wird in der kommunalen Arbeitsgruppe vorgestellt.
-- **Zwischenberichte**: Falls erforderlich, z. B. nach Einführung neuer Maßnahmen.
-- **Schulische Rückkopplung**: Präsentation der Ergebnisse an Schulen und Elternvertretungen.
-- **Öffentliche Kommunikation**: Pressemitteilungen, Schulwebseiten und soziale Medien.
-Durch eine transparente Kommunikation der Evaluationsergebnisse wird die Akzeptanz der Maßnahmen gestärkt und das Engagement der Beteiligten gefördert.
+Transparente Ergebnisse stärken die Akzeptanz der Maßnahmen und das Engagement der Beteiligten.
 
-#### Anpassung des Maßnahmenplans und kontinuierliche Verbesserung
+### Kontinuierliche Verbesserung
 
-Basierend auf den Evaluationsbefunden erfolgt eine gezielte Weiterentwicklung des schulischen Mobilitätsmanagements:
+Auf Grundlage der Jahresauswertung entwickelt sich das schulische Mobilitätsmanagement weiter:
 
 - **Erfolgreiche Maßnahmen werden verstärkt.**
-- **Problembereiche werden durch neue Ansätze optimiert.**
-- **Neue Zielsetzungen werden unter Berücksichtigung der Evaluationsdaten entwickelt.**
+- **Wo es hakt, wird nachgesteuert.**
+- **Neue Ziele kommen in den Schulweg-Kompass und in die Ziele der Steuerungsgruppe.**
+
+Das Projekt endet nicht mit einem Bericht: Es läuft im PDCA-Zyklus Jahr für Jahr weiter.

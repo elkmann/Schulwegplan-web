@@ -6,7 +6,7 @@ reihenfolge: 10
 parent: "kommunen/kommunikation"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-11-27
 sidebar:
   label: "Praxisleitfaden"
 quelle:
@@ -85,7 +85,7 @@ Drei Ebenen mit zehn Akteursgruppen. Jede braucht eine andere Botschaft, ein and
 
 **Betroffene:** Eltern · Schüler:innen · Anwohner:innen
 
-Eine ausführliche Beschreibung aller Akteursgruppen mit Personas, Betroffenheit und Einfluss findet sich unter → [Rollen und Akteursstruktur](/kommunen/rollen/). Die konkrete Ausarbeitung je Zielgruppe findet sich in der → [Kommunikationsmatrix](https://www.notion.so/0506fe53a17342df846f5bffdea388b3).
+Eine ausführliche Beschreibung aller Akteursgruppen mit Personas, Betroffenheit und Einfluss findet sich unter → [Rollen und Akteursstruktur](/kommunen/rollen/). Die konkrete Ausarbeitung je Zielgruppe findet sich in der → [Kommunikationsmatrix](/kommunen/kommunikation/matrix/).
 
 ## Werkzeuge der Kommuniaktion
 
@@ -93,8 +93,7 @@ Eine ausführliche Beschreibung aller Akteursgruppen mit Personas, Betroffenheit
 
 Fünf Bausteine, die sich fast von allein tragen. Das System ist so konzipiert, dass Lehrkräfte minimal belastet werden und Kinder zunehmend selbst Verantwortung übernehmen.
 
-**[H4] Mobi-Logbuch**
-
+#### Mobi-Logbuch
 Persönlicher Begleiter für Kl. 1–4. Drei Bestandteile:
 
 - **"Das kann ich schon"** – Kompetenz-Seiten mit steigendem Schwierigkeitsgrad über die Klassenstufen. Abgeschlossene Module = Kompetenz-Sticker.
@@ -104,8 +103,7 @@ Persönlicher Begleiter für Kl. 1–4. Drei Bestandteile:
 
 Steuerungsinstrument für das Freitags-Ritual. Enthält Erhebungsseiten, Challenge-Karten, Jahresfahrplan der Klasse. Gehört der Klasse, bleibt in der Schule.
 
-**[H4] Sticker-System**
-
+#### Sticker-System
 Drei Kategorien mit unterschiedlicher Wertigkeit:
 
 - **Kompetenz-Sticker** – Für abgeschlossene Bildungsmodule. 8–10 pro Jahr. Die wertvollsten.
@@ -113,12 +111,10 @@ Drei Kategorien mit unterschiedlicher Wertigkeit:
 - **Milestone-Sticker** – Für besondere Momente. Selten, groß, emotional. "Mein erster Schulweg alleine."
 Gestaltung: Professionell illustriert, hochwertige Materialqualität (holografisch, Softtouch). Kein Clip-Art. Sammelstück-Charakter.
 
-[H4] Klassen-Tracker
-
+#### Klassen-Tracker
 Board am Klasseneingang. Kinder setzen morgens ihren Magneten auf das Verkehrsmittel. Social Proof ohne Aufwand für die Lehrkraft.
 
-**[H4] Freitags-Ritual**
-
+#### Freitags-Ritual
 10 Minuten pro Woche. Fester Platz im Stundenplan.
 
 - Das **Mobi-Team** (2–3 Kinder, rotierend) führt das Ritual
@@ -126,8 +122,7 @@ Board am Klasseneingang. Kinder setzen morgens ihren Magneten auf das Verkehrsmi
 - Lehrkraft begleitet, steuert nicht
 ### 6. Werkzeuge für Eltern
 
-**[H4] 0. Elternabend – Der wirksamste Moment im ganzen Jahr**
-
+#### 0. Elternabend – Der wirksamste Moment im ganzen Jahr
 15–20 Minuten im Rahmen des regulären Informationsabends für neue Eltern. Einzige Gelegenheit vor der Einschulung, bevor sich Auto-Routinen verfestigen.
 
 | Zeit | Baustein | Inhalt |
@@ -137,20 +132,16 @@ Board am Klasseneingang. Kinder setzen morgens ihren Magneten auf das Verkehrsmi
 | Min. 7–15 | Schulweg-Matching | Tisch-Stationen nach Wohngebiet. Quartierskarten, Klebepunkte, Namenslisten. |
 | Min. 15–17 | Abschluss | Drei Dinge in der Hand: Plan, Logbuch, Name eines Nachbarn. |
 
-**[H4] Quartierskarten**
-
+#### Quartierskarten
 Laminierte Karten (DIN A2) des Schulumfelds in 4–6 Sektoren. Für das Schulweg-Matching am 0. Elternabend. Jährlich wiederverwendbar.
 
-**[H4] Schulweg-Buddys**
-
+#### Schulweg-Buddys
 Informelles Nachbarschafts-Matching. Aushang mit anonymisierter Karte. Digitale Variante möglich. Senkt die Hemmschwelle für unsichere Eltern.
 
-**[H4] Standardpräsentation**
-
+#### Standardpräsentation
 5 Folien, 5 Minuten. Emotional, wenig Text. Für Schulleitung sofort einsetzbar. Als editierbare Vorlage bereitgestellt.
 
-**[H4] Schulwegplan – Das zentrale Kommunikationsinstrument**
-
+#### Schulwegplan – Das zentrale Kommunikationsinstrument
 Der Schulwegplan ist weit mehr als eine Karte mit empfohlenen Routen. Er ist das zentrale Informationsmedium für Eltern – ein Dokument, in dem alles steht, was Familien für den Schulweg ihres Kindes wissen müssen.
 
 **Was der Schulwegplan kommuniziert:**
@@ -165,7 +156,7 @@ Der Schulwegplan ist weit mehr als eine Karte mit empfohlenen Routen. Er ist das
 - **Verhaltenstipps** – altersgerechte Hinweise: Wie übe ich den Schulweg? Ab wann kann mein Kind alleine gehen? Was tun bei Dunkelheit oder schlechtem Wetter?
 **Warum der Schulwegplan so wirksam ist:**
 
-Er erreicht Eltern in einem Moment, in dem sie offen für Information sind – vor der Einschulung oder zum Schuljahresbeginn. Er bündelt alle relevanten Informationen an einem Ort, statt sie über Elternbriefe, Aushänge und Webseiten zu verstreuen. Und er signalisiert: Die Schule und die Kommune haben sich Gedanken gemacht. Der Schulweg ist sicher.
+Er erreicht Eltern in einem Moment, in dem sie offen für Information sind – vor der Einschulung oder zum Schuljahresbeginn. Er bündelt alle relevanten Informationen an einem Ort, statt sie über Elternbriefe, Aushänge und Webseiten zu verstreuen. Und er signalisiert: Die Schule und die Kommune haben sich Gedanken gemacht. Die empfohlenen Wege sind gemeinsam geprüft.
 
 **Erstellung und Abstimmung:**
 
@@ -181,28 +172,24 @@ Der Schulwegplan wird von der Mobilitätsmanagerin in Abstimmung mit Polizei (Ve
 
 Der Kommunikationsprozess verläuft in drei Stufen. Die zentrale Botschaft: _Wir liefern Lösungen, keine Aufgaben._
 
-**[H4] Stufe 1: Erstgespräch Schulleitung**
-
+#### Stufe 1: Erstgespräch Schulleitung
 Türöffner. 30–45 Min. Über die Situation vor der Schule einsteigen, nicht über Ziele der Kommune. Ergebnis: Zusage + Ansprechperson.
 
 Werkzeuge: Zweiseiter · Gesprächsleitfaden · Beschlussvorlage Schulkonferenz
 
-**[H4] Stufe 2: Onboarding Lehrkräfte**
-
+#### Stufe 2: Onboarding Lehrkräfte
 "So funktioniert es, so starten Sie." 45–60 Min. mit Starter-Kit-Übergabe und Ritual-Simulation. Ergebnis: Lehrkraft fühlt sich sicher.
 
 Werkzeuge: Starter-Kit · Kurzanleitung Freitags-Ritual · Klassen-Logbuch
 
-**[H4] Stufe 3: Laufende Begleitung**
-
+#### Stufe 3: Laufende Begleitung
 2–3 proaktive Kontakte pro Jahr. Check-in, Material-Nachschub, Jahresauswertung. Sichtbarkeit statt Kontrolle.
 
 Werkzeuge: Jahresbericht an Schulleitung · Erhebungsdaten · Sticker-Nachschub
 
 Ein besonders wirksamer Kanal für die laufende Begleitung ist die **schulfachliche Beratung für Mobilitätsbildung**. Diese Lehrkräfte sind von den Bezirksregierungen für genau diese Aufgabe abgeordnet und haben einen institutionellen Zugang zu Schulen, der über den einer kommunalen Mobilitätsmanagerin hinausgeht. Sie können als Multiplikator:innen wirken, Fortbildungen anbieten und die Integration von Mobilitätsbildung in den Schulalltag fachlich begleiten. Die Zusammenarbeit mit der schulfachlichen Beratung sollte frühzeitig aufgebaut werden – idealerweise bereits in Phase 1 (Erstgespräch), spätestens aber als fester Bestandteil der laufenden Begleitung.
 
-**[H4] Starter-Kit**
-
+#### Starter-Kit
 Alles in einer Box, sofort einsetzbar:
 
 - Klassen-Logbuch (mit Jahresfahrplan)
@@ -255,7 +242,7 @@ Für jedes Amt existiert ein einseitiges **Aufgabenprofil**: Was erwarten wir? W
 
 #### Steuerungsgruppe
 
-Regelmäßiges Abstimmungsgremium aller Ämter, 2–4× pro Jahr. Ablauf: Sachstand → Aktuelle Daten → Offene Maßnahmen → Nächste Schritte. Erfolgsfaktor: Rückendeckung von oben – Beschluss oder Anweisung der Verwaltungsspitze.
+Gremium aller Akteure der kommunalen Ebene: beteiligte Ämter, Polizei, Verkehrsbetriebe, Eltern- und Schülervertretungen, Verbände. Sie konstituiert sich, bevor die Arbeit an den Schulen beginnt, tagt ein- bis zweimal im Jahr, setzt verbindliche Ziele und prüft einmal im Jahr die Umsetzung. Ablauf: Sachstand → Aktuelle Daten → Offene Maßnahmen → Nächste Schritte. Erfolgsfaktor: Rückendeckung von oben – Beschluss oder Anweisung der Verwaltungsspitze.
 
 #### Maßnahmen-Steckbrief
 
@@ -325,7 +312,7 @@ Ergebnis-Kommunikation an alle Zielgruppen · Anpassungen transparent kommunizie
 | --- | --- | --- | --- | --- | --- |
 | Schulstraße | Pflicht | Empfohlen | Pflicht | Pflicht | Pflicht |
 | Elternhaltestelle | Empfohlen | – | Pflicht | Empfohlen | Empfohlen |
-| Tempo-30-Zone | Pflicht | Bei großfl. | Empfohlen | – | Empfohlen |
+| Tempo 30 (streckenbezogen oder Zone) | Pflicht | Bei großfl. | Empfohlen | – | Empfohlen |
 | Halteverbot | Pflicht | – | Pflicht | Empfohlen | Optional |
 | Bauliche Maßn. | Pflicht | Empfohlen | Empfohlen | Bauphase | Empfohlen |
 
@@ -358,7 +345,7 @@ Kommunikation folgt dem Rhythmus des Schuljahres. Jede Phase bietet spezifische 
 
 Der Jahresfahrplan ist ein Menü, nicht ein Pflichtprogramm. Die Priorisierung hängt von Schulsituation und lokalen Gegebenheiten ab.
 
-→ Die konkreten Kommunikationsanlässe mit Botschaften, Formaten und Absender:innen sind in der [Kommunikationsmatrix](https://www.notion.so/0506fe53a17342df846f5bffdea388b3) ausgearbeitet.
+→ Die konkreten Kommunikationsanlässe mit Botschaften, Formaten und Absender:innen sind in der [Kommunikationsmatrix](/kommunen/kommunikation/matrix/) ausgearbeitet.
 
 ### 14. Kommunikationsmatrix
 
@@ -374,9 +361,9 @@ Die Kommunikationsmatrix ist das operative Herzstück des Konzepts. Sie beantwor
 | Zu welchem Zeitpunkt? | Verknüpft mit dem Jahresfahrplan |
 | Wer ist Absender:in? | Schulleitung, Mobilitätsmanagerin, Polizei, Kommune |
 
-Die Matrix ist als Notion-Datenbank angelegt und kann nach Zielgruppe, Phase und Anlass gefiltert werden.
+Die Matrix wird im COM-B-Atlas gepflegt und steht als [Kommunikationsmatrix](/kommunen/kommunikation/matrix/) auf dieser Website.
 
-→ [Kommunikationsmatrix öffnen](https://www.notion.so/0506fe53a17342df846f5bffdea388b3)
+→ [Kommunikationsmatrix öffnen](/kommunen/kommunikation/matrix/)
 
 ### 16. Das System auf einen Blick
 

@@ -6,7 +6,7 @@ reihenfolge: 40
 parent: "schulen"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-11-27
 sidebar:
   label: "Leitfaden weiterführende Schulen"
 quelle:
@@ -36,4 +36,3 @@ Dieser Leitfaden zeigt dir Schritt für Schritt, wie du ein professionelles schu
 - [**Umsetzung und Verstetigung**](/schulen/leitfaden-weiterfuehrende-schulen/umsetzung/) – Verankere Mobilität dauerhaft im Schulalltag und gestalte sie nachhaltig
 Nutze diesen Leitfaden als flexibles Arbeitsinstrument – egal, ob du gerade erst startest oder bereits erste Schritte gegangen bist. Jede Phase baut auf der vorherigen auf, kann aber auch einzeln vertieft werden.
 
-[https://airtable.com/appVAUdjuKo45iyBo/shrUludy3I6j0GRFM](https://airtable.com/appVAUdjuKo45iyBo/shrUludy3I6j0GRFM)

@@ -6,7 +6,7 @@ reihenfolge: 50
 parent: "kommunen/konzept"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-11-27
 quelle:
   notionId: "2c871820f861814cbbf5cb818a6568cc"
 ---
@@ -17,7 +17,7 @@ _Strukturen, Verantwortlichkeiten und organisatorische Verankerung_
 
 Ein wirksames schulisches Mobilitätsmanagement braucht nicht nur gute Analysen und wirksame Maßnahmen, sondern vor allem ein **stabiles Managementsystem**, das Prozesse koordiniert, Akteure verbindet und Entscheidungen vorbereitet. In den meisten Kommunen liegt das Management in der **Stadtplanung**, dem **Tiefbau**, dem **Klimaschutz** oder dem **Umweltamt** – je nach Verwaltungsstruktur. Entscheidend ist jedoch weniger der organisatorische Ort als die **Arbeitsweise**.
 
-Zentral ist ein **Tandem aus technischer Verwaltung (Verkehrsplanung/Tiefbau) und schulischer Verwaltung (Schulamt/Schulverwaltung)**. Erst dieses Zusammenspiel verbindet technische, rechtliche, pädagogische und organisatorische Anforderungen zu einem funktionierenden Gesamtsystem.
+Zentral ist ein **Tandem aus Verkehrs- bzw. Mobilitätsplanung und Schulverwaltung (Schulträger)**. Erst dieses Zusammenspiel verbindet technische, rechtliche, pädagogische und organisatorische Anforderungen zu einem funktionierenden Gesamtsystem.
 
 ---
 
@@ -26,7 +26,7 @@ Zentral ist ein **Tandem aus technischer Verwaltung (Verkehrsplanung/Tiefbau) un
 Die Managementstelle steuert alle Fäden des Prozesses. Ihre Aufgaben umfassen:
 
 - **Koordination der Akteure**
-  Verkehrsplanung, Tiefbau, Schulamt, Straßenverkehrsbehörde, Schulen, OGS, Polizei, Verkehrsbetriebe, Politik und Elternvertretungen.
+  Verkehrsplanung, Tiefbau, Schulverwaltung, Straßenverkehrsbehörde, Schulen, OGS, Polizei, Verkehrsbetriebe, Politik und Elternvertretungen.
 - **Termin- und Maßnahmenkoordination**
   Die Managementstelle legt Prioritäten fest, stimmt Zeitpläne ab, begleitet Umsetzungen und organisiert Abstimmungen.
 - **Kommunikationsdrehscheibe**
@@ -35,17 +35,21 @@ Die Managementstelle steuert alle Fäden des Prozesses. Ihre Aufgaben umfassen:
   Ergebnisse aus Rückmeldeschleifen fließen zurück, um Maßnahmen weiterzuentwickeln.
 Damit wird das Management zur **Schnittstelle zwischen strategischen Entscheidungen und operativer Umsetzung**.
 
-### **2. Das Tandem: Technische Verwaltung + Schulische Verwaltung**
+### **2. Das Tandem: Verkehrs- bzw. Mobilitätsplanung + Schulverwaltung**
 
 Ein wesentliches Erfolgskriterium ist ein **zwei­säuliges Managementmodell**:
 
-#### **Technische Verwaltung (Stadtplanung / Tiefbau / Straßenverkehrsbehörde)**
+#### **Verkehrs- bzw. Mobilitätsplanung**
+
+Sie arbeitet eng mit Tiefbau und Straßenverkehrsbehörde zusammen.
 
 - Verantwortlich für bauliche, verkehrsrechtliche und planungsbezogene Maßnahmen
 - Priorisierung von Investitionen
 - Integration in kommunale Mobilitätsstrategien
 - Abstimmung mit politischen Gremien
-#### **Schulische Verwaltung (Schulamt / Schulverwaltung)**
+#### **Schulverwaltung (Schulträger)**
+
+Das staatliche Schulamt (Schulaufsicht) ist kein Teil des Tandems, aber ein wichtiger Partner: Es öffnet den Zugang zu den Schulleitungen und zur schulfachlichen Beratung.
 
 - Verantwortlich für pädagogische, organisatorische und schulentwicklungsspezifische Fragen
 - Koordination mit Schulleitungen, OGS und Kollegien
@@ -53,28 +57,30 @@ Ein wesentliches Erfolgskriterium ist ein **zwei­säuliges Managementmodell**:
 - Unterstützung im Umgang mit Eltern und Gremien
 Nur wenn beide Bereiche zusammenarbeiten, entstehen Lösungen, die technisch funktionieren **und** im Schulalltag wirksam sind.
 
-### **3. Kommunale Arbeitsgruppe als dauerhaftes Gremium**
+### **3. Steuerungsgruppe (kommunale AG) als dauerhaftes Gremium**
 
-Ergänzend zur Managementstelle braucht es ein **kommunales Arbeitsgremium**, das regelmäßig tagt und in dem alle relevanten Akteursgruppen vertreten sind. Typische Mitglieder:
+Ergänzend zum Tandem braucht es eine **Steuerungsgruppe**. Sie konstituiert sich, **bevor** die Arbeit an den Schulen beginnt, und vereint alle Akteure der kommunalen Ebene:
 
 - Stadt-, Verkehrs- bzw. Mobilitätsplanung
 - Tiefbau
-- Straßenverkehrsbehörde
-- Schulaufsicht mit schulfachlicher Beratung
+- Straßenverkehrsbehörde und Ordnungsamt
 - Schulverwaltung
+- Schulaufsicht mit schulfachlicher Beratung
 - Polizei
 - Verkehrsbetriebe
 - Vertreter:innen der Schulformen
-- Eltern, ggf. Stadtelternschaft
-- Schüler:innenvertretung
-Die Arbeitsgruppe sorgt unter anderem für:
+- Eltern- und Schülervertretungen auf kommunaler Ebene (z. B. Stadtelternschaft)
+- Verbände
 
-- Informationsaustausch
-- Priorisierung von Maßnahmen
-- Abstimmung bei Zielkonflikten
-- Klärung von Verantwortlichkeiten
-- Gemeinsame Kommunikation nach außen
-Sie ist das **zentrale Forum**, in dem Verwaltung, Schule und weitere Partner kontinuierlich aneinander andocken.
+Die Steuerungsgruppe tagt **ein- bis zweimal im Jahr**. Sie
+
+- formuliert **verbindliche Ziele**,
+- entscheidet über Prioritäten und Zielkonflikte,
+- klärt Verantwortlichkeiten,
+- **prüft einmal im Jahr die Umsetzung** und steuert nach (PDCA),
+- spricht nach außen mit einer Stimme.
+
+Fehlen solche Netzwerke und klaren Kommunikationswege, kritisieren das die Beteiligten am häufigsten.
 
 ### **4. Integration in Schul- und Stadtentwicklungsprozesse**
 
@@ -91,7 +97,7 @@ So wird sichergestellt, dass Maßnahmen nicht nur punktuell umgesetzt werden, so
 
 Ein professionelles Management braucht:
 
-- ausreichende **Personalressourcen** (mind. 0,5–1,0 VZÄ stadtweit)
+- ausreichende **Personalressourcen**, vor allem Stundenkontingente für das Tandem (Erfahrungswert: 0,5–1,0 VZÄ stadtweit)
 - **Budgetrahmen** für Aktionen, Kommunikation und Infrastruktur
 - klare **Jahresplanung** für Aktionen, Abstimmungen und Berichtswesen
 - definierte **Zuständigkeiten** für jede Maßnahme
@@ -111,4 +117,4 @@ So entsteht eine **lernende Struktur**, die Mobilität langfristig verbessert.
 
 ### **Fazit**
 
-Ein funktionierendes Management ist das Rückgrat schulischen Mobilitätsmanagements. Mit einem starken Tandem aus technischer und schulischer Verwaltung, einem verbindlichen kommunalen Arbeitsgremium und klaren Ressourcen gelingt es, Maßnahmen dauerhaft, koordiniert und wirksam umzusetzen.
+Ein funktionierendes Management ist das Rückgrat schulischen Mobilitätsmanagements. Mit einem starken Tandem aus Verkehrs- bzw. Mobilitätsplanung und Schulverwaltung, einer Steuerungsgruppe mit verbindlichen Zielen und klaren Ressourcen gelingt es, Maßnahmen dauerhaft, koordiniert und wirksam umzusetzen.

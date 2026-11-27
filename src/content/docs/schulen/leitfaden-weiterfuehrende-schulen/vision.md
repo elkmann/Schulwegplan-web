@@ -6,7 +6,7 @@ reihenfolge: 10
 parent: "schulen/leitfaden-weiterfuehrende-schulen"
 zugang: offen
 tags: []
-aktualisiert: 2026-03-03
+aktualisiert: 2026-11-27
 sidebar:
   label: "1 · Vision & Strategie"
 quelle:
@@ -59,7 +59,7 @@ Ein effektives Mobilitätsmanagement endet nicht am Schultor. Die Zusammenarbeit
 - [ ] **Teambildung:** Konstituierende Sitzung des Schulteams mit festen Rollenzuweisungen.
 - [ ] **Leitbild-Entwurf:** Erarbeitung eines prägnanten Mottos für die schulische Mobilität.
 - [ ] **Stakeholder-Analyse:** Identifikation der wichtigsten externen Ansprechpartner in der Kommune.
-- [ ] **Dokumentation:** Einrichtung einer zentralen Projektseite in Notion zur Erfassung aller Ergebnisse.
+- [ ] **Dokumentation:** Eine zentrale Projektseite oder einen gemeinsamen Ordner für alle Ergebnisse einrichten.
 > Methoden-Hinweis für Workshops: Zur Motivation der Schüler:innen empfiehlt sich die Nutzung von interaktiven Karten (Mapping). Hierbei markieren Jugendliche ihre täglichen Wege sowie subjektive Angsträume. Dies liefert wertvolle Daten für die spätere Planungsphase.
 
 ---

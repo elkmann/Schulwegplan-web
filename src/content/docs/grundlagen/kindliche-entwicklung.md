@@ -6,7 +6,7 @@ reihenfolge: 40
 parent: "grundlagen"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-11-27
 sidebar:
   label: "Kindliche Entwicklung"
 quelle:
@@ -26,7 +26,7 @@ Kein selbstständiges Verkehrsteilnehmen möglich.
 
 **Physische Entwicklung**
 
-Gesichtsfeld nur ca. **70°** (Erwachsene: 180°) – Fahrzeuge aus der Seite werden nicht wahrgenommen
+Gesichtsfeld deutlich enger als bei Erwachsenen (häufig genannt: ca. **70°** gegenüber 180°) – Fahrzeuge von der Seite werden oft zu spät bemerkt
 
 Gehör noch nicht richtungsgenau lokalisierbar
 
@@ -207,6 +207,8 @@ eScooter fallen in Deutschland unter die **Elektrokleinstfahrzeuge-Verordnung (e
 **Wichtig für die Schulwegplanung:** eScooter dürfen nicht auf Gehwegen fahren. Dort, wo kein Radweg vorhanden ist, fahren Jugendliche auf der Fahrbahn – was bei höherem Verkehrsaufkommen ein erhebliches Risiko darstellt. eScooter sind zudem in immer mehr Städten im ÖPNV nicht mehr mitnahmefähig (Brandschutzrisiko durch Lithium-Ionen-Akkus).
 
 ### **Zusammenfassung: Entwicklung auf einen Blick**
+
+Die Gradzahlen sind verbreitete Richtwerte aus der Verkehrspsychologie; in der Forschung sind die genauen Werte umstritten. Entscheidend für den Schulweg ist, dass Kinder ihre Aufmerksamkeit noch nicht so sicher steuern und Gefahren nicht so schnell erfassen wie Erwachsene.
 
 | **Alter** | **Sehwinkel** | **Selbstständigkeit** | **Pedelec/eScooter** |
 | --- | --- | --- | --- |

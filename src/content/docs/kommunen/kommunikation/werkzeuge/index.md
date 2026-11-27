@@ -6,7 +6,7 @@ reihenfolge: 20
 parent: "kommunen/kommunikation"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-11-27
 sidebar:
   label: "Werkzeuge"
 quelle:
@@ -22,7 +22,7 @@ Aus diesem Speicher entsteht später eine modulare Werkzeugkiste, die Mobilität
 
 → Wer wird angesprochen: [Rollen und Akteursstruktur](/kommunen/rollen/)
 
-→ Wann und wie: [Kommunikationsmatrix](https://www.notion.so/0506fe53a17342df846f5bffdea388b3)
+→ Wann und wie: [Kommunikationsmatrix](/kommunen/kommunikation/matrix/)
 
 ---
 
@@ -672,7 +672,7 @@ _(Kinder-)Unfallkommission:_
 
 - Schulstraße (zeitlich begrenzte Sperrung)
 - Elternhaltestelle / Kiss & Ride (Markierung und Beschilderung eines Haltebereichs in Entfernung zur Schule)
-- Tempo-30-Zone / Tempo-20-Zone
+- Tempo 30 (streckenbezogen vor der Schule oder als Tempo-30-Zone im Wohngebiet) bzw. verkehrsberuhigter Bereich
 - Halteverbot / Parkraumumgestaltung
 - Bauliche Maßnahme (Querungshilfe, Gehwegverbreiterung, Radweg)
 ---
@@ -813,7 +813,7 @@ _Elternhaltestelle / Kiss & Ride:_
 - Eltern-Information: Pflicht (mit Kartenausschnitt und Wegbeschreibung)
 - Vor-Ort-Begleitung: Empfohlen (erste Woche, Lotsen oder Hinweisschilder)
 - Ergebnis-Kommunikation: Empfohlen (nach 4 Wochen, Nutzungszahlen)
-_Tempo-30-Zone / Tempo-20-Zone:_
+_Tempo 30 / verkehrsberuhigter Bereich:_
 
 - Anwohner:innen-Brief: Pflicht
 - Informationsveranstaltung: Bei großflächiger Einführung empfohlen

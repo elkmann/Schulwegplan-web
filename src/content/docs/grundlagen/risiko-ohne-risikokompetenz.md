@@ -6,7 +6,7 @@ reihenfolge: 30
 parent: "grundlagen"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-11-27
 sidebar:
   label: "Risiko ohne Risikokompetenz"
 quelle:
@@ -41,9 +41,4 @@ Mobilität für Kinder bedeutet auch, ihnen notwendige Räume für Risiko-Erfahr
 - Trotz des subjektiven Gefühls von Gefahr suchen Kinder bewusst Herausforderungen, um ihre Fähigkeiten zu testen. Dabei ist das kindliche Verhalten stark von individuellen Charaktereigenschaften und vorherigen Erfahrungen abhängig.
 - Die Einschränkung von Freiräumen und die Dominanz elterlicher Kontrolle verringern die Möglichkeiten, Risikokompetenz zu entwickeln, was langfristig negative körperliche und psychische Folgen hat.
 - Experten und Unfallkassen plädieren dafür, Kindern Freiräume zum Risikospiel zu ermöglichen, um lebenspraktische Kompetenz zu fördern, während sie Hochrisiken minimieren.
----
 
-Dieser Abschnitt gibt eine fundierte und zeitgemäße Sicht auf die Bedeutung von Risikokompetenz im kindlichen Alltag und der Mobilitätsentwicklung wieder, wie sie im thematischen PDF dargelegt ist. Er berücksichtigt die biologische, pädagogische und gesellschaftliche Dimension des Themas umfassend und liefert praxisnahe Leitlinien für die Gestaltung kindgerechter, risikoerfahrungsorientierter Spiel- und Bewegungsräume. [1]
-
-Quellen
-[1] Risikokomptetenz-ohne-Risikoerfahrung.pdf [https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/43174426/a059c4e8-7fc7-4123-8c17-146978e5ede5/Risikokomptetenz-ohne-Risikoerfahrung.pdf](https://ppl-ai-file-upload.s3.amazonaws.com/web/direct-files/attachments/43174426/a059c4e8-7fc7-4123-8c17-146978e5ede5/Risikokomptetenz-ohne-Risikoerfahrung.pdf)

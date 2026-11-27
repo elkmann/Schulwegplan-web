@@ -591,6 +591,16 @@ async function exportiereSeite(a: Auftrag, linkJeId: Map<string, string>, wartes
 // ---------------------------------------------------------------- Ablauf
 
 async function main() {
+	// Seit dem Erstimport ist Git die Quelle: Ohne ausdrückliche Bestätigung nichts überschreiben.
+	if (!process.argv.includes('--ueberschreiben')) {
+		console.error(
+			'Achtung: Der Export überschreibt alle aus Notion stammenden Seiten in src/content/docs/ –\n' +
+				'auch Korrekturen, die seitdem im Git-Repo gemacht wurden (z. B. aus pruefbericht-inhalte.md).\n' +
+				'Nur einzelne Seiten nachholen? Besser gezielt per Hand übernehmen.\n' +
+				'Wirklich alles neu importieren:  npm run notion-export -- --ueberschreiben',
+		);
+		process.exit(1);
+	}
 	console.log('Lese Datenbank „Seiten“ …');
 	const seiten: any[] = [];
 	let cursor: string | undefined;

@@ -6,7 +6,7 @@ reihenfolge: 60
 parent: "kommunen/konzept"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-11-27
 quelle:
   notionId: "2c871820f86181a28540e28c4eee60ba"
 ---
@@ -37,15 +37,15 @@ Die Straßenverkehrsbehörde setzt die verkehrsrechtlichen Rahmenbedingungen um.
 
 Auch temporäre Maßnahmen wie Aktionswochen, Sperrungen oder Pilotphasen benötigen eine verkehrsrechtliche Anordnung, die hier verantwortet wird.
 
-#### **Schulamt**
+#### **Schulverwaltung als Tandem-Partnerin**
 
-Das Schulamt übernimmt eine koordinierende Rolle zwischen Verwaltung und Schulpraxis. Es unterstützt Schulleitungen bei organisatorischen Maßnahmen, stimmt Kommunikationsprozesse ab und sorgt dafür, dass Mobilitätsthemen in Fortbildungen oder schulischen Entwicklungsprozessen berücksichtigt werden.
+Gemeinsam mit der Verkehrs- bzw. Mobilitätsplanung bildet die Schulverwaltung das **Tandem**, das die Verbindung zu den Schulen hält. Mängel am Schulweg, die die Schulen melden, gelangen über das Tandem an die zuständigen Stellen. Rückmeldungen zu Maßnahmen gelangen auf demselben Weg zurück an die Schulen.
 
-Das Schulamt ist oft organisatorischer Ankerpunkt für die Einführung schulischen Mobilitätsmanagements in der gesamten Kommune.
+#### **Schulamt (Schulaufsicht)**
 
-#### **Schulverwaltung**
+Das staatliche Schulamt gehört nicht zur Kommune, ist aber ein wichtiger Partner. Es öffnet den Zugang zu den Schulleitungen, etwa über Schulleitungskonferenzen. Außerdem verankert es Mobilitätsbildung in Fortbildungen und in der schulfachlichen Beratung.
 
-Die Schulverwaltung koordiniert organisatorische Abläufe rund um Mobilität im Schulbetrieb und stellt administrative Voraussetzungen sicher.
+#### **Schülerbeförderung**
 
 Zudem verantwortet sie häufig die **Schülerbeförderung und den Schülerspezialverkehr**: Sie prüft Anspruchsberechtigungen, stimmt Fahrzeiten und Haltestellen mit Verkehrsunternehmen ab, organisiert Beförderungen für Kinder mit besonderen Bedarfen und stellt die Verbindung zwischen schulischen Abläufen und dem öffentlichen Verkehr her.
 
@@ -67,7 +67,11 @@ Im Unterricht werden Mobilitätskompetenzen aufgebaut. Dazu gehören Radfahrtrai
 
 Die Schule organisiert Maßnahmen im direkten Schulalltag: Laufbusse, Rad-Buddy-Programme, Aufsichtsmodelle an Sammelpunkten oder Regeln zum Ankommen und Abholen. Zudem plant sie Aktionstage, Fahrradchecks und Kommunikationsmaßnahmen für Eltern und Kinder.
 
-Eine klare interne Zuständigkeit – etwa durch ein schulisches Mobilitätsteam – erleichtert die Umsetzung.
+Eine klare interne Zuständigkeit erleichtert die Umsetzung: Ein **Schulteam** aus Schulleitung, mobilitätsbeauftragter Lehrkraft, Eltern, Schüler:innen, OGS und Polizei hält seine Ziele für ein Schuljahr im **Schulweg-Kompass** fest. Das sind wenige Schritte, die dafür verbindlich sind und von Schulleitung, Schulteam und Kommune unterschrieben werden.
+
+#### **Kinder beteiligen**
+
+Die Sicht der Kinder fließt über zwei Termine mit denselben Kindern ein: eine **Wirkstatt** in der Schule und an einem anderen Tag eine **Begehung** ihrer Wege. Am Schulwegcheck der Erwachsenen nehmen Grundschulkinder nicht teil, das würde sie überfordern.
 
 #### **Offener Ganztag (OGS)**
 
@@ -93,4 +97,4 @@ Auch die Meldung von Barrieren oder Gefahrenstellen an Schule oder Verwaltung tr
 
 ### **4. Zusammenarbeit als Erfolgsfaktor**
 
-Die Umsetzung schulischer Mobilitätsmaßnahmen gelingt dann gut, wenn Zuständigkeiten klar sind und abgestimmte Kommunikationswege bestehen. Regelmäßige Absprachen zwischen Schule und Verwaltung sowie gemeinsame Aktionsformate sorgen dafür, dass Maßnahmen nachhaltig wirken und im Alltag tatsächlich ankommen.
+Die Umsetzung schulischer Mobilitätsmaßnahmen gelingt dann gut, wenn Zuständigkeiten klar sind und abgestimmte Kommunikationswege bestehen. Regelmäßige Absprachen zwischen Schule und Verwaltung sowie gemeinsame Aktionsformate sorgen dafür, dass Maßnahmen nachhaltig wirken und im Alltag tatsächlich ankommen. Einmal im Jahr prüft die Steuerungsgruppe gemeinsam mit den Schulteams, was umgesetzt wurde, und schreibt Ziele und Schulweg-Kompass fort.
