@@ -1,0 +1,42 @@
+---
+/**
+ * Hervorgehobenes Zitat mit Quelle.
+ * <Zitat quelle="Hartmut Rosa">Eine gute Hülle schützt und bleibt durchlässig.</Zitat>
+ */
+interface Props {
+	quelle?: string;
+}
+const { quelle } = Astro.props;
+---
+
+<figure class="zitat not-content">
+	<blockquote><slot /></blockquote>
+	{quelle && <figcaption>{quelle}</figcaption>}
+</figure>
+
+<style>
+	.zitat {
+		margin: 2rem 0;
+		padding: 1.25rem 1.5rem;
+		border-radius: var(--swn-radius);
+		background: var(--swn-gelb-hell);
+	}
+	blockquote {
+		margin: 0;
+		font-family: var(--swn-display);
+		font-size: var(--sl-text-xl);
+		line-height: 1.35;
+		color: var(--sl-color-white);
+	}
+	blockquote::before {
+		content: '„';
+	}
+	blockquote::after {
+		content: '“';
+	}
+	figcaption {
+		margin-top: 0.6rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+</style>

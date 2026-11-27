@@ -39,17 +39,20 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 
 ## Design-Tokens
 
+- Grundlage ist das Elkmann Design System in der Fassung des COM-B-Atlas (11/2026): Elch-Bildmarke in Elchbraun (`--swn-braun` #1F1907), Signalgelb (`--swn-gelb` #F5E500) als Markenfarbe, weißer Grund.
 - Alle Farben und Schriften stehen in `src/styles/tokens.css`. In Komponenten stehen keine festen Farbwerte, sondern nur `var(--swn-…)` oder `var(--sl-…)`.
-- Bereichsfarben: Grundlagen grün (`--swn-grundlagen`), Kommunen braun (`--swn-kommunen`), Schulen gelb (`--swn-schulen`), Eltern blau (`--swn-eltern`). Für Hintergründe gibt es jeweils eine `-hell`-Variante.
-- Die Markenfarbe ist Gelb (`--swn-gelb`), Text auf Gelb ist immer `--swn-braun`.
-- Schrift: Atkinson Hyperlegible, selbst gehostet über `@fontsource`. **Keine Google-Fonts-Einbindung, keine externen CDNs.**
-- Hell- und Dunkelmodus müssen beide funktionieren. Kontraste nach WCAG 2.1 AA.
+- **Signalgelb nur als Fläche**, Text darauf immer `--swn-braun`. Gelb ist nie Textfarbe auf Weiß. Links im Hellmodus sind `#6B5D00`.
+- Bereichsfarben: Grundlagen grün (`--swn-grundlagen`), Kommunen braun (`--swn-kommunen`), Schulen ocker (`--swn-schulen`), Eltern blau (`--swn-eltern`). Für Hintergründe gibt es jeweils eine `-hell`-Variante.
+- Schriften, selbst gehostet über `@fontsource`: **Viga** für Überschriften (`--swn-display`), **Atkinson Hyperlegible** für Fließtext. **Keine Google-Fonts-Einbindung, keine externen CDNs.**
+- Bildmarke: `src/assets/elch.svg` auf hellem Grund, `src/assets/elch-hell.svg` im Dunkelmodus. Nie die dunkle Marke auf dunklem Grund, nicht verzerren oder umfärben.
+- Kategorien von Karten werden mit einem farbigen **oberen** Rand (3–6 px) markiert, nicht mit einem Seitenbalken. Keine Verläufe, keine Emojis in Bedienelementen.
+- Hell- und Dunkelmodus müssen beide funktionieren. Kontraste nach WCAG 2.1 AA (Text ≥ 4,5:1).
 
 ## Komponenten (`src/components/`)
 
-- `Kopfzeile.astro`, `Seitentitel.astro` (Brotkrümel, Bereichsfarbe, Zugangs-Badge) und `Fusszeile.astro` ersetzen die Starlight-Komponenten Header, PageTitle und Footer.
-- `Zielgruppenkachel.astro` und `Kachelraster.astro` werden für Einstiegskacheln verwendet.
-- Interaktivität nur als kleine Insel, wo sie wirklich nötig ist (z. B. der Filterkatalog in Phase 3).
+- `Kopfzeile.astro` (mit Handymenü für Seiten ohne Seitenleiste), `HandyMenueFuss.astro`, `Seitentitel.astro` (Brotkrümel, Bereichsfarbe, Zugangs-Badge) und `Fusszeile.astro` ersetzen die Starlight-Komponenten Header, MobileMenuFooter, PageTitle und Footer.
+- Für Inhalte (in `.mdx`-Seiten importierbar): `Zielgruppenkachel` + `Kachelraster`, `Schrittleiste` (Abläufe und Phasen), `Zitat`, `Downloadbox`, `NeuImNavi` (zuletzt aktualisierte Seiten), `Kompass` (gelbes Kompass-Icon), `BausteinKarte`.
+- Interaktivität nur als kleine Insel, wo sie wirklich nötig ist (z. B. der Filterkatalog).
 
 ## Datenschutz und Sicherheit
 

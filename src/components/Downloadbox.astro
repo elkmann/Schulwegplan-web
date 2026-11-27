@@ -1,0 +1,60 @@
+---
+/**
+ * Download-Box für Vorlagen und Material.
+ * <Downloadbox titel="Schulweg-Kompass (A2)" href="/medien/…/kompass.pdf" format="PDF" groesse="1,2 MB">Kurzbeschreibung</Downloadbox>
+ */
+interface Props {
+	titel: string;
+	href: string;
+	format?: string;
+	groesse?: string;
+}
+const { titel, href, format, groesse } = Astro.props;
+---
+
+<div class="download not-content">
+	<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+		<path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+	</svg>
+	<div class="text">
+		<a href={href} download>{titel}</a>
+		{(format || groesse) && <span class="meta">{[format, groesse].filter(Boolean).join(' · ')}</span>}
+		<div class="beschreibung"><slot /></div>
+	</div>
+</div>
+
+<style>
+	.download {
+		display: flex;
+		gap: 0.9rem;
+		align-items: flex-start;
+		margin: 1.5rem 0;
+		padding: 1rem 1.2rem;
+		border-radius: var(--swn-radius);
+		border: 1px solid var(--sl-color-hairline);
+		border-top: 3px solid var(--swn-gelb);
+		box-shadow: var(--swn-schatten);
+		color: var(--sl-color-white);
+	}
+	.text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	a {
+		font-weight: 700;
+		color: var(--sl-color-white);
+		text-underline-offset: 3px;
+	}
+	.meta {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	.beschreibung {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
+	.beschreibung :global(p) {
+		margin: 0;
+	}
+</style>

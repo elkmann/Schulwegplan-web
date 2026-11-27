@@ -1,0 +1,92 @@
+---
+/**
+ * Schritt-Leiste für Abläufe und Phasen (z. B. die fünf Phasen des SMM oder die Schritte eines Leitfadens).
+ * Nebeneinander ab Tablet-Breite, untereinander auf dem Handy. Optional verlinkt.
+ *
+ * <Schrittleiste schritte={[{ titel: 'Analyse', text: '…', href: '/…/' }, …]} />
+ */
+interface Schritt {
+	titel: string;
+	text?: string;
+	href?: string;
+}
+interface Props {
+	schritte: Schritt[];
+	label?: string;
+}
+const { schritte, label = 'Ablauf' } = Astro.props;
+---
+
+<ol class="schritte not-content" aria-label={label} style={`--n: ${schritte.length}`}>
+	{
+		schritte.map((s, i) => (
+			<li>
+				<span class="nr" aria-hidden="true">{i + 1}</span>
+				<div>
+					<p class="titel">{s.href ? <a href={s.href}>{s.titel}</a> : s.titel}</p>
+					{s.text && <p class="text">{s.text}</p>}
+				</div>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.schritte {
+		display: grid;
+		gap: 0.75rem;
+		list-style: none;
+		margin: 1.25rem 0 2rem;
+		padding: 0;
+	}
+	@media (min-width: 50rem) {
+		.schritte {
+			grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+			gap: 0;
+		}
+		li + li {
+			border-inline-start: 0 !important;
+		}
+	}
+	li {
+		display: flex;
+		gap: 0.75rem;
+		align-items: flex-start;
+		margin: 0;
+		padding: 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		background: var(--sl-color-black);
+		border-top: 3px solid var(--swn-gelb);
+	}
+	.nr {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 1.9rem;
+		height: 1.9rem;
+		border-radius: 50%;
+		background: var(--swn-braun);
+		color: #fff;
+		font-family: var(--swn-display);
+		font-size: var(--sl-text-sm);
+	}
+	:global(:root[data-theme='dark']) .nr {
+		background: var(--swn-gelb);
+		color: var(--swn-braun);
+	}
+	.titel {
+		margin: 0;
+		font-family: var(--swn-display);
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-white);
+	}
+	.titel a {
+		color: inherit;
+	}
+	.text {
+		margin: 0.25rem 0 0;
+		font-size: var(--sl-text-sm);
+		line-height: 1.45;
+		color: var(--sl-color-gray-2);
+	}
+</style>

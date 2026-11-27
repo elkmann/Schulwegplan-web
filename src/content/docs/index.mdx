@@ -6,6 +6,10 @@ bereich: start
 hero:
   title: Kinder sicher und selbstständig zur Schule
   tagline: Das SchulwegNAVI bündelt Wissen, Leitfäden und praxiserprobte Bausteine für schulisches Mobilitätsmanagement – für Kommunen, Schulen und alle, die Schulwege kindgerecht gestalten wollen.
+  image:
+    light: ../../assets/elch.svg
+    dark: ../../assets/elch-hell.svg
+    alt: ""
   actions:
     - text: Grundlagen lesen
       link: /grundlagen/
@@ -17,6 +21,8 @@ hero:
 
 import Zielgruppenkachel from '../../components/Zielgruppenkachel.astro';
 import Kachelraster from '../../components/Kachelraster.astro';
+import Schrittleiste from '../../components/Schrittleiste.astro';
+import NeuImNavi from '../../components/NeuImNavi.astro';
 
 ## Wo möchtest du einsteigen?
 
@@ -31,6 +37,23 @@ import Kachelraster from '../../components/Kachelraster.astro';
 		Warum Kinder ihren Schulweg verlieren und was kindliche Entwicklung mit Verkehrsplanung zu tun hat.
 	</Zielgruppenkachel>
 </Kachelraster>
+
+## So läuft schulisches Mobilitätsmanagement
+
+Kommune und Schule arbeiten in fünf Phasen zusammen – und danach Jahr für Jahr im Kreislauf. Weniger ist dabei mehr: wenige Maßnahmen an den wichtigsten Stellen, dafür verbindlich.
+
+<Schrittleiste
+	label="Die fünf Phasen des schulischen Mobilitätsmanagements"
+	schritte={[
+		{ titel: 'Analyse', text: 'Steuerungsgruppe, Planungswerkstatt, Schulwegcheck, Wirkstatt mit Kindern' },
+		{ titel: 'Konzept', text: 'Schulteam, Schulweg-Kompass, Maßnahmenplan' },
+		{ titel: 'Beschluss', text: 'Verankerung in Schulkonferenz und Rat' },
+		{ titel: 'Umsetzung', text: 'Schulwegplan, 0. Elternabend, Aktionen im Alltag' },
+		{ titel: 'Evaluation', text: 'Jahresauswertung, Ziele fortschreiben' },
+	]}
+/>
+
+→ [Mehr zum Konzept](/kommunen/konzept/)
 
 ## Schnell ins Tun
 
@@ -50,4 +73,4 @@ import Kachelraster from '../../components/Kachelraster.astro';
 
 ## Neu im NAVI
 
-Hier erscheinen künftig die zuletzt aktualisierten Seiten.
+<NeuImNavi anzahl={6} />

@@ -1,0 +1,75 @@
+---
+/**
+ * „Neu im NAVI“: die zuletzt aktualisierten Seiten (Frontmatter `aktualisiert`).
+ * Übersichtsseiten, Startseite und rechtliche Seiten bleiben außen vor.
+ */
+import { getCollection } from 'astro:content';
+
+interface Props {
+	anzahl?: number;
+}
+const { anzahl = 6 } = Astro.props;
+
+const ausgenommen = new Set(['index', 'impressum', 'datenschutz', 'kontakt']);
+const seiten = (await getCollection('docs'))
+	.filter((s) => s.data.aktualisiert && !ausgenommen.has(s.id) && !/(^|\/)index$/.test(s.id) && s.data.bereich !== 'start')
+	.sort((a, b) => b.data.aktualisiert!.getTime() - a.data.aktualisiert!.getTime() || a.data.title.localeCompare(b.data.title, 'de'))
+	.slice(0, anzahl);
+
+const bereichLabel: Record<string, string> = {
+	grundlagen: 'Grundlagen',
+	kommunen: 'für Kommunen',
+	schulen: 'für Schulen',
+	eltern: 'für Eltern',
+};
+const datum = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<ul class="neu not-content">
+	{
+		seiten.map((s) => (
+			<li data-bereich={s.data.bereich}>
+				<span class="meta">
+					{bereichLabel[s.data.bereich]} · aktualisiert am {datum(s.data.aktualisiert!)}
+				</span>
+				<a href={`/${s.id}/`}>{s.data.title}</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.neu {
+		display: grid;
+		gap: 0;
+		list-style: none;
+		margin: 1rem 0 2rem;
+		padding: 0;
+		border-top: 1px solid var(--sl-color-hairline);
+	}
+	li {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: 0.8rem 0 0.8rem 0.9rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+		border-inline-start: 4px solid var(--bereich-farbe, var(--swn-gelb));
+	}
+	li[data-bereich='grundlagen'] { --bereich-farbe: var(--swn-grundlagen); }
+	li[data-bereich='kommunen'] { --bereich-farbe: var(--swn-kommunen); }
+	li[data-bereich='schulen'] { --bereich-farbe: var(--swn-schulen); }
+	li[data-bereich='eltern'] { --bereich-farbe: var(--swn-eltern); }
+	.meta {
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+	a {
+		color: var(--sl-color-white);
+		font-weight: 700;
+		text-decoration: none;
+	}
+	a:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+</style>

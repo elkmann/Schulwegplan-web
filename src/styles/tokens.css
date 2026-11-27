@@ -1,22 +1,27 @@
 /*
  * Design-Tokens SchulwegNAVI
- * Alle Farben, Schriften und Abstände werden hier zentral gepflegt.
- * Komponenten verwenden nur diese Variablen, keine festen Farbwerte.
+ * Angelehnt an das Elkmann Design System (Stand Atlas 11/2026):
+ * Elch-Bildmarke in Elchbraun, Signalgelb als Markenfarbe, Viga für Überschriften.
+ * Fließtext: Atkinson Hyperlegible (besonders gut lesbar).
+ * Alle Farben und Schriften werden hier zentral gepflegt. Komponenten nutzen nur diese Variablen.
+ * Kontraste geprüft (WCAG 2.1 AA): Text ≥ 4,5:1 in Hell und Dunkel.
  */
 
 :root {
-	/* Schrift – selbst gehostet über @fontsource, keine Google-Fonts-Einbindung */
+	/* Schriften – selbst gehostet über @fontsource, keine Google-Fonts-Einbindung */
 	--sl-font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--swn-display: 'Viga', 'Atkinson Hyperlegible', system-ui, sans-serif;
 
 	/* Markenfarben */
-	--swn-gelb: #f5c518;
-	--swn-gelb-dunkel: #8a6a00;
-	--swn-braun: #3b2f1e;
+	--swn-gelb: #f5e500; /* Signalgelb – nur als Fläche, Text darauf immer --swn-braun (13,4:1) */
+	--swn-gelb-hover: #e0d200;
+	--swn-gelb-hell: #fff6a8;
+	--swn-braun: #1f1907; /* Elchbraun der Bildmarke */
 
-	/* Bereichsfarben (wie die Notion-Kategorien) */
+	/* Bereichsfarben (wie die Notion-Kategorien), als Text auf Weiß ≥ 5:1 */
 	--swn-grundlagen: #2f7d4f;
 	--swn-kommunen: #8b5e34;
-	--swn-schulen: #9a7200;
+	--swn-schulen: #806000;
 	--swn-eltern: #2b6cb0;
 
 	/* Weiche Hintergründe je Bereich, z. B. für Kacheln */
@@ -25,22 +30,23 @@
 	--swn-schulen-hell: #fbf3d6;
 	--swn-eltern-hell: #e6eef8;
 
-	--swn-radius: 0.75rem;
-	--swn-schatten: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.06);
+	--swn-radius: 0.5rem;
+	--swn-schatten: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 14px -2px rgb(0 0 0 / 0.08);
 }
 
 /* Dunkelmodus (Starlight-Standard) */
 :root {
-	--sl-color-accent-low: #3a2f05;
-	--sl-color-accent: #c99a00;
-	--sl-color-accent-high: #ffe58a;
+	--sl-color-accent-low: #3a3600;
+	--sl-color-accent: #f5e500;
+	--sl-color-accent-high: #fff6a8;
 }
 
 /* Hellmodus */
 :root[data-theme='light'] {
-	--sl-color-accent-low: #fbf0c4;
-	--sl-color-accent: #8a6a00;
-	--sl-color-accent-high: #3b2f1e;
+	--sl-color-accent-low: #fff6a8;
+	--sl-color-accent: #6b5d00; /* Links und Akzenttext, 6,6:1 auf Weiß */
+	--sl-color-accent-high: #1f1907;
+	--sl-color-text-accent: #6b5d00;
 	--sl-color-white: #1d1a14;
 	--sl-color-gray-1: #2b2720;
 	--sl-color-black: #ffffff;
@@ -49,15 +55,75 @@
 :root[data-theme='dark'] {
 	--swn-grundlagen: #6cc492;
 	--swn-kommunen: #d6a878;
-	--swn-schulen: #f5c518;
+	--swn-schulen: #f5e500;
 	--swn-eltern: #7fb2ec;
 	--swn-grundlagen-hell: #16281e;
 	--swn-kommunen-hell: #2a2117;
-	--swn-schulen-hell: #2b2408;
+	--swn-schulen-hell: #2b2808;
 	--swn-eltern-hell: #15212f;
+	--swn-gelb-hell: #3a3600;
+}
+
+/* Überschriften in der Markenschrift */
+.sl-markdown-content :is(h1, h2, h3),
+h1#_top,
+.hero h1,
+.site-title {
+	font-family: var(--swn-display);
+	font-weight: 400;
+	letter-spacing: 0;
+}
+.site-title {
+	color: var(--sl-color-white);
 }
 
 /* Ruhiger, gut lesbarer Fließtext */
 .sl-markdown-content {
 	line-height: 1.7;
+}
+
+/* Links: Unterstreichung bleibt, beim Hover kräftiger */
+.sl-markdown-content a:not(:where(.not-content *)) {
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+	text-decoration-thickness: 2px;
+}
+
+/* Textmarkierung in Signalgelb */
+::selection {
+	background: var(--swn-gelb);
+	color: var(--swn-braun);
+}
+
+/* Primäre Buttons (Starlight-Hero) in Signalgelb mit Elchbraun */
+.sl-link-button.primary,
+.action.primary {
+	background: var(--swn-gelb) !important;
+	border-color: var(--swn-gelb) !important;
+	color: var(--swn-braun) !important;
+}
+.sl-link-button.primary:hover,
+.action.primary:hover {
+	background: var(--swn-gelb-hover) !important;
+}
+
+/* Hinweisboxen (:::note usw.) ruhiger, ohne Seitenbalken-Optik */
+.starlight-aside {
+	border-radius: var(--swn-radius);
+}
+
+/* Startseite: Bildmarke im Kopfbereich auf dem Handy kleiner */
+@media (max-width: 50rem) {
+	.hero img {
+		width: 9rem;
+		height: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
 }

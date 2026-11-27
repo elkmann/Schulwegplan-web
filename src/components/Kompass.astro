@@ -1,0 +1,24 @@
+---
+/**
+ * Gelbes Kompass-Icon (Markenelement SchulwegNAVI). Rein dekorativ.
+ */
+interface Props {
+	groesse?: number;
+}
+const { groesse = 40 } = Astro.props;
+---
+
+<svg class="kompass" viewBox="0 0 48 48" width={groesse} height={groesse} aria-hidden="true">
+	<circle cx="24" cy="24" r="22" fill="var(--swn-gelb)" />
+	<circle cx="24" cy="24" r="16.5" fill="none" stroke="var(--swn-braun)" stroke-width="2" />
+	<path d="M24 9.5 28.5 24h-9z" fill="var(--swn-braun)" />
+	<path d="M24 38.5 19.5 24h9z" fill="#fff" stroke="var(--swn-braun)" stroke-width="1.5" stroke-linejoin="round" />
+	<circle cx="24" cy="24" r="2.2" fill="var(--swn-braun)" />
+</svg>
+
+<style>
+	.kompass {
+		flex: none;
+		vertical-align: middle;
+	}
+</style>

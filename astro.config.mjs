@@ -14,16 +14,23 @@ export default defineConfig({
 				'Schulisches Mobilitätsmanagement für Kommunen und Schulen: Grundlagen, Leitfäden und Bausteine für selbstständige Schulwege.',
 			defaultLocale: 'root',
 			locales: { root: { label: 'Deutsch', lang: 'de' } },
-			// Platzhalter-Logo (Kompass). Wird in Phase 5 durch den Elch ersetzt.
-			logo: { src: './src/assets/logo.svg' },
+			// Elch-Bildmarke aus dem Elkmann Design System
+			// Im Dunkelmodus die helle Variante (nie die dunkle Marke auf dunklem Grund)
+			logo: { light: './src/assets/elch.svg', dark: './src/assets/elch-hell.svg', alt: '' },
 			favicon: '/favicon.svg',
 			credits: false,
 			lastUpdated: false,
-			customCss: ['@fontsource/atkinson-hyperlegible/400.css', '@fontsource/atkinson-hyperlegible/700.css', './src/styles/tokens.css'],
+			customCss: [
+				'@fontsource/atkinson-hyperlegible/400.css',
+				'@fontsource/atkinson-hyperlegible/700.css',
+				'@fontsource/viga/400.css',
+				'./src/styles/tokens.css',
+			],
 			components: {
 				Header: './src/components/Kopfzeile.astro',
 				PageTitle: './src/components/Seitentitel.astro',
 				Footer: './src/components/Fusszeile.astro',
+				MobileMenuFooter: './src/components/HandyMenueFuss.astro',
 			},
 			routeMiddleware: './src/seitenleiste.ts',
 			sidebar: [
