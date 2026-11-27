@@ -9,14 +9,17 @@ interface Props {
 	href: string;
 	cta: string;
 	bereich: 'grundlagen' | 'kommunen' | 'schulen' | 'eltern' | 'start';
+	/** Optionale Figur (Open Peeps) unter /medien/illustrationen/, rein dekorativ */
+	bild?: string;
 }
-const { titel, href, cta, bereich } = Astro.props;
+const { titel, href, cta, bereich, bild } = Astro.props;
 ---
 
-<article class="kachel not-content" data-bereich={bereich}>
+<article class:list={['kachel not-content', { 'mit-bild': bild }]} data-bereich={bereich}>
 	<h3><a href={href}>{titel}</a></h3>
 	<div class="text"><slot /></div>
 	<span class="cta" aria-hidden="true">{cta} →</span>
+	{bild && <img class="figur" src={bild} alt="" loading="lazy" decoding="async" />}
 </article>
 
 <style>
@@ -70,6 +73,23 @@ const { titel, href, cta, bereich } = Astro.props;
 	}
 	.text :global(p) {
 		margin: 0;
+	}
+	.mit-bild {
+		padding-inline-end: 7.5rem;
+		min-height: 13rem;
+	}
+	.figur {
+		position: absolute;
+		right: 0.75rem;
+		bottom: 0;
+		height: 88%;
+		max-height: 12rem;
+		width: auto;
+		pointer-events: none;
+	}
+	/* Im Dunkelmodus Strichfiguren umkehren: helle Linien auf dunklem Grund */
+	:global(:root[data-theme='dark']) .figur {
+		filter: invert(1) hue-rotate(180deg);
 	}
 	.cta {
 		font-weight: 700;

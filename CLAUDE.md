@@ -45,6 +45,7 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 - Bereichsfarben: Grundlagen grün (`--swn-grundlagen`), Kommunen braun (`--swn-kommunen`), Schulen ocker (`--swn-schulen`), Eltern blau (`--swn-eltern`). Für Hintergründe gibt es jeweils eine `-hell`-Variante.
 - Schriften, selbst gehostet über `@fontsource`: **Viga** für Überschriften (`--swn-display`), **Atkinson Hyperlegible** für Fließtext. **Keine Google-Fonts-Einbindung, keine externen CDNs.**
 - Bildmarke: `src/assets/elch.svg` auf hellem Grund, `src/assets/elch-hell.svg` im Dunkelmodus. Nie die dunkle Marke auf dunklem Grund, nicht verzerren oder umfärben.
+- Illustrationen: **Open Peeps** (CC0, Pablo Stanley) unter `public/medien/illustrationen/` (Lizenz in `LIZENZ.md`). Schwarz-weiße Strichfiguren, auf hellem Feld oder im Dunkelmodus per `filter: invert(1)` umgekehrt. Open Peeps enthält nur Erwachsene, keine Kinder.
 - Kategorien von Karten werden mit einem farbigen **oberen** Rand (3–6 px) markiert, nicht mit einem Seitenbalken. Keine Verläufe, keine Emojis in Bedienelementen.
 - Hell- und Dunkelmodus müssen beide funktionieren. Kontraste nach WCAG 2.1 AA (Text ≥ 4,5:1).
 

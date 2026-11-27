@@ -7,9 +7,13 @@ hero:
   title: Kinder sicher und selbstständig zur Schule
   tagline: Das SchulwegNAVI bündelt Wissen, Leitfäden und praxiserprobte Bausteine für schulisches Mobilitätsmanagement – für Kommunen, Schulen und alle, die Schulwege kindgerecht gestalten wollen.
   image:
-    light: ../../assets/elch.svg
-    dark: ../../assets/elch-hell.svg
-    alt: ""
+    html: |
+      <div class="szene" role="img" aria-label="Illustration: Menschen gehen und fahren Rad auf einem gelben Weg">
+        <svg class="szene-weg" viewBox="0 0 400 340" aria-hidden="true"><path d="M-10 300 C 90 260, 130 330, 220 290 S 360 220, 410 240" fill="none" stroke="var(--swn-gelb)" stroke-width="34" stroke-linecap="round"/><path d="M-10 300 C 90 260, 130 330, 220 290 S 360 220, 410 240" fill="none" stroke="var(--swn-braun)" stroke-width="2" stroke-dasharray="10 12" opacity=".35"/></svg>
+        <img class="szene-rad" src="/medien/illustrationen/slider-4.svg" alt="" width="1228" height="980">
+        <img class="szene-geher1" src="/medien/illustrationen/peep-standing-26.svg" alt="" width="246" height="677">
+        <img class="szene-geher2" src="/medien/illustrationen/peep-standing-25.svg" alt="" width="246" height="713">
+      </div>
   actions:
     - text: Grundlagen lesen
       link: /grundlagen/
@@ -27,13 +31,13 @@ import NeuImNavi from '../../components/NeuImNavi.astro';
 ## Wo möchtest du einsteigen?
 
 <Kachelraster>
-	<Zielgruppenkachel titel="Ich bin Kommune" href="/kommunen/" cta="Zum Bereich Kommunen" bereich="kommunen">
+	<Zielgruppenkachel titel="Ich bin Kommune" href="/kommunen/" cta="Zum Bereich Kommunen" bereich="kommunen" bild="/medien/illustrationen/peep-standing-18.svg">
 		Konzept, Rollen und Kommunikation: wie Verwaltung, Politik und Schulen schulisches Mobilitätsmanagement gemeinsam aufbauen.
 	</Zielgruppenkachel>
-	<Zielgruppenkachel titel="Ich bin Schule" href="/schulen/" cta="Zum Bereich Schulen" bereich="schulen">
+	<Zielgruppenkachel titel="Ich bin Schule" href="/schulen/" cta="Zum Bereich Schulen" bereich="schulen" bild="/medien/illustrationen/peep-standing-17.svg">
 		Unterricht und Aktionen, Mobilitätsbildung und ein Jahresplan, der sich in den Schulalltag einfügt.
 	</Zielgruppenkachel>
-	<Zielgruppenkachel titel="Ich will verstehen" href="/grundlagen/" cta="Zu den Grundlagen" bereich="grundlagen">
+	<Zielgruppenkachel titel="Ich will verstehen" href="/grundlagen/" cta="Zu den Grundlagen" bereich="grundlagen" bild="/medien/illustrationen/peep-standing-22.svg">
 		Warum Kinder ihren Schulweg verlieren und was kindliche Entwicklung mit Verkehrsplanung zu tun hat.
 	</Zielgruppenkachel>
 </Kachelraster>
