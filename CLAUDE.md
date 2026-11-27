@@ -7,7 +7,7 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 
 - Antworten, Commit-Nachrichten, Code-Kommentare und Inhalte auf **Deutsch**.
 - Bezeichner im eigenen Code dürfen deutsch sein (`bereich`, `reihenfolge`, `zugang`). Framework-APIs bleiben englisch.
-- Leserinnen und Leser werden mit „Sie“ angesprochen. Für Personengruppen wird gegendert, möglichst neutral („Lehrkräfte“, „Beteiligte“).
+- Leserinnen und Leser werden **geduzt** („Hier findest du …“), wie in den Notion-Texten. Das gilt für alle Seiten, Buttons und Meldungen. Für Personengruppen wird gegendert, möglichst neutral („Lehrkräfte“, „Beteiligte“), sonst mit Doppelpunkt („Schüler:innen“) wie in den Notion-Texten.
 
 ## Speicherort
 
