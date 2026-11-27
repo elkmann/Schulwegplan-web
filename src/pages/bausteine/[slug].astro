@@ -15,15 +15,27 @@ export function getStaticPaths() {
 const { b } = Astro.props as { b: Baustein };
 
 // Markdown aus Supabase (ursprünglich Airtable-Rich-Text) → HTML.
-// - Überschriften eine Ebene tiefer (Seitentitel ist H1)
 // - Links ohne http(s)/mailto, z. B. interne Airtable-Dateien „file-service://…“, werden zu reinem Text
 // - einfache Zeilenumbrüche bleiben erhalten (breaks), Airtable trennt Abschnitte oft nur so
 const md = (b.beschreibung ?? '')
-	.replace(/^(#{1,5}) /gm, '#$1 ')
 	.replace(/\[([^\]]*)\]\((?!https?:\/\/|mailto:|\/)[^)]*\)/g, '$1')
 	.replace(/\S*\]\(file-service:\/\/[^)]*\)/g, '') // kaputte Airtable-Dateiverweise ohne „[“
 	.replace(/­/g, '');
-const html = b.beschreibung ? await marked.parse(md, { breaks: true }) : '';
+// Überschriften aufräumen: Fettdruck in Überschriften entfernen, leere Überschriften streichen,
+// Ebenen so verschieben, dass die erste Überschrift eine H2 ist (der Seitentitel ist H1)
+const md2 = (() => {
+	let m = md
+		.replace(/^#\s+(?=\S)/gm, '') // H1 im Text ist ein Formatierungsfehler → normaler Absatz
+		.replace(/^(#{2,6})\s+\*\*(.*?)\*\*\s*$/gm, '$1 $2')
+		.replace(/^#{1,6}\s*$/gm, '');
+	const ebenen = [...m.matchAll(/^(#{1,6}) \S/gm)].map((x) => x[1].length);
+	if (ebenen.length) {
+		const d = Math.min(...ebenen) - 2;
+		if (d !== 0) m = m.replace(/^(#{1,6}) (?=\S)/gm, (_, h: string) => '#'.repeat(Math.min(6, Math.max(2, h.length - d))) + ' ');
+	}
+	return m;
+})();
+const html = b.beschreibung ? await marked.parse(md2, { breaks: true }) : '';
 
 const querverweise = [...new Map(b.handlungsfelder.flatMap((f) => seitenJeFeld[f] ?? []).map((s) => [s.href, s])).values()];
 const aehnliche = bausteine

@@ -1,6 +1,6 @@
 ---
 title: "Förderung von Mobilitätskompetenz (Wissen, Können, Haltung)"
-description: ""
+description: "Mobilitätskompetenz außerhalb des Unterrichts fördern: Wie Kommunen mit Vereinen und Bildungseinrichtungen Wissen, Können und Haltung stärken."
 bereich: kommunen
 reihenfolge: 10
 parent: "kommunen/konzept/kinder-und-jugendliche-empowern"
@@ -13,7 +13,7 @@ quelle:
 
 Die Förderung von Mobilitätskompetenz endet nicht am Schultor. Auch außerhalb des Unterrichts können Kommunen gemeinsam mit Vereinen, Werkstätten und Bildungseinrichtungen wichtige Impulse setzen. Entscheidend ist der Dreiklang **Wissen – Können – Haltung**, der Kindern eine sichere, nachhaltige und selbstständige Mobilität ermöglicht.
 
-#### **Wissen**
+## **Wissen**
 
 Kinder sollen wissen, an wen sie sich wenden können und welche Angebote es vor Ort gibt. Dazu gehören:
 
@@ -25,7 +25,7 @@ Kinder sollen wissen, an wen sie sich wenden können und welche Angebote es vor 
   - regionale Mobilitätsangebote kennen (z. B. Carsharing, Radverleihsysteme).
 **Kommunale Rolle:** Netzwerke sichtbar machen, Zugänge erleichtern und Informationen gebündelt bereitstellen (z. B. in Schulwegplänen, Apps oder über Aushänge in Schulen und Kitas).
 
-#### **Können**
+## **Können**
 
 Praxisnähe ist entscheidend, um Kinder in ihrem Alltag handlungssicher zu machen. Außerschulische Lernorte und Aktivitäten spielen dabei eine große Rolle:
 
@@ -35,7 +35,7 @@ Praxisnähe ist entscheidend, um Kinder in ihrem Alltag handlungssicher zu mache
 - **Volkshochschule oder Jugendzentren**: Angebote gezielt für Kinder und Jugendliche – von „Rad & Technik“ bis „ÖPNV verstehen“.
 **Kommunale Rolle:** Angebote initiieren, fördern oder koordinieren und sicherstellen, dass sie für Kinder leicht erreichbar und niedrigschwellig sind.
 
-#### **Haltung**
+## **Haltung**
 
 Durch positive Erlebnisse verankern Kinder den Wert eigenständiger Mobilität. Wenn Mobilität Spaß macht und Stolz vermittelt, entsteht Motivation fürs Leben.
 

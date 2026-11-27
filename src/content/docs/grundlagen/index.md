@@ -1,6 +1,6 @@
 ---
 title: "Schulweg NAVI – Grundlagen"
-description: "Sichere und nachhaltige Mobilität für Kinder und Jugendliche entsteht nicht zufällig.\nSie braucht ein fundiertes Verständnis ihrer Bedürfnisse – von Entwicklungsstufen über räumliche Rahmenbedingungen bis hin zu gesundheitlichen Aspekten. Die Grundlagen des Schulweg NAVI bündeln dieses Wissen und schaffen Orientierung für eine wirksame Schulwegplanung."
+description: "Grundlagen für sichere, selbstständige Schulwege: kindliche Entwicklung, Risikokompetenz, kindgerechte Infrastruktur und Mobilität vom Kind her gedacht."
 bereich: grundlagen
 reihenfolge: 0
 zugang: offen

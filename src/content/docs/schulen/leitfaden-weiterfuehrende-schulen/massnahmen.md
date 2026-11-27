@@ -1,6 +1,6 @@
 ---
 title: "Maßnahmenplanung – Vom Ist-Zustand zur Umsetzung"
-description: ""
+description: "Phase 3 des Leitfadens: aus der Bestandsaufnahme wenige, wirksame Maßnahmen ableiten – für Infrastruktur, Organisation und Mobilitätsbildung."
 bereich: schulen
 reihenfolge: 30
 parent: "schulen/leitfaden-weiterfuehrende-schulen"
@@ -16,11 +16,11 @@ quelle:
 
 In dieser Phase werden die Erkenntnisse aus der Bestandsaufnahme (Phase 1) in konkrete, wirksame Handlungsstrategien überführt. Ziel ist die Erarbeitung eines maßgeschneiderten Maßnahmenkatalogs, der sowohl infrastrukturelle Verbesserungen als auch pädagogische Impulse umfasst.
 
-#### 1. Lern- und Mobilitätsziele der Phase
+## 1. Lern- und Mobilitätsziele der Phase
 
 - **Mobilitätsziel:** Festlegung eines priorisierten Maßnahmenplans zur Steigerung der Verkehrssicherheit und zur Förderung umweltfreundlicher Verkehrsmittel.
 - **Lernziel:** Förderung der **Gestaltungskompetenz**. Die Beteiligten lernen, komplexe Problemlagen in realisierbare Lösungsschritte zu unterteilen und dabei verschiedene Interessen (Sicherheit, Kosten, Machbarkeit) abzuwägen.
-#### 2. Hintergründe der Maßnahmenentwicklung
+## 2. Hintergründe der Maßnahmenentwicklung
 
 Die Planung folgt dem Prinzip der Ganzheitlichkeit, indem sie verschiedene Fachdisziplinen miteinander verknüpft:
 
@@ -34,18 +34,17 @@ Kleine gestalterische Veränderungen im Umfeld ("Nudges") können das Verhalten 
 
 > BNE-Verknüpfung: Partizipative Stadtgestaltung: Die Maßnahmenplanung bietet einen idealen Anknüpfungspunkt für die Bildung für nachhaltige Entwicklung (BNE). Indem Schüler:innen aktiv an der Gestaltung ihres Umfelds mitwirken, erfahren sie Selbstwirksamkeit im Sinne von SDG 11 (Nachhaltige Städte). SMM wird so zum praktischen Lernfeld für demokratische Teilhabe.
 
-#### 3. Handlungsoptionen und Maßnahmenbereiche
+## 3. Handlungsoptionen und Maßnahmenbereiche
 
 Die Maßnahmen lassen sich in drei zentrale Kategorien unterteilen:
 
-|   |   |   |
-| --- | --- | --- |
 | **Bereich** | **Konkrete Handlungsoptionen** | **Zielsetzung** |
+| --- | --- | --- |
 | **Infrastruktur** | Bau von überdachten Radständern, Einrichtung von Elternhaltestellen (Hol- und Bringzonen), Markierung von Rad-Schutzstreifen. | Erhöhung des Komforts und der objektiven Sicherheit. |
 | **Organisation** | Erstellung eines digitalen Schulwegplans, Anpassung von Unterrichtszeiten an ÖPNV-Taktungen, Einführung eines Fahrrad-Leihsystems. | Optimierung der Rahmenbedingungen für den Umweltverbund. |
 | **Pädagogik / Kommunikation** | Fahrrad-Aktionstage, ÖPNV-Training für die Erprobungsstufe, Wettbewerbe (z. B. Stadtradeln), Mobilitäts-Curriculum. | Aufbau von Mobilitätskompetenz und Motivation. |
 
-#### 4. Workshop-Design: "Die Planungswerkstatt"
+## 4. Workshop-Design: "Die Planungswerkstatt"
 
 Die Einbindung der Schulgemeinschaft in die Auswahl der Maßnahmen sichert die spätere Akzeptanz.
 
@@ -55,7 +54,7 @@ Die Einbindung der Schulgemeinschaft in die Auswahl der Maßnahmen sichert die s
   Maßnahmen mit hoher Wirkung und geringem Aufwand ("Quick Wins") sollten sofort kommuniziert werden, um die Motivation im Prozess hochzuhalten.
 - Einbindung lokaler Behörden:
   Die Vorstellung der priorisierten Maßnahmen gegenüber der Stadtverwaltung ist essenziell, um die rechtliche Machbarkeit (StVO) und die Finanzierung (Fördermittel) zu klären.
-#### Checkliste
+## Checkliste
 
 - [ ] **Maßnahmen-Brainstorming:** Erfassung aller Ideen basierend auf den Mängeln aus Phase 1.
 - [ ] **Priorisierung:** Auswahl von 3-5 Kernmaßnahmen für das kommende Schuljahr.

@@ -17,7 +17,7 @@ const ohneSeitenleiste = !Astro.locals.starlightRoute.hasSidebar;
 <div class="kopfzeile">
 	<div class="titel"><SiteTitle /></div>
 
-	<nav class="hauptnav print:hidden" aria-label="Hauptnavigation">
+	<nav class="hauptnav print:hidden" aria-label="Bereiche">
 		<ul>
 			{
 				hauptnavigation.map((item) => (
@@ -47,7 +47,7 @@ const ohneSeitenleiste = !Astro.locals.starlightRoute.hasSidebar;
 							<path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
 						</svg>
 					</summary>
-					<nav class="handymenue-inhalt" aria-label="Hauptnavigation">
+					<nav class="handymenue-inhalt" aria-label="Bereiche">
 						<ul>
 							{hauptnavigation.map((item) => (
 								<li>

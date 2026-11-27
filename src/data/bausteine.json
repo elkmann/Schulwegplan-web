@@ -32,6 +32,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/einfuehrung-verkehrszaehmer-programm.webp",
+		"bildKlein": "/medien/bausteine/einfuehrung-verkehrszaehmer-programm-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -67,6 +68,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/regeln-auf-dem-schulweg.webp",
+		"bildKlein": "/medien/bausteine/regeln-auf-dem-schulweg-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -102,6 +104,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/blickkontakt-und-handzeichen.webp",
+		"bildKlein": "/medien/bausteine/blickkontakt-und-handzeichen-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -140,6 +143,7 @@
 		"dauer": "2 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/bordstein-training.webp",
+		"bildKlein": "/medien/bausteine/bordstein-training-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -175,6 +179,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/gesehen-werden.webp",
+		"bildKlein": "/medien/bausteine/gesehen-werden-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -210,6 +215,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/kinder-versprechen.webp",
+		"bildKlein": "/medien/bausteine/kinder-versprechen-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -239,6 +245,7 @@
 		"dauer": "15 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/eltern-verkehrsversprechen.webp",
+		"bildKlein": "/medien/bausteine/eltern-verkehrsversprechen-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -271,6 +278,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/pro-contra-rollenspiel.webp",
+		"bildKlein": "/medien/bausteine/pro-contra-rollenspiel-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -306,6 +314,7 @@
 		"dauer": "3 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/zauberstern-ritual.webp",
+		"bildKlein": "/medien/bausteine/zauberstern-ritual-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -342,6 +351,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/schulweg-geschichten.webp",
+		"bildKlein": "/medien/bausteine/schulweg-geschichten-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -374,6 +384,7 @@
 		"dauer": "2 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/plakataktion.webp",
+		"bildKlein": "/medien/bausteine/plakataktion-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -403,6 +414,7 @@
 		"dauer": "1 Tag",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/aktionswoche-zu-fuss-zur-schule.webp",
+		"bildKlein": "/medien/bausteine/aktionswoche-zu-fuss-zur-schule-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -432,6 +444,7 @@
 		"dauer": "1 Tag",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/aktionstag-gluehwuermchen.webp",
+		"bildKlein": "/medien/bausteine/aktionstag-gluehwuermchen-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -461,6 +474,7 @@
 		"dauer": "½ Tag",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/schulfest-froehlicher-schulweg.webp",
+		"bildKlein": "/medien/bausteine/schulfest-froehlicher-schulweg-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -496,6 +510,7 @@
 		"dauer": "2 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/stationenlauf-bewegung.webp",
+		"bildKlein": "/medien/bausteine/stationenlauf-bewegung-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -530,6 +545,7 @@
 		"dauer": "fortlaufend",
 		"dauerKategorie": "fortlaufend",
 		"bild": "/medien/bausteine/walking-bus-lebend.webp",
+		"bildKlein": "/medien/bausteine/walking-bus-lebend-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -562,6 +578,7 @@
 		"dauer": "30 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/toter-winkel-demo.webp",
+		"bildKlein": "/medien/bausteine/toter-winkel-demo-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -594,6 +611,7 @@
 		"dauer": "2 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/schnitzeljagd-im-ort.webp",
+		"bildKlein": "/medien/bausteine/schnitzeljagd-im-ort-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -626,6 +644,7 @@
 		"dauer": "1 Tag",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/nachtwanderung-und-lagerfeuer.webp",
+		"bildKlein": "/medien/bausteine/nachtwanderung-und-lagerfeuer-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -659,6 +678,7 @@
 		"dauer": "1 Tag",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/oepnv-tagesausflug.webp",
+		"bildKlein": "/medien/bausteine/oepnv-tagesausflug-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -695,6 +715,7 @@
 		"dauer": "90 Minuten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/radfahren-in-der-schule.webp",
+		"bildKlein": "/medien/bausteine/radfahren-in-der-schule-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -724,6 +745,7 @@
 		"dauer": "45 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/adac-elternmodul-kindersitz.webp",
+		"bildKlein": "/medien/bausteine/adac-elternmodul-kindersitz-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -759,6 +781,7 @@
 		"dauer": "2 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/oepnv-busschule.webp",
+		"bildKlein": "/medien/bausteine/oepnv-busschule-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -794,6 +817,7 @@
 		"dauer": "2 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/vku-fahrtwind.webp",
+		"bildKlein": "/medien/bausteine/vku-fahrtwind-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -830,6 +854,7 @@
 		"dauer": "4 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/schuelerlotsen-projekt.webp",
+		"bildKlein": "/medien/bausteine/schuelerlotsen-projekt-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -862,6 +887,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/verkehrswacht-bewegungsbox.webp",
+		"bildKlein": "/medien/bausteine/verkehrswacht-bewegungsbox-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -895,6 +921,7 @@
 		"dauer": "4 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/kiss-und-go-challange-vcd.webp",
+		"bildKlein": "/medien/bausteine/kiss-und-go-challange-vcd-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -930,6 +957,7 @@
 		"dauer": "5 Tage",
 		"dauerKategorie": "lang",
 		"bild": "/medien/bausteine/projektwoche-mobilitaet.webp",
+		"bildKlein": "/medien/bausteine/projektwoche-mobilitaet-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -966,6 +994,7 @@
 		"dauer": "30 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/bus-warnblink-testtag.webp",
+		"bildKlein": "/medien/bausteine/bus-warnblink-testtag-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1002,6 +1031,7 @@
 		"dauer": "½ Tag",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/querungs-rallye.webp",
+		"bildKlein": "/medien/bausteine/querungs-rallye-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1036,6 +1066,7 @@
 		"dauer": "2 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/rollen-und-gleiten.webp",
+		"bildKlein": "/medien/bausteine/rollen-und-gleiten-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1068,6 +1099,7 @@
 		"dauer": "2 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/oepnv-rallye-ticket-jagd.webp",
+		"bildKlein": "/medien/bausteine/oepnv-rallye-ticket-jagd-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1097,6 +1129,7 @@
 		"dauer": "90 Minuten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/eltern-workshop-rad-ueben.webp",
+		"bildKlein": "/medien/bausteine/eltern-workshop-rad-ueben-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1135,6 +1168,7 @@
 		"dauer": "2 Wochen",
 		"dauerKategorie": "lang",
 		"bild": "/medien/bausteine/bici-bus-fahrrad-bus.webp",
+		"bildKlein": "/medien/bausteine/bici-bus-fahrrad-bus-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1164,6 +1198,7 @@
 		"dauer": "1 Tag",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/schulkonferenz-beschluss-mobilitaet.webp",
+		"bildKlein": "/medien/bausteine/schulkonferenz-beschluss-mobilitaet-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1193,6 +1228,7 @@
 		"dauer": "45 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/eltern-infoabend-schulweg.webp",
+		"bildKlein": "/medien/bausteine/eltern-infoabend-schulweg-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1222,6 +1258,7 @@
 		"dauer": "fortlaufend",
 		"dauerKategorie": "fortlaufend",
 		"bild": "/medien/bausteine/schulteam-mobilitaet.webp",
+		"bildKlein": "/medien/bausteine/schulteam-mobilitaet-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1257,6 +1294,7 @@
 		"dauer": "fortlaufend",
 		"dauerKategorie": "fortlaufend",
 		"bild": "/medien/bausteine/ag-umwelt-klima-mobilitaet.webp",
+		"bildKlein": "/medien/bausteine/ag-umwelt-klima-mobilitaet-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1288,6 +1326,7 @@
 		"dauer": "½ Tag",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/schueler-vortrag-info-tag.webp",
+		"bildKlein": "/medien/bausteine/schueler-vortrag-info-tag-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1318,6 +1357,7 @@
 		"dauer": null,
 		"dauerKategorie": null,
 		"bild": "/medien/bausteine/folder-sichere-schulwege.webp",
+		"bildKlein": "/medien/bausteine/folder-sichere-schulwege-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1353,6 +1393,7 @@
 		"dauer": "5 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/schulweg-scouts.webp",
+		"bildKlein": "/medien/bausteine/schulweg-scouts-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1382,6 +1423,7 @@
 		"dauer": "2 Stunden",
 		"dauerKategorie": "mittel",
 		"bild": null,
+		"bildKlein": null,
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1419,6 +1461,7 @@
 		"dauer": "15 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": null,
+		"bildKlein": null,
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1452,6 +1495,7 @@
 		"dauer": "fortlaufend",
 		"dauerKategorie": "fortlaufend",
 		"bild": "/medien/bausteine/kita-to-school-schnupperschulweg.webp",
+		"bildKlein": "/medien/bausteine/kita-to-school-schnupperschulweg-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1485,6 +1529,7 @@
 		"dauer": "2 Wochen",
 		"dauerKategorie": "lang",
 		"bild": "/medien/bausteine/pace-car-programm.webp",
+		"bildKlein": "/medien/bausteine/pace-car-programm-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1515,6 +1560,7 @@
 		"dauer": "1 Tag",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/chalk-footprints-und-wegweiser.webp",
+		"bildKlein": "/medien/bausteine/chalk-footprints-und-wegweiser-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1544,6 +1590,7 @@
 		"dauer": "6 Wochen",
 		"dauerKategorie": "lang",
 		"bild": "/medien/bausteine/front-yard-activations.webp",
+		"bildKlein": "/medien/bausteine/front-yard-activations-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1575,6 +1622,7 @@
 		"dauer": "7 Tage",
 		"dauerKategorie": "lang",
 		"bild": null,
+		"bildKlein": null,
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1606,6 +1654,7 @@
 		"dauer": "1 Tag",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/stadtradeln.webp",
+		"bildKlein": "/medien/bausteine/stadtradeln-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1635,6 +1684,7 @@
 		"dauer": "6 Wochen",
 		"dauerKategorie": "lang",
 		"bild": "/medien/bausteine/playful-street-changex.webp",
+		"bildKlein": "/medien/bausteine/playful-street-changex-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1667,6 +1717,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/schlanke-schultasche.webp",
+		"bildKlein": "/medien/bausteine/schlanke-schultasche-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1702,6 +1753,7 @@
 		"dauer": "2 Wochen",
 		"dauerKategorie": "lang",
 		"bild": "/medien/bausteine/schulwegtagebuch.webp",
+		"bildKlein": "/medien/bausteine/schulwegtagebuch-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1736,6 +1788,7 @@
 		"dauer": "45 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/fahrradcheck-sicher-mit-dem-rad.webp",
+		"bildKlein": "/medien/bausteine/fahrradcheck-sicher-mit-dem-rad-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1771,6 +1824,7 @@
 		"dauer": "30 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/zu-fuss-zur-schule-lied.webp",
+		"bildKlein": "/medien/bausteine/zu-fuss-zur-schule-lied-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1801,6 +1855,7 @@
 		"dauer": "45 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/themen-elternabend-mobilitaet.webp",
+		"bildKlein": "/medien/bausteine/themen-elternabend-mobilitaet-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1833,6 +1888,7 @@
 		"dauer": "45 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/der-wegebaum.webp",
+		"bildKlein": "/medien/bausteine/der-wegebaum-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1865,6 +1921,7 @@
 		"dauer": "2 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/stadtfuehrer-in-werden-stadtsache.webp",
+		"bildKlein": "/medien/bausteine/stadtfuehrer-in-werden-stadtsache-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1900,6 +1957,7 @@
 		"dauer": "90 Minuten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/fassaden-bemalen.webp",
+		"bildKlein": "/medien/bausteine/fassaden-bemalen-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1932,6 +1990,7 @@
 		"dauer": "1 Woche",
 		"dauerKategorie": "lang",
 		"bild": "/medien/bausteine/wohnumfeld-erkundung.webp",
+		"bildKlein": "/medien/bausteine/wohnumfeld-erkundung-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1964,6 +2023,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/wir-bringen-uns-nach-hause.webp",
+		"bildKlein": "/medien/bausteine/wir-bringen-uns-nach-hause-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -1996,6 +2056,7 @@
 		"dauer": "45 Minuten",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/seiltanz-parcours.webp",
+		"bildKlein": "/medien/bausteine/seiltanz-parcours-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -2028,6 +2089,7 @@
 		"dauer": "90 Minuten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/wald-achtsamkeitsausflug.webp",
+		"bildKlein": "/medien/bausteine/wald-achtsamkeitsausflug-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -2060,6 +2122,7 @@
 		"dauer": "1 Unterrichtseinheit",
 		"dauerKategorie": "kurz",
 		"bild": "/medien/bausteine/hausnummern-rallye.webp",
+		"bildKlein": "/medien/bausteine/hausnummern-rallye-klein.webp",
 		"aktualisiert": "2026-11-12"
 	},
 	{
@@ -2092,6 +2155,7 @@
 		"dauer": "2 Unterrichtseinheiten",
 		"dauerKategorie": "mittel",
 		"bild": "/medien/bausteine/was-gibt-s-davon-in-deiner-stadt.webp",
+		"bildKlein": "/medien/bausteine/was-gibt-s-davon-in-deiner-stadt-klein.webp",
 		"aktualisiert": "2026-11-12"
 	}
 ]

@@ -1,6 +1,6 @@
 ---
 title: "Sichere Infrastruktur schaffen"
-description: ""
+description: "Sichere Infrastruktur für Schulwege: Wege, Querungen und Haltestellen aus Kinderperspektive prüfen und gemeinsam mit Polizei und Baulastträgern verbessern."
 bereich: kommunen
 reihenfolge: 30
 parent: "kommunen/konzept"

@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung"
-description: ""
+description: "Datenschutzerklärung von schulwegplan.de: welche Daten beim Besuch der Website verarbeitet werden, zu welchem Zweck und welche Rechte du hast."
 bereich: start
 reihenfolge: 91
 parent: "startseite"

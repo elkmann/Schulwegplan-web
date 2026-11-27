@@ -1,6 +1,6 @@
 ---
 title: "Bestandsaufnahme und Analyse – Daten als Basis für Veränderung"
-description: ""
+description: "Phase 2 des Leitfadens: Ist-Zustand erheben – Verkehrsmittelwahl per Handzeichenabfrage und Zählung, Schulwegcheck und vorhandene Daten nutzen."
 bereich: schulen
 reihenfolge: 20
 parent: "schulen/leitfaden-weiterfuehrende-schulen"
@@ -16,11 +16,11 @@ quelle:
 
 Nach der Schaffung der organisatorischen Basis (Phase 0) erfolgt die Ermittlung des Ist-Zustands. In dieser Phase wird die Erhebung belastbarer Daten durchgeführt, um subjektive Eindrücke durch Fakten zu ergänzen und passgenaue Maßnahmen abzuleiten.
 
-#### 1. Lern- und Mobilitätsziele der Phase
+## 1. Lern- und Mobilitätsziele der Phase
 
 - **Mobilitätsziel:** Identifikation der tatsächlichen Verkehrsmittelwahl (Modal Split) sowie der zentralen Schwachstellen und Gefahrenpunkte im Schulumfeld.
 - **Lernziel:** Förderung der **Data Literacy** (Datenauswertung) und der **Raumkompetenz**. Die Schüler:innen erlernen die analytische Betrachtung ihres Lebensraums und die kriteriengeleitete Benennung von Defiziten in der Infrastruktur.
-#### 2. Planerische und psychologische Hintergründe
+## 2. Planerische und psychologische Hintergründe
 
 **Verkehrsplanerische Perspektive:**
 
@@ -34,26 +34,25 @@ Der Fokus liegt auf der Differenz zwischen objektiver und subjektiver Sicherheit
 
 ---
 
-#### 3. Konkrete Handlungsoptionen und Methoden
+## 3. Konkrete Handlungsoptionen und Methoden
 
 Die Schule kann verschiedene Bausteine kombinieren, um ein umfassendes Bild zu erhalten:
 
-|   |   |   |
-| --- | --- | --- |
 | **Methode** | **Durchführung** | **Nutzen** |
+| --- | --- | --- |
 | **Verkehrsmittel-Erhebung** | Handzeichenabfrage in den Klassen an mehreren Tagen einer Woche, ergänzt durch Zählungen an Fahrradständern und Haltestellen. | Ermittlung des Modal Split, also der beiden Kennzahlen aktiver Anteil und Elterntaxi-Quote. Gründe für die Verkehrsmittelwahl kommen über Schüler:innenvertretung und Klassenrat. |
 | **Partizipativer Schulwegcheck** | Begehung/Befahrung der Hauptrouten durch das Schulteam. | Identifikation von Hindernissen wie fehlenden Querungshilfen oder zu schmalen Gehwegen9999.+3 |
 | **Erreichbarkeitsanalyse** | Kartierung der Einzugsbereiche (z.B. "Wer wohnt im 15-Minuten-Radius zu Fuß/Rad?"). | Aufzeigen von Potenzialen für den Umstieg vom Auto auf aktive Mobilität10101010.+2 |
 | **Unfalldatenanalyse** | Auswertung der Unfallatlas-Daten in Kooperation mit der Polizei. | Identifikation von realen Gefahrenschwerpunkten im Umfeld11111111.+2 |
 
-#### 4. Workshop-Design: "Kiez-Detektive"
+## 4. Workshop-Design: "Kiez-Detektive"
 
 Um Jugendliche aktiv einzubinden, empfiehlt sich ein interaktiver Workshop zur Bestandsaufnahme.
 
 - **Methode:** Stationenlernen oder geführte "Streifzüge".
 - **Experten-Tipp zur Moderation:** Die Nutzung digitaler Tools wie Mapping-Apps ermöglicht es Schüler:innen, Problemstellen direkt vor Ort zu fotografieren und mit Geodaten in einer digitalen Karte zu markieren. Dies erhöht die Motivation und liefert präzise Daten für die Stadtverwaltung.
 - **Einbindung lokaler Behörden:** Die Einladung der Verkehrssicherheitsberatung der Polizei zum Schulwegcheck ist empfehlenswert. Der direkte Austausch vor Ort schafft Verständnis für beide Seiten (planerische Zwänge vs. Erleben der Jugendlichen).
-#### Checkliste
+## Checkliste
 
 - [ ] **Methoden-Mix festlegen:** Festlegung der wichtigsten Analysen für den jeweiligen Standort (z.B. Fokus auf Elterntaxis oder Radwege).
 - [ ] **Erhebung durchführen:** Handzeichenabfrage zur Verkehrsmittelwahl in allen Klassen, dazu Zählungen am Fahrradständer.

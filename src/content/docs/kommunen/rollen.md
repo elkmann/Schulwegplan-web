@@ -1,6 +1,6 @@
 ---
 title: "Rollen und Akteursstruktur"
-description: ""
+description: "Rollen und Akteursstruktur im schulischen Mobilitätsmanagement: Wer entscheidet, wer setzt um, wer ist betroffen – mit Personas und Stakeholderanalyse."
 bereich: kommunen
 reihenfolge: 20
 parent: "kommunen"
@@ -20,7 +20,7 @@ Diese Seite beschreibt die zentralen Akteursgruppen, ordnet sie nach Betroffenhe
 
 ---
 
-### Die zentralen Akteursgruppen
+## Die zentralen Akteursgruppen
 
 Im schulischen Mobilitätsmanagement lassen sich drei Ebenen unterscheiden: **Entscheider:innen** (Politik, Verwaltung, Schulleitung), die Rahmenbedingungen setzen; **Umsetzer:innen** (Lehrkräfte, Polizei, Verkehrsbetriebe), die Maßnahmen im Alltag tragen; und **Betroffene** (Eltern, Schüler:innen, Anwohner:innen), deren Verhalten sich ändern soll oder die von Veränderungen betroffen sind.
 
@@ -28,7 +28,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 
 ---
 
-### **Eltern – Die Mobilitätsentscheider:innen**
+## **Eltern – Die Mobilitätsentscheider:innen**
 
 **Rolle:** Eltern sind hauptverantwortlich für die Verkehrserziehung ihrer Kinder. Sie treffen täglich Entscheidungen über das Verkehrsmittel, begleiten Kinder oder lassen sie selbstständig gehen und prägen damit Mobilitätsmuster langfristig.
 
@@ -38,7 +38,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 
 → Exkurs: [Wie treffen Eltern ihre Mobilitätsentscheidungen?](/kommunen/kommunikation/mobilitaetsentscheidungen/)
 
-### **Schüler:innen – Im Zentrum des Handelns**
+## **Schüler:innen – Im Zentrum des Handelns**
 
 **Rolle:** Kinder und Jugendliche sind die unmittelbar Betroffenen schulischer Mobilitätsentscheidungen. Sie erleben den Verkehr täglich selbst – zu Fuß, mit dem Rad, im Bus oder Auto. Ihre Erfahrungen, Bedürfnisse und Kompetenzen sollten zentraler Ausgangspunkt jeder Maßnahme sein. Gleichzeitig können sie aktiv an der Gestaltung ihrer Schulwege mitwirken und lernen, Verantwortung für ihr Verhalten und das ihrer Mitschüler:innen zu übernehmen.
 
@@ -51,7 +51,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 - Mobilitätsbildung, um selbstständig, sicher und umweltfreundlich mobil zu sein
 - Motivation durch Projekte, Wettbewerbe oder Vorbilder
 
-### **Schulen – Der zentrale Knotenpunkt**
+## **Schulen – Der zentrale Knotenpunkt**
 
 **Rolle:** Schulen sind nicht nur Bildungsorte, sondern auch Koordinationsplattformen. Sie haben den Auftrag zur Mobilitätsbildung (z. B. laut Kernlehrplänen) und können Eltern, Kinder und das Kollegium direkt ansprechen. Sie organisieren Maßnahmen (Projekte, Schulwegpläne), stellen Infrastruktur bereit (z. B. Fahrradparken) und kooperieren mit externen Partnern.
 
@@ -59,7 +59,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 
 **Bedarf:** Strukturen, Ressourcen, Unterstützung bei Kommunikation und Umsetzung.
 
-### **Polizei – Verkehrssicherheitsarbeit an Schulen**
+## **Polizei – Verkehrssicherheitsarbeit an Schulen**
 
 **Rolle:** Laut dem **Erlass „Verkehrssicherheitsarbeit an Schulen“** (z. B. NRW, RdErl. des Ministeriums für Schule und Weiterbildung und des Ministeriums für Inneres), unterstützt die Polizei die Verkehrserziehung, führt Radfahrprüfungen durch und bewertet Schulwege aus sicherheitstechnischer Sicht.
 
@@ -67,7 +67,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 
 **Bedarf:** Kooperation mit Schule und Kommune, Einbindung in Planungen.
 
-### **Kommunale Verwaltung – Gestalterin sicherer Rahmenbedingungen**
+## **Kommunale Verwaltung – Gestalterin sicherer Rahmenbedingungen**
 
 **Rolle:** Die Verwaltung plant und realisiert sichere Wege, ÖPNV-Angebote, Radverkehrsinfrastruktur, temporäre Verkehrsberuhigungen oder Hol- und Bringzonen. Sie verfolgt strategische Ziele wie Klimaschutz, Nahmobilitätsförderung, Vision Zero, Gesundheitsförderung etc.
 
@@ -75,7 +75,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 
 **Bedarf:** Rückmeldung aus Schulen, klare Entscheidungsprozesse, Ressourcen.
 
-### **Beschäftigte der Schule – Vorbilder im Alltag**
+## **Beschäftigte der Schule – Vorbilder im Alltag**
 
 **Rolle:** Lehrkräfte und weiteres Schulpersonal beeinflussen durch ihr Verhalten die Mobilitätskultur. Sie können Maßnahmen mittragen, als Vorbilder agieren und Themen der Mobilitätsbildung im Unterricht aufgreifen.
 
@@ -83,7 +83,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 
 **Bedarf:** Unterstützung bei Projektarbeit, Schulprogrammverankerung.
 
-### **Verkehrsbetriebe – Anbieter zuverlässiger Alternativen**
+## **Verkehrsbetriebe – Anbieter zuverlässiger Alternativen**
 
 **Rolle:** Verkehrsbetriebe müssen pünktliche, altersgerechte, verlässliche Verbindungen anbieten. Sie sind zentrale Partner in Fragen der Erreichbarkeit, Taktung, Haltestellenlage und Sicherheitsgefühl.
 
@@ -91,7 +91,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 
 **Bedarf:** Feedbacksystem, Integration in Schulwegeplanung.
 
-### **Anwohner:innen – Mitbetroffene und Mitgestalter:innen**
+## **Anwohner:innen – Mitbetroffene und Mitgestalter:innen**
 
 **Rolle:** Anwohner:innen erleben direkt die Auswirkungen von Elterntaxis, können Maßnahmen kritisch oder unterstützend begleiten. Eine Einbindung kann Akzeptanz steigern und Ressourcen aktivieren (z. B. Laufpaten).
 
@@ -99,7 +99,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 
 **Bedarf:** Information, Beteiligung, Rücksichtnahme.
 
-### **Politik – Rahmengeber und Impulsgeber**
+## **Politik – Rahmengeber und Impulsgeber**
 
 **Rolle:** Politische Entscheidungsträger:innen stellen Ressourcen bereit, setzen strategische Ziele und geben die soziale Norm mit vor („Kinder sollen sicher und eigenständig zur Schule kommen“). Sie sind auch Adressat für Forderungen aus der Bürgerschaft und der Verwaltung.
 
@@ -107,7 +107,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 
 **Bedarf:** Fachlich fundierte Konzepte, Mobilisierung öffentlicher Unterstützung.
 
-### **Unfallkassen – Sicherheitspartner auf Landesebene**
+## **Unfallkassen – Sicherheitspartner auf Landesebene**
 
 **Rolle:** Unfallkassen unterstützen Schulen in Fragen der Unfallprävention, stellen Materialien bereit und fördern Projekte. Sie beraten zur Schulwegsicherung und zur Gefährdungsbeurteilung von Maßnahmen.
 
@@ -117,7 +117,7 @@ Jede Gruppe bringt eigene Perspektiven, Verantwortlichkeiten und Gestaltungsmög
 
 ---
 
-### Betroffenheit und Einfluss – Wer muss wie eingebunden werden?
+## Betroffenheit und Einfluss – Wer muss wie eingebunden werden?
 
 Nicht alle Akteure müssen gleich intensiv kommunikativ eingebunden werden. Die Stakeholder-Matrix ordnet die Beteiligten nach zwei Dimensionen: **Betroffenheit** (wie stark wirkt sich das Thema auf sie aus?) und **Einfluss** (wie stark können sie die Umsetzung fördern oder blockieren?). Daraus ergibt sich, welche Gruppen eng eingebunden, regelmäßig informiert oder gezielt aktiviert werden müssen.
 
@@ -125,7 +125,7 @@ Akteure mit **hohem Einfluss und hoher Betroffenheit** (Eltern, Schulen, Verwalt
 
 ![](/medien/kommunen/rollen/01-stakeholder-im-schulischen-mobilitatsmanagement-uberarbeitet.webp)
 
-#### Stakeholderanalyse_Schulisches_Mobilitätsmanagement
+### Stakeholderanalyse_Schulisches_Mobilitätsmanagement
 
 | Beteiligte | Typische Persona | Erreichbar über | Betroffenheit | Einfluss | Kommunikationsrolle | Kommunikationsziel | Rolle im Kommunikationsprozess | Bedarf | Rolle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -143,7 +143,7 @@ Akteure mit **hohem Einfluss und hoher Betroffenheit** (Eltern, Schulen, Verwalt
 
 ---
 
-### Von der Analyse zur Kommunikation – Die Kommunikationsmatrix
+## Von der Analyse zur Kommunikation – Die Kommunikationsmatrix
 
 Die Akteursstruktur beantwortet die Frage _wer_ eingebunden werden muss. Die Kommunikationsmatrix beantwortet _wie, wann und mit welcher Botschaft_. Sie verbindet jede Zielgruppe mit konkreten Kommunikationsanlässen, Formaten, Zeitpunkten im Schuljahr und Prozessphasen des schulischen Mobilitätsmanagements.
 

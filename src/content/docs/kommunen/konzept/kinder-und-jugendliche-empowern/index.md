@@ -1,6 +1,6 @@
 ---
 title: "Kinder und Jugendliche empowern"
-description: ""
+description: "Kinder und Jugendliche stärken: Beteiligung über Wirkstatt und Begehung, schrittweise Selbstständigkeit, Laufbus, Fahrradbus und Belohnungssysteme."
 bereich: kommunen
 reihenfolge: 10
 parent: "kommunen/konzept"

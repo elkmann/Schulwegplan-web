@@ -1,0 +1,80 @@
+# Erzeugt von scripts/weiterleitungen.py – nicht von Hand bearbeiten
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# www → ohne www, http → https
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+# Alte Adressen der bisherigen Website (bullet.so/Notion)
+RewriteRule ^konzept-schulischen-mobilitatsmanagements/kinder-und-jugendliche-empowern/forderung-von-mobilitatskompetenz-wissen-konnen-haltung/?$ /kommunen/konzept/kinder-und-jugendliche-empowern/foerderung-von-mobilitaetskompetenz-wissen-koennen-haltung/ [R=301,L,NC]
+RewriteRule ^mobilitaetsentscheidungen/verhaltenspsychologische-grundlagen-warum-eltern-so-handeln-wie-sie-handeln/?$ /kommunen/kommunikation/verhaltenspsychologie/ [R=301,L,NC]
+RewriteRule ^konzept-schulischen-mobilitatsmanagements/gute-mobilitatsangebote-schaffen/?$ /kommunen/konzept/gute-mobilitaetsangebote-schaffen/ [R=301,L,NC]
+RewriteRule ^konzept-schulischen-mobilitatsmanagements/kinder-und-jugendliche-empowern/?$ /kommunen/konzept/kinder-und-jugendliche-empowern/ [R=301,L,NC]
+RewriteRule ^konzept-schulischen-mobilitatsmanagements/sichere-infrastruktur-schaffen/?$ /kommunen/konzept/sichere-infrastruktur-schaffen/ [R=301,L,NC]
+RewriteRule ^personas/kommunikationsmatrix-schulisches-mobilitatsmanagement/?$ /kommunen/kommunikation/matrix/ [R=301,L,NC]
+RewriteRule ^konzept-schulischen-mobilitatsmanagements/eltern-gewinnen/?$ /kommunen/konzept/eltern-gewinnen/ [R=301,L,NC]
+RewriteRule ^uebermich/schulisches-mobilitatsmanagement-in-gutersloh/?$ /ueber-mich/schulisches-mobilitaetsmanagement-in-guetersloh/ [R=301,L,NC]
+RewriteRule ^konzept-schulischen-mobilitatsmanagements/evaluation/?$ /kommunen/evaluation/ [R=301,L,NC]
+RewriteRule ^konzept-schulischen-mobilitatsmanagements/management/?$ /kommunen/konzept/management/ [R=301,L,NC]
+RewriteRule ^konzept-schulischen-mobilitatsmanagements/umsetzung/?$ /kommunen/konzept/umsetzung/ [R=301,L,NC]
+RewriteRule ^evaluation/berichterstattung-in-lokalen-medien/?$ /kommunen/evaluation/berichterstattung-in-lokalen-medien/ [R=301,L,NC]
+RewriteRule ^konzept-schulischen-mobilitatsmanagements/?$ /kommunen/konzept/ [R=301,L,NC]
+RewriteRule ^uebermich/radverkehrskonzept-fur-hagen/?$ /ueber-mich/radverkehrskonzept-fuer-hagen/ [R=301,L,NC]
+RewriteRule ^wennkinderihrenschulwegverlieren/?$ /grundlagen/wenn-kinder-ihren-schulweg-verlieren/ [R=301,L,NC]
+RewriteRule ^kommunikationsdesign-quellen/?$ /kommunen/kommunikation/quellen/ [R=301,L,NC]
+RewriteRule ^kindgerechteinfrastruktur/?$ /grundlagen/kindgerechte-infrastruktur/ [R=301,L,NC]
+RewriteRule ^mobilitatvomkindherdenken/?$ /grundlagen/mobilitaet-vom-kind-her-denken/ [R=301,L,NC]
+RewriteRule ^mobilitätvomkindherdenken/?$ /grundlagen/mobilitaet-vom-kind-her-denken/ [R=301,L,NC]
+RewriteRule ^risikoohnerisikokompetenz/?$ /grundlagen/risiko-ohne-risikokompetenz/ [R=301,L,NC]
+RewriteRule ^mobilitaetsentscheidungen/?$ /kommunen/kommunikation/mobilitaetsentscheidungen/ [R=301,L,NC]
+RewriteRule ^unterricht-and-aktionen/?$ /bausteine/ [R=301,L,NC]
+RewriteRule ^kommunikationswerkzeuge/?$ /kommunen/kommunikation/werkzeuge/ [R=301,L,NC]
+RewriteRule ^uebermich/so-lauft-das/?$ /ueber-mich/so-laeuft-das/ [R=301,L,NC]
+RewriteRule ^kommunikationskonzept/?$ /kommunen/kommunikation/praxisleitfaden/ [R=301,L,NC]
+RewriteRule ^verhaltenspsychologie/?$ /kommunen/kommunikation/verhaltenspsychologie/ [R=301,L,NC]
+RewriteRule ^datenschutzerklarung/?$ /datenschutz/ [R=301,L,NC]
+RewriteRule ^datenschutzerklärung/?$ /datenschutz/ [R=301,L,NC]
+RewriteRule ^kindlicheentwicklung/?$ /grundlagen/kindliche-entwicklung/ [R=301,L,NC]
+RewriteRule ^unterricht\&aktionen/?$ /bausteine/ [R=301,L,NC]
+RewriteRule ^handlungsleitfaden/?$ /schulen/leitfaden-weiterfuehrende-schulen/ [R=301,L,NC]
+RewriteRule ^mobilitatsbildung/?$ /schulen/mobilitaetsbildung/ [R=301,L,NC]
+RewriteRule ^mobilitätsbildung/?$ /schulen/mobilitaetsbildung/ [R=301,L,NC]
+RewriteRule ^bestandsaufnahme/?$ /schulen/leitfaden-weiterfuehrende-schulen/bestandsaufnahme/ [R=301,L,NC]
+RewriteRule ^kommunikation/?$ /kommunen/kommunikation/ [R=301,L,NC]
+RewriteRule ^massnahmen/?$ /schulen/leitfaden-weiterfuehrende-schulen/massnahmen/ [R=301,L,NC]
+RewriteRule ^jahresplan/?$ /schulen/jahresplan/ [R=301,L,NC]
+RewriteRule ^evaluation/?$ /kommunen/evaluation/ [R=301,L,NC]
+RewriteRule ^umsetzung/?$ /schulen/leitfaden-weiterfuehrende-schulen/umsetzung/ [R=301,L,NC]
+RewriteRule ^uebermich/?$ /ueber-mich/ [R=301,L,NC]
+RewriteRule ^personas/?$ /kommunen/rollen/ [R=301,L,NC]
+RewriteRule ^vision/?$ /schulen/leitfaden-weiterfuehrende-schulen/vision/ [R=301,L,NC]
+RewriteRule ^vemb/?$ /schulen/mobilitaetsbildung-im-kontext/ [R=301,L,NC]
+
+# Unterseiten alter Notion-Tabellen
+RewriteRule ^evaluation/berichterstattung-in-lokalen-medien/.+/?$ /kommunen/evaluation/berichterstattung-in-lokalen-medien/ [R=301,L,NC]
+RewriteRule ^evaluation/.+/?$ /kommunen/evaluation/ [R=301,L,NC]
+RewriteRule ^personas/kommunikationsmatrix-schulisches-mobilitatsmanagement/.+/?$ /kommunen/kommunikation/matrix/ [R=301,L,NC]
+RewriteRule ^personas/.+/?$ /kommunen/rollen/ [R=301,L,NC]
+RewriteRule ^uebermich/.+/?$ /ueber-mich/ [R=301,L,NC]
+</IfModule>
+
+# Caching für Schriften, Bilder, CSS/JS (Dateinamen mit Hash)
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

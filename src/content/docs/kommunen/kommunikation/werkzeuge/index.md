@@ -1,6 +1,6 @@
 ---
 title: "Kommunikationswerkzeuge – Wissensspeicher"
-description: ""
+description: "Wissensspeicher mit Werkzeugen, Kanälen und Formaten für die Kommunikation mit Eltern, Schulen, Politik und Anwohner:innen – mit Mustertexten."
 bereich: kommunen
 reihenfolge: 20
 parent: "kommunen/kommunikation"

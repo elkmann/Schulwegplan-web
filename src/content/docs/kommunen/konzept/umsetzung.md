@@ -1,6 +1,6 @@
 ---
 title: "Umsetzung"
-description: ""
+description: "Wer was tut: Rollen von Verwaltung, Schule, OGS, Förderverein und Eltern bei der Umsetzung – mit Schulteam, Schulweg-Kompass und Kinderbeteiligung."
 bereich: kommunen
 reihenfolge: 60
 parent: "kommunen/konzept"

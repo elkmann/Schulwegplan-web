@@ -84,8 +84,9 @@ const gibtGeschuetzte = bausteine.some((b) => b.zugang !== 'offen');
 					</select>
 				</label>
 			</div>
+			<h2 class="sr-only">Bausteine</h2>
 			<ul class="raster" id="raster">
-				{bausteine.map((b) => <BausteinKarte b={b} />)}
+				{bausteine.map((b, i) => <BausteinKarte b={b} nr={i} />)}
 			</ul>
 			<p class="leer" id="leer" hidden>Keine Bausteine passen zu dieser Auswahl. Probier es mit weniger Filtern.</p>
 		</div>

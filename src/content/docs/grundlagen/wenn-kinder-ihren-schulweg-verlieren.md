@@ -1,6 +1,6 @@
 ---
 title: "Wenn Kinder ihren Schulweg verlieren…"
-description: ""
+description: "Der selbstständige Schulweg geht vielen Kindern verloren. Was das für Bewegung, Konzentration und Entwicklung bedeutet – mit Studien und Quellen."
 bereich: grundlagen
 reihenfolge: 20
 parent: "grundlagen"
@@ -14,7 +14,6 @@ quelle:
   alterPfad: "/wennkinderihrenschulwegverlieren"
 ---
 
-### **Wenn Kinder ihren Schulweg verlieren …**
 
 Der tägliche Schulweg war lange ein selbstverständlicher Teil des Aufwachsens: Bewegung, Begegnung, Orientierung, kleine Risiken – und das Gefühl, etwas aus eigener Kraft zu schaffen. Heute geht dieser Erfahrungsraum zunehmend verloren. Immer mehr Kinder werden gebracht, begleitet oder gefahren. Was zunächst sicher und praktisch erscheint, hat tiefgreifende Folgen.
 
@@ -34,7 +33,7 @@ Diese Seite zeigt, was Kinder verlieren, wenn der Schulweg verschwindet – und 
 
 ---
 
-#### **🔴 Wenn der Schulweg verloren geht**
+### **🔴 Wenn der Schulweg verloren geht**
 
 _(Elterntaxi, Begleitung, Fremdsteuerung)_
 
@@ -50,7 +49,7 @@ _(Elterntaxi, Begleitung, Fremdsteuerung)_
 
 ---
 
-#### **🟢 Wenn Kinder ihren Schulweg zurückgewinnen**
+### **🟢 Wenn Kinder ihren Schulweg zurückgewinnen**
 
 _(zu Fuß, mit dem Rad, gemeinsam, selbstständig)_
 
@@ -64,7 +63,7 @@ _(zu Fuß, mit dem Rad, gemeinsam, selbstständig)_
 | 🌍 **Mobilität & Klima** | Wahlfreiheit im Verkehr | Verständnis für nachhaltige Mobilität |
 | 🌱 **Natur & Umwelt** | Wahrnehmung & Beziehung | Verbundenheit mit dem Ort · Engagement  |
 
-#### Quellen
+## Quellen
 
 | **Zitat** | **Volltitel** |
 | --- | --- |

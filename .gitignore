@@ -24,3 +24,6 @@ pnpm-debug.log*
 .claude/settings.local.json
 .env.*
 !.env.example
+
+# lokale Prüfwerkzeuge
+public/_pruefung/

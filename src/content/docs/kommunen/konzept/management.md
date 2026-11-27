@@ -1,6 +1,6 @@
 ---
 title: "Management"
-description: ""
+description: "Management im schulischen Mobilitätsmanagement: Tandem aus Verkehrsplanung und Schulverwaltung, Steuerungsgruppe, Ressourcen und Verankerung in der Verwaltung."
 bereich: kommunen
 reihenfolge: 50
 parent: "kommunen/konzept"

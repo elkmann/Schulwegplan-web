@@ -1,6 +1,6 @@
 ---
 title: "Schulisches Mobilitätsmanagement in Gütersloh"
-description: ""
+description: "Referenzprojekt: „Lass uns laufen – Weniger Elterntaxis an meiner Schule“, Pilotprojekt des Kreises Gütersloh für eigenständige Schulwege von Grundschulkindern."
 bereich: start
 reihenfolge: 20
 parent: "ueber-mich"

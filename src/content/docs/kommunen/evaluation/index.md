@@ -1,6 +1,6 @@
 ---
 title: "Evaluation"
-description: ""
+description: "Evaluation im schulischen Mobilitätsmanagement: zwei Kennzahlen statt breiter Befragungen, Jahresauswertung in der Steuerungsgruppe und Nachsteuern im PDCA-Zyklus."
 bereich: kommunen
 reihenfolge: 40
 parent: "kommunen"
@@ -14,7 +14,7 @@ quelle:
   alterPfad: "/evaluation"
 ---
 
-### Ziel der Evaluation
+## Ziel der Evaluation
 
 Die Evaluation zeigt, ob die Maßnahmen wirken, und hält den Prozess in Bewegung. Sichtbare Erfolge vor Ort motivieren Verwaltung und Politik, dranzubleiben. Im Fokus stehen:
 
@@ -22,7 +22,7 @@ Die Evaluation zeigt, ob die Maßnahmen wirken, und hält den Prozess in Bewegun
 - **Umsetzung:** Wurden die vereinbarten Maßnahmen umgesetzt, und wo hakt es?
 - **Nachsteuern:** Was wird verstärkt, was geändert, welche Ziele gelten im nächsten Schuljahr?
 
-### Zwei Kennzahlen statt breiter Befragungen
+## Zwei Kennzahlen statt breiter Befragungen
 
 Gemessen wird mit **zwei Kennzahlen**, einmal vor den Maßnahmen und danach einmal im Jahr zur gleichen Zeit:
 
@@ -33,26 +33,26 @@ Gemessen wird mit **zwei Kennzahlen**, einmal vor den Maßnahmen und danach einm
 
 Beide Erhebungen kosten wenig Zeit, lassen sich jedes Jahr wiederholen und sind über Schulen hinweg vergleichbar. Auf breite Eltern- oder Schülerbefragungen wird bewusst verzichtet: Sie zeigen über Schulen und Kommunen hinweg nahezu gleiche Muster, wecken Erwartungen und erzeugen lange Wunschlisten. Rückmeldungen von Eltern und Kindern kommen über Planungswerkstatt, Wirkstatt, Begehung und Schulteam.
 
-### Organisation der Evaluation
+## Organisation der Evaluation
 
-#### Kommunale Ebene
+### Kommunale Ebene
 
 - Das **Tandem** aus Verkehrs- bzw. Mobilitätsplanung und Schulverwaltung sammelt die Kennzahlen und den Umsetzungsstand der Maßnahmen.
 - Die **Steuerungsgruppe** prüft **einmal im Jahr** die Umsetzung, vergleicht die Kennzahlen mit den Zielen und steuert nach (PDCA). Sie tagt insgesamt ein- bis zweimal im Jahr.
 
-#### Schulische Ebene
+### Schulische Ebene
 
 - Das **Schulteam** sorgt dafür, dass Klassen-Logbuch und Klassen-Tracker geführt werden, wertet sie aus, schaut einmal im Jahr mit Kommune und Elternvertretung zurück und schreibt den **Schulweg-Kompass** fort.
 
-#### Ziele formulieren
+### Ziele formulieren
 
 Neue oder angepasste Ziele werden nach dem **SMART-Prinzip** formuliert: **s**pezifisch, **m**essbar, **a**kzeptiert, **r**ealistisch, **t**erminiert. Ein Beispiel: „Bis zum Ende des Schuljahres sinkt die Elterntaxi-Quote von 25 auf 20 Prozent.“
 
-### Ergänzende Indikatoren
+## Ergänzende Indikatoren
 
 Neben den beiden Kennzahlen helfen einige Indikatoren, den Umsetzungsstand zu verfolgen. Sie werden aus vorhandenen Daten gewonnen und nicht eigens erhoben.
 
-#### Umsetzung und Infrastruktur
+### Umsetzung und Infrastruktur
 
 Diese Indikatoren zeigen, ob vereinbarte Maßnahmen umgesetzt sind.
 
@@ -63,7 +63,7 @@ Diese Indikatoren zeigen, ob vereinbarte Maßnahmen umgesetzt sind.
 | Aktive Laufbus- und Fahrradbus-Gruppen | Schulteams | Anzahl der Gruppen |
 | Teilnahme an Programmen wie den Verkehrszähmern | Schulverwaltung, Schulen | Abfrage bei den Schulen |
 
-#### Prozess und Beteiligung
+### Prozess und Beteiligung
 
 Diese Indikatoren zeigen, ob die Strukturen tragen.
 
@@ -73,7 +73,7 @@ Diese Indikatoren zeigen, ob die Strukturen tragen.
 | Sitzungen der Steuerungsgruppe und Stand der Jahresziele | Tandem | Protokolle |
 | Planungswerkstätten, Schulwegchecks, Wirkstätten | Tandem, Schulen | Teilnahmezahlen |
 
-#### Öffentlichkeit und Akzeptanz
+### Öffentlichkeit und Akzeptanz
 
 Diese Indikatoren zeigen, wie SMM vor Ort wahrgenommen wird.
 
@@ -82,7 +82,7 @@ Diese Indikatoren zeigen, wie SMM vor Ort wahrgenommen wird.
 | [Berichterstattung in lokalen Medien](/kommunen/evaluation/berichterstattung-in-lokalen-medien/) | Öffentlichkeitsarbeit, Schulen | Medienauswertung |
 | Präsenz auf Schulwebseiten und in sozialen Medien | Schulen, Schulverwaltung | Sichtung |
 
-### Berichterstattung und Kommunikation
+## Berichterstattung und Kommunikation
 
 - **Jahresauswertung** in der Steuerungsgruppe mit Kennzahlen, Umsetzungsstand und Zielen für das nächste Schuljahr
 - **Rückmeldung an die Schulen** und Elternvertretungen, z. B. beim Zurückschauen im Schulteam
@@ -90,7 +90,7 @@ Diese Indikatoren zeigen, wie SMM vor Ort wahrgenommen wird.
 
 Transparente Ergebnisse stärken die Akzeptanz der Maßnahmen und das Engagement der Beteiligten.
 
-### Kontinuierliche Verbesserung
+## Kontinuierliche Verbesserung
 
 Auf Grundlage der Jahresauswertung entwickelt sich das schulische Mobilitätsmanagement weiter:
 

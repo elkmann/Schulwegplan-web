@@ -167,6 +167,7 @@ async function main() {
 	for (const z of zeilen) {
 		const offen = z.zugang === 'offen';
 		let bild: string | null = null;
+		let bildKlein: string | null = null;
 		if (z.bild_pfad) {
 			const datei = `${z.slug}.webp`;
 			const ziel = join(BILDER, datei);
@@ -181,6 +182,12 @@ async function main() {
 				}
 			}
 			if (existsSync(ziel)) bild = `/medien/bausteine/${datei}`;
+			// kleines Vorschaubild für die Karten im Katalog (schnelleres Laden auf dem Handy)
+			const klein = join(BILDER, `${z.slug}-klein.webp`);
+			if (existsSync(ziel) && !existsSync(klein)) {
+				await sharp(ziel).resize({ width: 440, withoutEnlargement: true }).webp({ quality: 72 }).toFile(klein);
+			}
+			if (existsSync(klein)) bildKlein = `/medien/bausteine/${z.slug}-klein.webp`;
 		}
 		const d = dauer(z.dauer_wert, z.dauer_typ);
 		bausteine.push({
@@ -205,6 +212,7 @@ async function main() {
 			dauer: d.text,
 			dauerKategorie: d.kategorie,
 			bild,
+			bildKlein,
 			aktualisiert: z.updated_at?.slice(0, 10) ?? null,
 		});
 	}

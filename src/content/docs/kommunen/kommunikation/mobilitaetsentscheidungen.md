@@ -1,6 +1,6 @@
 ---
 title: "Wie treffen Eltern ihre Mobilitätsentscheidungen?"
-description: ""
+description: "Warum Eltern ihr Kind mit dem Auto bringen: Erkenntnisse aus der Studie „What Drives Them to Drive?“ und was daraus für die Elternansprache folgt."
 bereich: kommunen
 reihenfolge: 30
 parent: "kommunen/kommunikation"

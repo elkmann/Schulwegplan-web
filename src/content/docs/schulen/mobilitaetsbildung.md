@@ -1,6 +1,6 @@
 ---
 title: "Was ist Mobilitätsbildung?"
-description: ""
+description: "Was Mobilitätsbildung von Verkehrserziehung unterscheidet: Entwicklung seit den 1920er-Jahren, das Berliner Modell und was das für die Schule heißt."
 bereich: schulen
 reihenfolge: 20
 parent: "schulen"
@@ -16,7 +16,7 @@ quelle:
 
 Mobilitätsbildung geht über klassische Verkehrserziehung hinaus. Kinder lernen dabei nicht nur Regeln, sondern auch, sich Räume selbstständig zu erschließen, ihre eigene Mobilität zu reflektieren und mitzugestalten.
 
-### Von der Verkehrserziehung zur Mobilitätsbildung
+## Von der Verkehrserziehung zur Mobilitätsbildung
 
 Die Entwicklung reicht etwa hundert Jahre zurück:
 
@@ -25,7 +25,7 @@ Die Entwicklung reicht etwa hundert Jahre zurück:
 - **Mobilitätserziehung** (ab den 1980er-Jahren): Umwelt- und Gesundheitsaspekte kommen hinzu.
 - **Mobilitätsbildung** (seit den 2000er-Jahren): Kinder sollen ihre Mobilität bewusst, verantwortungsvoll und sozial- wie umweltgerecht gestalten können.
 
-### Das Berliner Modell
+## Das Berliner Modell
 
 Das Berliner Modell zur Mobilitätsbildung von Oliver Schwedes, Detlef Pech und Kolleg:innen (TU und HU Berlin) unterscheidet drei Themenfelder, die zusammen behandelt werden:
 
@@ -37,7 +37,7 @@ Das Berliner Modell zur Mobilitätsbildung von Oliver Schwedes, Detlef Pech und 
 
 Daraus folgen Aufgaben für Verkehrspolitik und -planung: sichere Straßenräume für die selbstständige Bewegung von Kindern, die Sicht der Kinder in Entscheidungen berücksichtigen und Kinder systematisch an Planungen beteiligen.
 
-### Was das für schulisches Mobilitätsmanagement heißt
+## Was das für schulisches Mobilitätsmanagement heißt
 
 Mobilitätsbildung ist ein Baustein im Themenfeld Verhalten. Das schulische Mobilitätsmanagement schafft die Gelegenheiten, damit das Gelernte im Alltag ankommt: sichere Wege, einen Schulwegplan zum Üben und die Beteiligung der Kinder über Wirkstatt und Begehung.
 
@@ -45,7 +45,7 @@ Mobilitätsbildung ist ein Baustein im Themenfeld Verhalten. Das schulische Mobi
 - [Mit schulischem Mobilitätsmanagement durchs Schuljahr](/schulen/jahresplan/)
 - [Bausteine für Unterricht und Aktionen](/bausteine/)
 
-### Zum Weiterlesen
+## Zum Weiterlesen
 
 - Oliver Schwedes, Detlef Pech: [Mobilitätsbildung](https://www.socialnet.de/lexikon/Mobilitaetsbildung), socialnet Lexikon (2023) – ausführlicher Beitrag mit Geschichte, Berliner Modell und Literaturliste
 - Schwedes, Pech u. a.: [Von der Verkehrserziehung zur Mobilitätsbildung](https://www.static.tu.berlin/fileadmin/www/10002265/Discussion_Paper/DP4_Schwedes_et_al_Mobilitaetsbildung.pdf), IVP-Discussion Paper, TU Berlin 2021

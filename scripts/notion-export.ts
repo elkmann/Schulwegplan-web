@@ -467,6 +467,15 @@ function entferneWiederholtesEnde(md: string, seite: string): string {
 	return md;
 }
 
+/** Beginnt der Text erst mit H3 oder tiefer, rücken alle Überschriften hoch, damit auf den Seitentitel (H1) eine H2 folgt. */
+function ordneUeberschriften(md: string): string {
+	const ebenen = [...md.matchAll(/^(#{2,6}) /gm)].map((m) => m[1].length);
+	if (!ebenen.length) return md;
+	const verschiebung = Math.min(...ebenen) - 2;
+	if (verschiebung <= 0) return md;
+	return md.replace(/^(#{3,6}) /gm, (_, h: string) => '#'.repeat(h.length - verschiebung) + ' ');
+}
+
 function findeDoppelte(md: string, seite: string) {
 	const gesehen = new Map<string, number>();
 	for (const absatz of md.split(/\n{2,}/)) {
@@ -552,6 +561,7 @@ async function exportiereSeite(a: Auftrag, linkJeId: Map<string, string>, wartes
 	});
 
 	md = entferneWiederholtesEnde(md, a.titel);
+	md = ordneUeberschriften(md);
 	findeDoppelte(md, a.titel);
 	if (!a.beschreibung && !a.archiv) bericht.ohneMeta.push(`${a.titel} (${urlAusSlug(slug)})`);
 

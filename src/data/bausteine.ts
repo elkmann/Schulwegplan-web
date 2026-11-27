@@ -24,6 +24,7 @@ export interface Baustein {
 	dauer: string | null;
 	dauerKategorie: string | null;
 	bild: string | null;
+	bildKlein: string | null;
 	aktualisiert: string | null;
 }
 

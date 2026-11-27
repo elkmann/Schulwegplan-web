@@ -1,6 +1,6 @@
 ---
 title: "Eltern gewinnen"
-description: ""
+description: "Eltern für eigenständige Schulwege gewinnen: früh und positiv ansprechen, beim 0. Elternabend abholen und an Planungswerkstatt und Schulwegcheck beteiligen."
 bereich: kommunen
 reihenfolge: 20
 parent: "kommunen/konzept"

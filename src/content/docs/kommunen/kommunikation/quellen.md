@@ -1,6 +1,6 @@
 ---
 title: "Inspirationen & Quellen für das Kommunikationsdesign"
-description: ""
+description: "Unkonventionelle Inspirationen für die Kommunikation im schulischen Mobilitätsmanagement – aus Kinderbuch, Game Design, Stadtplanung und Verhaltensforschung."
 bereich: kommunen
 reihenfolge: 50
 parent: "kommunen/kommunikation"

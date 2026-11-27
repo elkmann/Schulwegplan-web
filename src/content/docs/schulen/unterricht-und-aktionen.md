@@ -1,6 +1,6 @@
 ---
 title: "Unterricht & Aktionen"
-description: ""
+description: "Über 60 erprobte Bausteine für Unterricht, Aktionen und Elternarbeit rund um den Schulweg – filterbar nach Klassenstufe, Aufwand, Dauer und Handlungsfeld."
 bereich: schulen
 reihenfolge: 10
 parent: "schulen"

@@ -1,6 +1,6 @@
 ---
 title: "Berichterstattung in lokalen Medien"
-description: ""
+description: "Wie die Berichterstattung in lokalen Medien zeigt, ob schulisches Mobilitätsmanagement in der Öffentlichkeit ankommt."
 bereich: kommunen
 reihenfolge: 10
 parent: "kommunen/evaluation"

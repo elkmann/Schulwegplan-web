@@ -1,6 +1,6 @@
 ---
 title: "Gute Mobilitätsangebote schaffen"
-description: ""
+description: "Gute Mobilitätsangebote für den Schulweg: Bus, Rad und Fußwege verbessern, Laufbus und Fahrradbus organisieren, Freizeitwege mitdenken."
 bereich: kommunen
 reihenfolge: 40
 parent: "kommunen/konzept"

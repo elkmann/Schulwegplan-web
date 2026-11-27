@@ -1,6 +1,6 @@
 ---
 title: "Über mich"
-description: ""
+description: "Elkmann Mobilitätskonzepte aus Dortmund: Planungsbüro für schulisches Mobilitätsmanagement, Nahmobilität und kindgerechte Verkehrsplanung – Projekte und Referenzen."
 bereich: start
 reihenfolge: 10
 zugang: offen
@@ -11,7 +11,7 @@ quelle:
   alterPfad: "/uebermich"
 ---
 
-## Elkmann Mobiliätskonzepte
+## Elkmann Mobilitätskonzepte
 
 Elkmann Mobilitätskonzepte gibt es seit 2017. Das Büro arbeitet unermüdlich daran, sichere und zukunftsfähige Mobilität für alle zu gewährleisten. Kinder und Jugendliche, Ältere und in ihrer Mobilität eingeschränkte Menschen haben wir dabei besonders im Blick.
 
@@ -48,7 +48,7 @@ Ich arbeite gemeinwohlorientiert, fair und lösungsorientiert. Mir geht es nicht
 
 **Woran wir arbeiten?** Von sicheren Schulwegen bis zu klimafreundlicher Nahmobilität – unsere Projekte zeigen, wie wir Wandel gestalten. Hier geht’s zur Übersicht:
 
-#### Projekte Elkmann Mobilitätskonzepte
+### Projekte Elkmann Mobilitätskonzepte
 
 | Projekt | Handlungsfeld | Anzahl Förderschulen | Anzahl Grundschulen | Jahr | Anzahl weiterführende Schulen | Kurzbeschreibung | Auftraggeber:in | Kooperation | Beschreibung lang | ID |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

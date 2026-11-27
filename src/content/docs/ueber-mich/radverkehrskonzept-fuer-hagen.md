@@ -1,6 +1,6 @@
 ---
 title: "Radverkehrskonzept für Hagen"
-description: ""
+description: "Referenzprojekt: Radverkehrskonzept für die Stadt Hagen mit dem Ziel, den Radverkehrsanteil deutlich zu steigern."
 bereich: start
 reihenfolge: 10
 parent: "ueber-mich"

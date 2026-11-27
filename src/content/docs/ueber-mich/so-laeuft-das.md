@@ -1,6 +1,6 @@
 ---
 title: "„So läuft das!\""
-description: ""
+description: "Referenzprojekt: Einführung schulischen Mobilitätsmanagements an Dortmunder Grundschulen im Programm „So läuft das!“ der Stadt Dortmund."
 bereich: start
 reihenfolge: 30
 parent: "ueber-mich"

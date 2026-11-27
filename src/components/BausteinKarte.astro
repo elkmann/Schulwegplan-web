@@ -4,11 +4,15 @@
  */
 import type { Baustein } from '../data/bausteine';
 import { aufwandLabel, zielgruppeKurz } from '../data/bausteine';
+import Kompass from './Kompass.astro';
 
 interface Props {
 	b: Baustein;
+	/** Position im Katalog: die ersten Karten laden sofort (sichtbar ohne Scrollen) */
+	nr?: number;
 }
-const { b } = Astro.props;
+const { b, nr = 99 } = Astro.props;
+const sofort = nr < 4;
 const suchtext = [b.name, b.kurz, b.handlungsfeldRoh, b.federfuehrend, ...b.zielgruppe].filter(Boolean).join(' ').toLowerCase();
 ---
 
@@ -25,7 +29,19 @@ const suchtext = [b.name, b.kurz, b.handlungsfeldRoh, b.federfuehrend, ...b.ziel
 	data-suche={suchtext}
 >
 	<div class="bild" aria-hidden="true">
-		{b.bild ? <img src={b.bild} alt="" loading="lazy" decoding="async" width="400" height="300" /> : <span class="ohne-bild">🧭</span>}
+		{b.bild ? (
+			<img
+				src={b.bildKlein ?? b.bild}
+				alt=""
+				loading={sofort ? 'eager' : 'lazy'}
+				fetchpriority={nr === 0 ? 'high' : undefined}
+				decoding="async"
+				width="440"
+				height="330"
+			/>
+		) : (
+			<Kompass groesse={64} />
+		)}
 	</div>
 	<div class="text">
 		<h3>

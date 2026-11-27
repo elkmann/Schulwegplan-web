@@ -1,6 +1,6 @@
 ---
 title: "Kontakt"
-description: ""
+description: "Du hast Fragen zum SchulwegNAVI oder möchtest schulisches Mobilitätsmanagement in deiner Kommune oder Schule starten? Schreib uns."
 bereich: start
 reihenfolge: 20
 parent: "startseite"

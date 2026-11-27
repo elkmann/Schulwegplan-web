@@ -18,12 +18,17 @@ export default defineConfig({
 			// Im Dunkelmodus die helle Variante (nie die dunkle Marke auf dunklem Grund)
 			logo: { light: './src/assets/elch.svg', dark: './src/assets/elch-hell.svg', alt: '' },
 			favicon: '/favicon.svg',
+			// Schriften früh laden, damit beim Erstaufruf kein Text nachrutscht
+			head: [
+				...['atkinson-hyperlegible-latin-400-normal', 'atkinson-hyperlegible-latin-700-normal', 'viga-latin-400-normal'].map((f) => ({
+					tag: 'link',
+					attrs: { rel: 'preload', href: `/fonts/${f}.woff2`, as: 'font', type: 'font/woff2', crossorigin: '' },
+				})),
+			],
 			credits: false,
 			lastUpdated: false,
 			customCss: [
-				'@fontsource/atkinson-hyperlegible/400.css',
-				'@fontsource/atkinson-hyperlegible/700.css',
-				'@fontsource/viga/400.css',
+				'./src/styles/schriften.css',
 				'./src/styles/tokens.css',
 			],
 			components: {
@@ -32,7 +37,7 @@ export default defineConfig({
 				Footer: './src/components/Fusszeile.astro',
 				MobileMenuFooter: './src/components/HandyMenueFuss.astro',
 			},
-			routeMiddleware: './src/seitenleiste.ts',
+			routeMiddleware: ['./src/seitenleiste.ts', './src/kopfdaten.ts'],
 			sidebar: [
 				{ label: 'Grundlagen', items: [{ autogenerate: { directory: 'grundlagen' } }] },
 				{ label: 'für Kommunen', items: [{ autogenerate: { directory: 'kommunen' } }] },

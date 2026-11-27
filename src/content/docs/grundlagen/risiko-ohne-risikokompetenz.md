@@ -1,6 +1,6 @@
 ---
 title: "Risiko ohne Risikokompetenz"
-description: ""
+description: "Warum Kinder Risikoerfahrungen brauchen, um Risikokompetenz zu entwickeln – und wie Eltern, Schule und Kommune Freiräume ermöglichen, ohne Kinder allein zu lassen."
 bereich: grundlagen
 reihenfolge: 30
 parent: "grundlagen"
@@ -16,17 +16,17 @@ quelle:
 
 Mobilität vom Kind her gedacht
 
-### Raum für Risiko-Erfahrungen
+## Raum für Risiko-Erfahrungen
 
 Mobilität für Kinder bedeutet auch, ihnen notwendige Räume für Risiko-Erfahrungen zu geben. Dabei sollen Kinder nicht allein gelassen werden, aber auch nicht durch übermäßige Fürsorge und Verbote in ihrer Entwicklung eingeschränkt sein.
 
-#### Warum wir Risiko-Kompetenz fördern müssen
+### Warum wir Risiko-Kompetenz fördern müssen
 
 - **Risiko-Management ist Alltag:** Bereits alltägliche Situationen wie das Überqueren von Straßen erfordern, Chancen und Gefahren abzuwägen. Risikokompetenz wird vor allem im freien Spiel erworben, wo Kinder ihre Fähigkeiten im Umgang mit Unsicherheiten und Herausforderungen trainieren.
 - **Evolutionärer Wert des Spiels:** Spiel ist eine tief angelegte biologische Grundkonstante, die trotz Energieaufwand und Verletzungsrisiko die Überlebensfähigkeit stärkt. Säugetierkinder spielen umso intensiver, je komplexer ihr Gehirn ist. Kinder erlangen spielerisch lebenswichtige Kompetenzen.
 - **Gefahren der Überbehütung:** Eine übermäßige Sicherheitserwartung führt zu Bewegungsmangel, der Herz-Kreislauf-Erkrankungen, Stoffwechselprobleme, psychische Krankheiten und fehlende Sozialkompetenzen begünstigt. Kinder brauchen reale, moderate Risiken für gesunde Entwicklung.
 - **Das „Safety Paradox“:** Je sicherer Spielräume gestaltet werden, desto riskanter ist das Verhalten der Kinder in diesen Bereichen, da sie ihre Grenzen dennoch ausprobieren wollen. Ein Übermaß an Kontrolle kann somit kontraproduktiv wirken.
-#### Leitprinzipien der Risikokompetenz
+### Leitprinzipien der Risikokompetenz
 
 | Prinzip | Konkrete Bedeutung |
 | --- | --- |
@@ -35,7 +35,7 @@ Mobilität für Kinder bedeutet auch, ihnen notwendige Räume für Risiko-Erfahr
 | Bewegen = Lernen | Jede eigenständig bewältigte Hürde (z.B. Bordstein, Radweg) stärkt körperliche, kognitive Fähigkeiten und das Selbstwertgefühl der Kinder. |
 | Eltern und Pädagog:innen empowern | Eltern und Erziehende werden ermutigt, kleine Verletzungen als normalen Entwicklungsprozess anzuerkennen und Kindern Freiräume zu lassen mit klaren Grenzen nur bei Hochrisikosituationen (Straßenverkehr, tiefes Wasser). |
 
-#### Ergänzende Erkenntnisse nach Christiane Richard-Elsner
+### Ergänzende Erkenntnisse nach Christiane Richard-Elsner
 
 - Kinder reflektieren Risiken kognitiv, wägen ab zwischen Wagemut und Sicherheitsbedürfnis und lernen durch intensive Erlebnisse im Spiel. Dieses Spiel ist eingebettet in soziale Verhandlungen und fördert Verantwortungsbewusstsein und soziale Reife.
 - Trotz des subjektiven Gefühls von Gefahr suchen Kinder bewusst Herausforderungen, um ihre Fähigkeiten zu testen. Dabei ist das kindliche Verhalten stark von individuellen Charaktereigenschaften und vorherigen Erfahrungen abhängig.

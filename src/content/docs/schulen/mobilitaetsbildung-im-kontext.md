@@ -1,6 +1,6 @@
 ---
 title: "Mobilitätsbildung im Kontext schulischer Mobilität"
-description: ""
+description: "Mobilitätsbildung im Kontext schulischer Mobilität: Begriffe, Entwicklungslinien und das Berliner Modell zur Mobilitätsbildung im Überblick."
 bereich: schulen
 reihenfolge: 25
 parent: "schulen"
@@ -18,13 +18,13 @@ _nach Dr. Oliver Schwedes & Prof. Dr. Detlef Pech, socialnet, 2023_
 
 ---
 
-#### ✨ Einführung
+## ✨ Einführung
 
 Mobilitätsbildung ist mehr als Verkehrserziehung: Sie ist ein interdisziplinäres Bildungs- und Erziehungskonzept, das auf eine kritische, selbstbestimmte und sozial- sowie umweltgerechte Gestaltung individueller Mobilität abzielt. Im Zentrum steht die Fähigkeit, sich reflektiert mit der eigenen Mobilität auseinanderzusetzen und neue Handlungsspielräume zu erschließen.
 
 ---
 
-#### 🌐 Historischer Hintergrund
+## 🌐 Historischer Hintergrund
 
 Die Entwicklungslinien führen von der Verkehrserziehung über die Mobilitätserziehung zur heutigen Mobilitätsbildung:
 
@@ -34,18 +34,17 @@ Die Entwicklungslinien führen von der Verkehrserziehung über die Mobilitätser
 - **ab 2000**: Mobilitätsbildung als emanzipatives Bildungskonzept
 ---
 
-#### ⚖️ Abgrenzung zu Verkehrserziehung
+## ⚖️ Abgrenzung zu Verkehrserziehung
 
-|   |   |
-| --- | --- |
 | Verkehrserziehung | Mobilitätsbildung |
+| --- | --- |
 | Anpassung an bestehende Verkehrsordnung | Kritische Reflexion und Mitgestaltung |
 | Belehrend, regelorientiert | Emanzipatorisch, selbstreflexiv |
 | Ziel: sicheres Verhalten | Ziel: sozial- und umweltgerechte Mobilität |
 
 ---
 
-#### 🔹 Das Berliner Modell zur Mobilitätsbildung
+## 🔹 Das Berliner Modell zur Mobilitätsbildung
 
 **Drei miteinander verknüpfte Themenfelder:**
 
@@ -60,14 +59,14 @@ Die Entwicklungslinien führen von der Verkehrserziehung über die Mobilitätser
    - Nutzung politischer Einflussmöglichkeiten
 ---
 
-#### 📆 Umsetzung in der Bildungspraxis
+## 📆 Umsetzung in der Bildungspraxis
 
 - Noch junges Feld in der schulischen Praxis
 - Erste Materialien wie das **mobiLogbuch** vorhanden
 - Gute Anschlussfähigkeit an Bildung für nachhaltige Entwicklung (BNE)
 ---
 
-#### 🔍 Bezug zum schulischen Mobilitätsmanagement
+## 🔍 Bezug zum schulischen Mobilitätsmanagement
 
 Mobilitätsbildung ist die theoretisch-konzeptionelle Grundlage für Schulprojekte, die nicht nur sichere, sondern auch reflektierte und zukunftsfähige Mobilitätsentscheidungen fördern wollen. Sie sollte integraler Bestandteil schulischer Mobilitätskonzepte sein und findet ihren Platz:
 
@@ -76,7 +75,7 @@ Mobilitätsbildung ist die theoretisch-konzeptionelle Grundlage für Schulprojek
 - in der **Zusammenarbeit mit Kommune & Politik** (z. B. Beteiligung an Schulwegplanung)
 ---
 
-#### 🌍 Weiterführende Informationen
+## 🌍 Weiterführende Informationen
 
 - [Berliner Modell zur Mobilitätsbildung](https://edoc.hu-berlin.de/handle/18452/27160)
 - [Forschungsprojekt an TU und HU Berlin](https://mobild.hypotheses.org/)

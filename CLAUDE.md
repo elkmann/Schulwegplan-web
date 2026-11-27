@@ -62,6 +62,14 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 - Der Supabase-Service-Key wird nur lokal (`.env`, nicht im Git) oder als GitHub-Secret verwendet und landet nie im Frontend.
 - Geschützte Inhalte (`zugang: basic|pro`) dürfen ab Phase 4 nicht im ausgelieferten HTML stehen.
 
+## Qualität (Phase 6)
+
+- **Meta-Descriptions:** Jede Seite braucht eine `description` (120–160 Zeichen, geduzt). Neue Texte von Claude kommen in `freigabe-meta-descriptions.md` zur Freigabe.
+- **Weiterleitungen:** `python3 scripts/weiterleitungen.py` erzeugt `public/.htaccess` (alte bullet.so-/Notion-Adressen → neue, dazu www/https und Caching). Neue Umbenennungen dort in `EINZELN` eintragen.
+- **Vorschaubilder:** `node scripts/og-bilder.mjs` erzeugt `public/medien/og/<bereich>.png`; eingebunden werden sie zusammen mit den strukturierten Daten (JSON-LD) durch `src/kopfdaten.ts`.
+- **Schriften:** liegen unter `public/fonts/` und werden vorgeladen (`src/styles/schriften.css`, `head` in `astro.config.mjs`).
+- **Barrierefreiheit:** Überschriften ohne Sprünge (auf H1 folgt H2), Bilder mit Alt-Text oder `alt=""`, wenn sie nur schmücken. Prüfung mit axe-core (devDependency) und Lighthouse; Stand 27.11.2026: axe ohne Befund auf allen Seiten (außer einem Starlight-internen Grenzfall am Suchknopf), Lighthouse 98–100.
+
 ## Arbeitsweise
 
 - Jede Phase endet mit einem lauffähigen Stand (`npm run build` ohne Fehler) und einem Commit.

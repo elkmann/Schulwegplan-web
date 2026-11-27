@@ -1,6 +1,6 @@
 ---
 title: "SchulwegNAVI für Kommunen"
-description: ""
+description: "Schulisches Mobilitätsmanagement für Kommunen: Konzept, Rollen, Kommunikation und Evaluation – wie Verwaltung, Politik und Schulen dauerhaft zusammenarbeiten."
 bereich: kommunen
 reihenfolge: 0
 zugang: offen

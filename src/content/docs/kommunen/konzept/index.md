@@ -1,6 +1,6 @@
 ---
 title: "Konzept schulischen Mobilitätsmanagements"
-description: ""
+description: "Das Konzept des schulischen Mobilitätsmanagements: Themenfelder, fünf Phasen, Steuerungsgruppe, Tandem und Schulweg-Kompass – wenige Maßnahmen, dafür verbindlich."
 bereich: kommunen
 reihenfolge: 10
 parent: "kommunen"
@@ -15,17 +15,17 @@ quelle:
 
 Schulisches Mobilitätsmanagement (SMM) ist ganzheitlich, partizipativ und iterativ angelegt. Es ist kein Projekt mit Enddatum, sondern eine dauerhafte Aufgabe von Kommune und Schule.
 
-### Kurzfassung
+## Kurzfassung
 
 Ziel ist, dass Kinder und Jugendliche ihren Schulweg **sicher**, **möglichst eigenständig** und **nachhaltig** bewältigen können. Verantwortung tragen **Eltern**, **Schule** und **Kommune** gemeinsam. Dahinter stehen drei Gründe: die gesunde Entwicklung der Kinder, Unfallprävention sowie Umwelt- und Klimaschutz.
 
-### Ziele
+## Ziele
 
 - Sicherheit erhöhen
 - Selbstständigkeit ermöglichen (Bewegung, Lernen, Entwicklung)
 - Umweltverbund stärken
 
-### Drei Themenfelder plus Rahmen
+## Drei Themenfelder plus Rahmen
 
 Die Arbeit gliedert sich in drei Themenfelder: **Infrastruktur**, **Angebote** und **(Mobilitäts-)Verhalten**. Den Rahmen bilden Management, Kommunikation und Evaluation. Beim Verhalten geht es um zwei Gruppen, Kinder und Eltern.
 
@@ -38,7 +38,7 @@ Die Arbeit gliedert sich in drei Themenfelder: **Infrastruktur**, **Angebote** u
 
 Jedes Themenfeld wird mit dem **COM-B-Modell** betrachtet: Was müssen die Beteiligten wissen und können (Capability), welche Gelegenheiten brauchen sie (Opportunity), und was motiviert sie (Motivation)?
 
-### Rahmen: Management, Umsetzung, Evaluation
+## Rahmen: Management, Umsetzung, Evaluation
 
 | Rahmen | Vertiefung |
 | --- | --- |
@@ -47,7 +47,7 @@ Jedes Themenfeld wird mit dem **COM-B-Modell** betrachtet: Was müssen die Betei
 | Evaluation | [Evaluation](/kommunen/evaluation/) |
 | Kommunikation | [Kommunikation](/kommunen/kommunikation/) |
 
-### Ablauf in fünf Phasen
+## Ablauf in fünf Phasen
 
 1. **Analyse** – Steuerungsgruppe einrichten, Schulen gewinnen (Erstgespräch mit der Schulleitung), Planungswerkstatt, gemeinsamer Schulwegcheck, Wirkstatt und Begehung mit Kindern
 2. **Konzept** – Schulteam und Schulweg-Kompass, Maßnahmenplan mit wenigen, verbindlichen Maßnahmen
@@ -59,7 +59,7 @@ Danach beginnt der Kreislauf neu (PDCA: Plan, Do, Check, Act), jedes Schuljahr. 
 
 **Weniger ist mehr:** Lieber wenige Maßnahmen an den wichtigsten Stellen verbindlich umsetzen als eine lange Wunschliste. Breite Elternbefragungen sind dafür nicht nötig. Die Ergebnisse ähneln sich über Schulen und Kommunen hinweg, und Befragungen wecken Erwartungen. Eltern werden stattdessen in Planungswerkstatt und Schulwegcheck beteiligt.
 
-### Organisation
+## Organisation
 
 - **Steuerungsgruppe (kommunale AG):** konstituiert sich, **bevor** die Arbeit an den Schulen beginnt. Darin sitzen alle Akteure der kommunalen Ebene: Verwaltung, Polizei, Verkehrsbetriebe, Eltern- und Schülervertretungen, Verbände. Sie tagt **ein- bis zweimal im Jahr**, setzt verbindliche Ziele und prüft die Umsetzung.
 - **Tandem in der Verwaltung:** Verkehrs- bzw. Mobilitätsplanung und **Schulverwaltung** halten gemeinsam die Verbindung zu den Schulen.
@@ -67,7 +67,7 @@ Danach beginnt der Kreislauf neu (PDCA: Plan, Do, Check, Act), jedes Schuljahr. 
 - Verankerung in **Schul-** und **Stadtentwicklung** sowie gesicherte Ressourcen
 - SMM ist keine Zusatzaufgabe: Bestehendes wird besser gemacht oder anders gefüllt, etwa Elternabende, Verkehrsaudits, Radfahrtraining oder Kampagnen wie „Zu Fuß zur Schule“.
 
-### Baustein Elternhaltestellen
+## Baustein Elternhaltestellen
 
 Elternhaltestellen sind **keine Standardmaßnahme**, sondern eine **Option für Ausnahmefälle** in einer Eskalationslogik:
 

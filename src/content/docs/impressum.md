@@ -1,6 +1,6 @@
 ---
 title: "Impressum"
-description: ""
+description: "Impressum von schulwegplan.de – Anbieter: Elkmann Mobilitätskonzepte, Dipl.-Ing. Carsten Elkmann, Dortmund."
 bereich: start
 reihenfolge: 90
 parent: "startseite"

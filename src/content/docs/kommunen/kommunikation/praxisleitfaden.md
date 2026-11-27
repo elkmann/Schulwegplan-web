@@ -1,6 +1,6 @@
 ---
 title: "Praxisleitfaden Kommunikation"
-description: ""
+description: "Praxisleitfaden Kommunikation für kommunale Mobilitätsmanager:innen: Formate, Werkzeuge, 0. Elternabend, Schulwegplan und Jahresplanung im Überblick."
 bereich: kommunen
 reihenfolge: 10
 parent: "kommunen/kommunikation"

@@ -1,6 +1,6 @@
 ---
 title: "Kindliche Entwicklung im Straßenverkehr"
-description: ""
+description: "Was Kinder im Straßenverkehr in welchem Alter können – von der Vorschule bis zur Sekundarstufe – und was das für Schulwegplanung und Verkehrserziehung heißt."
 bereich: grundlagen
 reihenfolge: 40
 parent: "grundlagen"
@@ -18,9 +18,9 @@ Kinder sind keine kleinen Erwachsenen. Was für Erwachsene selbstverständlich i
 
 **Merksatz:** Die Sicherheit auf dem Schulweg beginnt nicht mit Regeln, sondern mit dem Verständnis, was Kinder in welchem Alter überhaupt leisten können.
 
-### **Altersgruppen im Überblick**
+## **Altersgruppen im Überblick**
 
-#### **🔴 4–5 Jahre – Vorschulalter**
+### **🔴 4–5 Jahre – Vorschulalter**
 
 Kein selbstständiges Verkehrsteilnehmen möglich.
 
@@ -52,7 +52,7 @@ Aufmerksamkeit sehr leicht ablenkbar
 
 Ausschließlich in Begleitung Erwachsener. Keine eigenständige Querung. Schulwegplan ohne Relevanz – stattdessen: sichere Spielbereiche ohne Fahrverkehr.
 
-#### **🟠 6–7 Jahre – Schulanfang**
+### **🟠 6–7 Jahre – Schulanfang**
 
 Erst-Schulweg – hohes Unfallrisiko.
 
@@ -84,7 +84,7 @@ Spielimpuls überwältigt Gefahrensinn
 
 Schulwegbegleitung durch Erwachsene oder Schulweghelfer dringend empfohlen. Schulwegpläne mit **gesicherten Querungsstellen** planen. Laufgemeinschaften fördern – Elterntaxis vermeiden.
 
-#### **🟡 8–9 Jahre – Grundschule Mitte**
+### **🟡 8–9 Jahre – Grundschule Mitte**
 
 Erste eigenständige Wege möglich – unter Vorbehalt.
 
@@ -116,7 +116,7 @@ Kinder überschätzen oft die eigenen Fähigkeiten
 
 Einfache, klar strukturierte Schulwege möglich. Vorab **gemeinsam üben**. Gefahrenstellen (Parkplatzeinfahrten, ungesicherte Querungen) im Schulwegplan besonders markieren.
 
-#### **🔵 10–12 Jahre – Übergang Sekundarstufe**
+### **🔵 10–12 Jahre – Übergang Sekundarstufe**
 
 Selbstständigkeit wächst – Risikobereitschaft auch.
 
@@ -146,7 +146,7 @@ Regelverständnis vorhanden, Einhaltung variabel
 
 Schulweg mit Fahrrad grundsätzlich möglich – sichere **Radwege** sind Voraussetzung. Smartphone-Ablenkung thematisieren. Fahrradführerschein / Mobilitätsbildung sinnvoll.
 
-#### **🟣 13+ Jahre – Jugendalter**
+### **🟣 13+ Jahre – Jugendalter**
 
 Fast vollständige physische Reife – kognitive Risikobewertung noch unreif.
 
@@ -174,9 +174,9 @@ Selbstüberschätzung als Fahrer und Fußgänger
 
 Infrastruktur (Radwege, ÖPNV) muss Selbstständigkeit ermöglichen. Kein reines Regellernen – **Verkehrssicherheitstraining** mit Reflexionsanteil. Ablenkungsrisiken (insb. Smartphone) in Bildungsformaten adressieren.
 
-### **Rechtliche Rahmenbedingungen: Elektrische Fahrzeuge**
+## **Rechtliche Rahmenbedingungen: Elektrische Fahrzeuge**
 
-#### **Pedelec (bis 25 km/h)**
+### **Pedelec (bis 25 km/h)**
 
 Ein **Pedelec** unterstützt nur beim Treten und gilt rechtlich als **Fahrrad**. Es gibt **kein gesetzliches Mindestalter**. Kinder dürfen ein Pedelec theoretisch in jedem Alter fahren.
 
@@ -190,7 +190,7 @@ bei Unfällen Haftungsfragen entstehen können, wenn Kinder das Fahrzeug offensi
 
 Für **S-Pedelecs** (bis 45 km/h) gilt: Mindestalter **16 Jahre**, Führerschein Klasse AM erforderlich, Helmpflicht.
 
-#### **eScooter (Elektrokleinstfahrzeuge)**
+### **eScooter (Elektrokleinstfahrzeuge)**
 
 eScooter fallen in Deutschland unter die **Elektrokleinstfahrzeuge-Verordnung (eKFV)**. Es gilt ein gesetzliches **Mindestalter von 14 Jahren**.
 
@@ -206,7 +206,7 @@ eScooter fallen in Deutschland unter die **Elektrokleinstfahrzeuge-Verordnung (e
 
 **Wichtig für die Schulwegplanung:** eScooter dürfen nicht auf Gehwegen fahren. Dort, wo kein Radweg vorhanden ist, fahren Jugendliche auf der Fahrbahn – was bei höherem Verkehrsaufkommen ein erhebliches Risiko darstellt. eScooter sind zudem in immer mehr Städten im ÖPNV nicht mehr mitnahmefähig (Brandschutzrisiko durch Lithium-Ionen-Akkus).
 
-### **Zusammenfassung: Entwicklung auf einen Blick**
+## **Zusammenfassung: Entwicklung auf einen Blick**
 
 Die Gradzahlen sind verbreitete Richtwerte aus der Verkehrspsychologie; in der Forschung sind die genauen Werte umstritten. Entscheidend für den Schulweg ist, dass Kinder ihre Aufmerksamkeit noch nicht so sicher steuern und Gefahren nicht so schnell erfassen wie Erwachsene.
 

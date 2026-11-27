@@ -23,6 +23,22 @@ const jahr = new Date().getFullYear();
 	</div>
 </footer>
 
+<script>
+	// Breite Tabellen sind waagrecht scrollbar: per Tastatur erreichbar machen (WCAG 2.1.1)
+	document.querySelectorAll<HTMLTableElement>('.sl-markdown-content table').forEach((t) => {
+		if (t.scrollWidth > t.clientWidth + 2) {
+			t.tabIndex = 0;
+			t.setAttribute('role', 'region');
+			t.setAttribute('aria-label', 'Tabelle, waagrecht scrollbar');
+		}
+	});
+	// Checklisten aus Markdown („- [ ]“): Kästchen mit dem Text des Punktes beschriften
+	document.querySelectorAll<HTMLInputElement>('.task-list-item input[type="checkbox"]').forEach((cb) => {
+		const text = cb.closest('li')?.textContent?.trim().slice(0, 100);
+		if (text) cb.setAttribute('aria-label', text);
+	});
+</script>
+
 <style>
 	footer {
 		display: flex;
