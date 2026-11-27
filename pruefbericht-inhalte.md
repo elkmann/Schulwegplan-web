@@ -95,7 +95,7 @@ Hier brauche ich deine Entscheidung. Die Vorschläge folgen dem Modell.
 
 **Offen, braucht dich**
 
-1. **COM-B-Atlas:** Die Maßnahme „Schüler:innen-Beteiligung an der Schulwegplanung“ nennt dort „Workshop oder digitale Befragung“. Sie steht nicht in der Matrix, widerspricht aber dem Grundsatz. Ich habe die Atlas-Daten nicht geändert (nur lesen). Soll ich?
+1. ~~COM-B-Atlas~~ **erledigt (27.11.2026):** Im Atlas (Supabase) sind 7 Maßnahmen und 2 Ansatzpunkte ohne Befragungen formuliert. Schülerbeteiligung läuft jetzt über Wirkstatt und Begehung bzw. Workshop, Monitoring und ÖPNV-Abstimmung über Handzeichenabfragen und Zählungen, Busschule und Schulstraße über Rückmeldungen. **Die Atlas-Webseite zeigt noch den alten, eingebetteten Datenstand und muss neu veröffentlicht werden.**
 2. **Doppelte Seiten in Notion** („Verhaltenspsychologische Grundlagen“, „Evaluation“) bitte in Notion aufräumen. Für die Website ist das erledigt.
 3. **Datenschutzerklärung** nennt noch Notion, notaku und Airtable als Dienste. Sie muss vor dem Umzug auf All-Inkl (Phase 7) neu gefasst werden, spätestens mit den Konten in Phase 4.
 4. **Quellen ohne Ersatz:** Bei Pace-Car-Programm, 7-Day Makeover, Chalk-Footprints, Front-yard Activations und Kita-to-School ist die Quelle jetzt leer. Falls du die Originalquellen kennst, bitte in Supabase eintragen.
