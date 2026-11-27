@@ -9,6 +9,11 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 - Bezeichner im eigenen Code dürfen deutsch sein (`bereich`, `reihenfolge`, `zugang`). Framework-APIs bleiben englisch.
 - Leserinnen und Leser werden mit „Sie“ angesprochen. Für Personengruppen wird gegendert, möglichst neutral („Lehrkräfte“, „Beteiligte“).
 
+## Speicherort
+
+- Das Projekt liegt ausschließlich in diesem Ordner (`SchulwegNAVI/schulwegplan-relaunch`). Keine Dateien in andere Verzeichnisse auslagern.
+- Zugangsdaten stehen in `.env` hier im Projektordner (von Git ausgeschlossen).
+
 ## Stack
 
 - Astro 7 + Starlight, statischer Output (`output: 'static'`, `trailingSlash: 'always'`, Sprache `de`).
