@@ -30,6 +30,13 @@ const seitenSchema = z.object({
 	bild: z.string().optional(),
 	/** Datum der letzten inhaltlichen Änderung. */
 	aktualisiert: z.coerce.date().optional(),
+	/** Herkunft beim Notion-Import – für Nachimporte und 301-Weiterleitungen alter Pfade. */
+	quelle: z
+		.object({
+			notionId: z.string(),
+			alterPfad: z.string().optional(),
+		})
+		.optional(),
 });
 
 export const collections = {

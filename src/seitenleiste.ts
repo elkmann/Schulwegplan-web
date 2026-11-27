@@ -13,15 +13,48 @@ async function ladeReihenfolge() {
 	return reihenfolgeJeHref;
 }
 
+/**
+ * Übersichtsseite einer Gruppe: der Link, dessen URL Präfix aller anderen Links ist
+ * (z. B. `/kommunen/kommunikation/` in der Gruppe „kommunikation“).
+ */
+function indexLink(eintraege: Eintrag[]) {
+	const links = flach(eintraege);
+	return links.find((kandidat) => links.every((l) => l.href.startsWith(kandidat.href)));
+}
+
 function rang(e: Eintrag, karte: Map<string, number>): number {
 	if (e.type === 'link') return karte.get(e.href) ?? 100;
+	// Unterordner stehen an der Position ihrer Übersichtsseite
+	const index = indexLink(e.entries);
+	if (index) return karte.get(index.href) ?? 100;
 	return Math.min(...e.entries.map((k) => rang(k, karte)), 100);
 }
 
+/**
+ * Unterordner heißen in Starlight wie der Ordner („werkzeuge“).
+ * Stattdessen: Gruppe trägt den Namen ihrer Übersichtsseite, die Übersichtsseite heißt „Überblick“.
+ */
+function benenne(gruppe: Extract<Eintrag, { type: 'group' }>): Eintrag {
+	const index = gruppe.entries.find((e) => e.type === 'link' && e === indexLink(gruppe.entries));
+	if (!index || index.type !== 'link') return gruppe;
+	return {
+		...gruppe,
+		label: index.label,
+		collapsed: !flach(gruppe.entries).some((l) => l.isCurrent),
+		entries: gruppe.entries.map((e) => (e === index ? { ...e, label: 'Überblick' } : e)),
+	};
+}
+
 function sortiere(eintraege: Eintrag[], karte: Map<string, number>): Eintrag[] {
+	const index = indexLink(eintraege);
 	return eintraege
-		.map((e) => (e.type === 'group' ? { ...e, entries: sortiere(e.entries, karte) } : e))
-		.sort((a, b) => rang(a, karte) - rang(b, karte) || a.label.localeCompare(b.label, 'de'));
+		.map((e) => (e.type === 'group' ? benenne({ ...e, entries: sortiere(e.entries, karte) }) : e))
+		.sort((a, b) => {
+			// Übersichtsseite immer zuerst
+			if (a === index) return -1;
+			if (b === index) return 1;
+			return rang(a, karte) - rang(b, karte) || a.label.localeCompare(b.label, 'de');
+		});
 }
 
 /**

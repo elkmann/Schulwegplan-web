@@ -1,14 +1,16 @@
 ---
-title: für Kommunen
+title: "SchulwegNAVI für Kommunen"
 description: ""
 bereich: kommunen
 reihenfolge: 0
 zugang: offen
-sidebar:
-  label: Überblick
 tags: []
+aktualisiert: 2026-05-19
+sidebar:
+  label: "Überblick"
+quelle:
+  notionId: "2c871820f8618022b3d2ff1e11cf10d0"
+  alterPfad: "/kommunen"
 ---
 
-:::note[Platzhalter]
-Der Inhalt dieser Seite wird in Phase 2 aus Notion übernommen.
-:::
+## Schulweg NAVI für Kommunen
