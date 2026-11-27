@@ -6,8 +6,8 @@ export const hauptnavigation = [
 	{ label: 'Über mich', href: '/ueber-mich/', bereich: 'start' },
 ] as const;
 
-/** Hervorgehobener Link rechts in der Kopfzeile. Ab Phase 3 → /bausteine/. */
-export const ctaLink = { label: 'Zum Unterrichtsmaterial', href: '/schulen/unterricht-und-aktionen/' };
+/** Hervorgehobener Link rechts in der Kopfzeile. */
+export const ctaLink = { label: 'Zum Unterrichtsmaterial', href: '/bausteine/' };
 
 /** Links in der Fußzeile. */
 export const fusszeilenLinks = [

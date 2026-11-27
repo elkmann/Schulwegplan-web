@@ -10,6 +10,8 @@ const { title, bereich, zugang } = entry.data;
 
 // Titel aller Seiten nach ID, um Zwischenebenen zu benennen.
 const titelJeId = new Map((await getCollection('docs')).map((s) => [s.id, s.data.title]));
+// Seiten außerhalb der Content Collection (src/pages/)
+titelJeId.set('bausteine', 'Bausteine');
 
 const teile = entry.id.split('/');
 const kruemel = teile.slice(0, -1).map((_, i) => {

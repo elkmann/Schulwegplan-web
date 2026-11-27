@@ -1,0 +1,328 @@
+---
+/**
+ * Katalog /bausteine/: alle Bausteine als Karten, filterbar im Browser.
+ * Alle Karten stehen im HTML (gut für Suche/SEO), das kleine Script unten blendet nur aus.
+ * Der Filterzustand steht in der URL (?stufe=3-4&aufwand=1), damit Links teilbar sind.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import BausteinKarte from '../../components/BausteinKarte.astro';
+import { aufwandLabel, bausteine, dauerLabel, stufenLabel, werte } from '../../data/bausteine';
+
+const gruppen = [
+	{ key: 'stufe', titel: 'Klassenstufe', optionen: Object.entries(stufenLabel) },
+	{ key: 'feld', titel: 'Handlungsfeld', optionen: werte('handlungsfelder').map((w) => [w, w]) },
+	{ key: 'wer', titel: 'Wer macht mit?', optionen: werte('beteiligte').map((w) => [w, w]) },
+	{ key: 'aufwand', titel: 'Aufwand', optionen: Object.entries(aufwandLabel) },
+	{ key: 'dauer', titel: 'Dauer', optionen: Object.entries(dauerLabel) },
+];
+const gibtGeschuetzte = bausteine.some((b) => b.zugang !== 'offen');
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Bausteine für Unterricht & Aktionen',
+		description: `${bausteine.length} erprobte Bausteine für Mobilitätsbildung in Kita und Grundschule – filterbar nach Klassenstufe, Handlungsfeld, Aufwand und Dauer.`,
+		template: 'splash',
+		bereich: 'schulen',
+		tableOfContents: false,
+	}}
+>
+	<p class="einleitung">
+		Hier findest du {bausteine.length} erprobte Ideen für Unterricht, Aktionen und Elternarbeit rund um den Schulweg. Wähle mit den Filtern aus, was zu deiner Klasse und deiner Zeit passt – der Link im Browser merkt sich deine Auswahl, so kannst du ihn teilen.
+	</p>
+
+	<div class="katalog not-content">
+		<form class="filter" id="filter" aria-label="Bausteine filtern" role="search">
+			<label class="suche">
+				<span>Suchen</span>
+				<input type="search" name="q" placeholder="z. B. Roller, Bus, Eltern" autocomplete="off" />
+			</label>
+
+			<details class="mehr" id="filter-details">
+				<summary>Filter <span id="aktiv-zahl"></span></summary>
+				<div class="gruppen">
+			{
+				gruppen.map((g) => (
+					<fieldset>
+						<legend>{g.titel}</legend>
+						{g.optionen.map(([wert, label]) => (
+							<label class="option">
+								<input type="checkbox" name={g.key} value={wert} />
+								<span>{label}</span>
+							</label>
+						))}
+					</fieldset>
+				))
+			}
+
+			{
+				gibtGeschuetzte && (
+					<fieldset>
+						<legend>Zugang</legend>
+						<label class="option">
+							<input type="checkbox" name="frei" value="1" />
+							<span>nur frei verfügbare</span>
+						</label>
+					</fieldset>
+				)
+			}
+
+			<button type="reset" class="zuruecksetzen">Filter zurücksetzen</button>
+				</div>
+			</details>
+		</form>
+
+		<div class="ergebnis">
+			<div class="kopf">
+				<p id="anzahl" aria-live="polite">{bausteine.length} Bausteine</p>
+				<label class="sortierung">
+					<span>Sortieren</span>
+					<select form="filter" name="sort">
+						<option value="">Empfohlen</option>
+						<option value="name">Name A–Z</option>
+						<option value="aufwand">Aufwand (gering zuerst)</option>
+					</select>
+				</label>
+			</div>
+			<ul class="raster" id="raster">
+				{bausteine.map((b) => <BausteinKarte b={b} />)}
+			</ul>
+			<p class="leer" id="leer" hidden>Keine Bausteine passen zu dieser Auswahl. Probier es mit weniger Filtern.</p>
+		</div>
+	</div>
+</StarlightPage>
+
+<script>
+	const form = document.getElementById('filter') as HTMLFormElement;
+	const raster = document.getElementById('raster')!;
+	const karten = [...raster.querySelectorAll<HTMLLIElement>('li.karte')];
+	const anzahl = document.getElementById('anzahl')!;
+	const leer = document.getElementById('leer')!;
+	const sortFeld = document.querySelector<HTMLSelectElement>('select[name="sort"]')!;
+	const listen = ['stufe', 'feld', 'wer', 'aufwand', 'dauer'] as const;
+
+	/** URL → Formular */
+	function ausUrl() {
+		const p = new URLSearchParams(location.search);
+		form.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach((cb) => {
+			cb.checked = (p.get(cb.name) ?? '').split(',').includes(cb.value);
+		});
+		(form.elements.namedItem('q') as HTMLInputElement).value = p.get('q') ?? '';
+		sortFeld.value = p.get('sort') ?? '';
+	}
+
+	/** Formular → Auswahl */
+	function auswahl() {
+		const a: Record<string, string[]> = {};
+		for (const l of listen) a[l] = [...form.querySelectorAll<HTMLInputElement>(`input[name="${l}"]:checked`)].map((c) => c.value);
+		const q = (form.elements.namedItem('q') as HTMLInputElement).value.trim();
+		const frei = !!form.querySelector<HTMLInputElement>('input[name="frei"]:checked');
+		return { a, q, frei, sort: sortFeld.value };
+	}
+
+	function anwenden(urlSchreiben = true) {
+		const { a, q, frei, sort } = auswahl();
+		const begriffe = q.toLowerCase().split(/\s+/).filter(Boolean);
+		let sichtbar = 0;
+		for (const k of karten) {
+			const d = k.dataset;
+			const passt =
+				(!a.stufe.length || a.stufe.some((s) => d.stufen!.split(' ').includes(s))) &&
+				(!a.feld.length || a.feld.some((f) => d.felder!.split('|').includes(f))) &&
+				(!a.wer.length || a.wer.some((w) => d.beteiligte!.split('|').includes(w))) &&
+				(!a.aufwand.length || a.aufwand.includes(d.aufwand!)) &&
+				(!a.dauer.length || a.dauer.includes(d.dauer!)) &&
+				(!frei || d.zugang === 'offen') &&
+				begriffe.every((b) => d.suche!.includes(b));
+			k.hidden = !passt;
+			if (passt) sichtbar++;
+		}
+		const sortiert = [...karten].sort((x, y) => {
+			if (sort === 'name') return x.dataset.name!.localeCompare(y.dataset.name!, 'de');
+			if (sort === 'aufwand') return Number(x.dataset.aufwand || 9) - Number(y.dataset.aufwand || 9) || Number(x.dataset.nummer) - Number(y.dataset.nummer);
+			return Number(x.dataset.nummer) - Number(y.dataset.nummer);
+		});
+		raster.append(...sortiert);
+		anzahl.textContent = sichtbar === karten.length ? `${karten.length} Bausteine` : `${sichtbar} von ${karten.length} Bausteinen`;
+		const aktiv = listen.reduce((n, l) => n + a[l].length, 0) + (frei ? 1 : 0);
+		document.getElementById('aktiv-zahl')!.textContent = aktiv ? `(${aktiv} aktiv)` : '';
+		leer.hidden = sichtbar > 0;
+
+		if (urlSchreiben) {
+			const p = new URLSearchParams();
+			for (const l of listen) if (a[l].length) p.set(l, a[l].join(','));
+			if (q) p.set('q', q);
+			if (frei) p.set('frei', '1');
+			if (sort) p.set('sort', sort);
+			const neu = p.toString() ? `?${p}` : location.pathname;
+			history.replaceState(null, '', neu);
+		}
+	}
+
+	// Filter auf breiten Bildschirmen immer offen, auf dem Handy eingeklappt
+	const details = document.getElementById('filter-details') as HTMLDetailsElement;
+	const breit = matchMedia('(min-width: 60rem)');
+	const passeAn = () => (details.open = breit.matches);
+	passeAn();
+	breit.addEventListener('change', passeAn);
+
+	ausUrl();
+	anwenden(false);
+	form.addEventListener('input', () => anwenden());
+	form.addEventListener('change', () => anwenden());
+	form.addEventListener('submit', (e) => e.preventDefault());
+	form.addEventListener('reset', () => setTimeout(() => anwenden(), 0));
+</script>
+
+<style>
+	.einleitung {
+		max-width: 46rem;
+		color: var(--sl-color-gray-2);
+	}
+	.katalog {
+		display: grid;
+		gap: 2rem;
+		margin-top: 1.5rem;
+	}
+	@media (min-width: 60rem) {
+		.katalog {
+			grid-template-columns: 15rem 1fr;
+			align-items: start;
+		}
+		.filter {
+			position: sticky;
+			top: calc(var(--sl-nav-height) + 1rem);
+			max-height: calc(100vh - var(--sl-nav-height) - 2rem);
+			overflow-y: auto;
+		}
+	}
+	.filter {
+		display: flex;
+		flex-direction: column;
+		gap: 1.1rem;
+		padding: 1rem;
+		border-radius: var(--swn-radius);
+		background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+		border: 1px solid var(--sl-color-hairline);
+	}
+	.mehr summary {
+		cursor: pointer;
+		font-weight: 700;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-white);
+		padding: 0.35rem 0;
+	}
+	.gruppen {
+		display: flex;
+		flex-direction: column;
+		gap: 1.1rem;
+		margin-top: 0.75rem;
+	}
+	@media (min-width: 60rem) {
+		/* Auf dem Desktop ist die Liste immer offen – Aufklapp-Zeile ausblenden */
+		.mehr summary {
+			display: none;
+		}
+		.gruppen {
+			margin-top: 0;
+		}
+	}
+	.filter fieldset {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+	.filter legend {
+		margin-bottom: 0.35rem;
+		font-weight: 700;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-white);
+	}
+	.option {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0 !important;
+		padding: 0.15rem 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+		cursor: pointer;
+	}
+	.option input {
+		width: 1.05rem;
+		height: 1.05rem;
+		accent-color: var(--sl-color-accent);
+		margin: 0;
+	}
+	.suche,
+	.sortierung {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		margin: 0 !important;
+		font-weight: 700;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-white);
+	}
+	.suche input,
+	.sortierung select {
+		font: inherit;
+		font-weight: 400;
+		padding: 0.45rem 0.6rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--sl-color-gray-4);
+		background: var(--sl-color-black);
+		color: var(--sl-color-white);
+	}
+	.sortierung {
+		flex-direction: row;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.zuruecksetzen {
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		padding: 0.45rem 0.8rem;
+		border-radius: 999px;
+		border: 1px solid var(--sl-color-gray-4);
+		background: transparent;
+		color: var(--sl-color-gray-2);
+		cursor: pointer;
+	}
+	.zuruecksetzen:hover {
+		color: var(--sl-color-white);
+		border-color: var(--sl-color-gray-2);
+	}
+	.kopf {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 1rem;
+	}
+	#anzahl {
+		margin: 0;
+		font-weight: 700;
+	}
+	.raster {
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.leer {
+		padding: 2rem;
+		text-align: center;
+		color: var(--sl-color-gray-3);
+	}
+	:global(.katalog *:focus-visible) {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: 2px;
+	}
+</style>

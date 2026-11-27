@@ -1,0 +1,139 @@
+---
+/**
+ * Karte eines Bausteins im Katalog. Die data-*-Attribute nutzt der Filter (Katalogfilter.astro).
+ */
+import type { Baustein } from '../data/bausteine';
+import { aufwandLabel, zielgruppeKurz } from '../data/bausteine';
+
+interface Props {
+	b: Baustein;
+}
+const { b } = Astro.props;
+const suchtext = [b.name, b.kurz, b.handlungsfeldRoh, b.federfuehrend, ...b.zielgruppe].filter(Boolean).join(' ').toLowerCase();
+---
+
+<li
+	class="karte"
+	data-stufen={b.stufen.join(' ')}
+	data-beteiligte={b.beteiligte.join('|')}
+	data-felder={b.handlungsfelder.join('|')}
+	data-aufwand={b.aufwandStufe ?? ''}
+	data-dauer={b.dauerKategorie ?? ''}
+	data-zugang={b.zugang}
+	data-nummer={b.nummer ?? 9999}
+	data-name={b.name}
+	data-suche={suchtext}
+>
+	<div class="bild" aria-hidden="true">
+		{b.bild ? <img src={b.bild} alt="" loading="lazy" decoding="async" width="400" height="300" /> : <span class="ohne-bild">🧭</span>}
+	</div>
+	<div class="text">
+		<h3>
+			<a href={`/bausteine/${b.slug}/`}>{b.name}</a>
+			{b.zugang !== 'offen' && <span class="badge">{b.zugang === 'pro' ? 'Pro' : 'Basic'}</span>}
+		</h3>
+		{b.kurz && <p class="kurz">{b.kurz}</p>}
+		<ul class="fakten" aria-label="Eckdaten">
+			{b.zielgruppe.length > 0 && <li>{zielgruppeKurz(b.zielgruppe)}</li>}
+			{b.dauer && <li>{b.dauer}</li>}
+			{b.aufwandStufe && <li>Aufwand {aufwandLabel[String(b.aufwandStufe)]}</li>}
+		</ul>
+	</div>
+</li>
+
+<style>
+	.karte {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		border-radius: var(--swn-radius);
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-hairline);
+		box-shadow: var(--swn-schatten);
+		overflow: hidden;
+		transition: transform 0.15s ease;
+	}
+	.karte:hover {
+		transform: translateY(-2px);
+	}
+	.karte:focus-within {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: 3px;
+	}
+	.karte[hidden] {
+		display: none;
+	}
+	.bild {
+		aspect-ratio: 4 / 3;
+		background: var(--swn-schulen-hell);
+		display: grid;
+		place-items: center;
+	}
+	.bild img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		padding: 0.5rem;
+	}
+	.ohne-bild {
+		font-size: 3rem;
+	}
+	.text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding: 1rem 1.1rem 1.1rem;
+		flex-grow: 1;
+	}
+	h3 {
+		margin: 0;
+		font-size: var(--sl-text-lg);
+		line-height: 1.3;
+	}
+	h3 a {
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+	h3 a:focus-visible {
+		outline: none;
+	}
+	h3 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.kurz {
+		margin: 0;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		line-height: 1.5;
+		flex-grow: 1;
+	}
+	.fakten {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		list-style: none;
+		margin: 0.4rem 0 0;
+		padding: 0;
+	}
+	.fakten li {
+		margin: 0;
+		padding: 0.1rem 0.55rem;
+		border-radius: 999px;
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-xs);
+	}
+	.badge {
+		display: inline-block;
+		margin-inline-start: 0.4rem;
+		padding: 0.05rem 0.5rem;
+		border-radius: 999px;
+		background: var(--swn-gelb);
+		color: var(--swn-braun);
+		font-size: var(--sl-text-xs);
+		vertical-align: middle;
+	}
+</style>

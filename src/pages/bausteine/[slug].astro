@@ -1,0 +1,187 @@
+---
+/**
+ * Detailseite /bausteine/<slug>/ – Eckdaten, Bild, Beschreibung, Querverweise.
+ * Geschützte Bausteine (zugang basic/pro) zeigen nur die Vorschau; der Volltext
+ * steht nicht in der öffentlichen JSON-Datei und wird ab Phase 4 nach Login geladen.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { marked } from 'marked';
+import { aufwandLabel, bausteine, seitenJeFeld, zielgruppeKurz, type Baustein } from '../../data/bausteine';
+
+export function getStaticPaths() {
+	return bausteine.map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+
+const { b } = Astro.props as { b: Baustein };
+
+// Markdown aus Supabase (ursprünglich Airtable-Rich-Text) → HTML.
+// - Überschriften eine Ebene tiefer (Seitentitel ist H1)
+// - Links ohne http(s)/mailto, z. B. interne Airtable-Dateien „file-service://…“, werden zu reinem Text
+// - einfache Zeilenumbrüche bleiben erhalten (breaks), Airtable trennt Abschnitte oft nur so
+const md = (b.beschreibung ?? '')
+	.replace(/^(#{1,5}) /gm, '#$1 ')
+	.replace(/\[([^\]]*)\]\((?!https?:\/\/|mailto:)[^)]*\)/g, '$1')
+	.replace(/\S*\]\(file-service:\/\/[^)]*\)/g, '') // kaputte Airtable-Dateiverweise ohne „[“
+	.replace(/­/g, '');
+const html = b.beschreibung ? await marked.parse(md, { breaks: true }) : '';
+
+const querverweise = [...new Map(b.handlungsfelder.flatMap((f) => seitenJeFeld[f] ?? []).map((s) => [s.href, s])).values()];
+const aehnliche = bausteine
+	.filter((x) => x.slug !== b.slug && x.handlungsfelder.some((f) => b.handlungsfelder.includes(f)) && x.stufen.some((s) => b.stufen.includes(s)))
+	.slice(0, 4);
+
+const fakten = [
+	['Zielgruppe', zielgruppeKurz(b.zielgruppe)],
+	['Handlungsfeld', b.handlungsfelder.join(', ')],
+	['Federführung', b.federfuehrend],
+	['Aufwand', b.aufwandStufe ? aufwandLabel[String(b.aufwandStufe)] : null],
+	['Dauer', b.dauer],
+	['Material', b.material],
+].filter(([, w]) => w) as [string, string][];
+---
+
+<StarlightPage
+	frontmatter={{
+		title: b.name,
+		description: b.kurz || `Baustein für Mobilitätsbildung: ${b.name}`,
+		bereich: 'schulen',
+		zugang: b.zugang,
+		tableOfContents: false,
+	}}
+	headings={[]}
+>
+	<div class="kopf not-content">
+		{b.bild && <img class="bild" src={b.bild} alt={`Sketchnote zum Baustein „${b.name}“`} width="400" height="300" />}
+		<div>
+			{b.kurz && <p class="kurz">{b.kurz}</p>}
+			<dl class="fakten">
+				{
+					fakten.map(([k, w]) => (
+						<div>
+							<dt>{k}</dt>
+							<dd>{w}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</div>
+
+	{
+		b.zugang === 'offen' ? (
+			<div set:html={html} />
+		) : (
+			<aside class="paywall not-content">
+				<p class="paywall-titel">Weiterlesen mit {b.zugang === 'pro' ? 'Pro' : 'Basic'}</p>
+				<p>Die vollständige Anleitung mit Ablauf, Material und Varianten ist Teil des {b.zugang === 'pro' ? 'Pro' : 'Basic'}-Zugangs.</p>
+			</aside>
+		)
+	}
+
+	{
+		b.quelle && (
+			<p class="quelle">
+				Quelle / weitere Infos: <a href={b.quelle} rel="noopener">{new URL(b.quelle).hostname.replace(/^www\./, '')}</a>
+			</p>
+		)
+	}
+
+	{
+		querverweise.length > 0 && (
+			<>
+				<h2>Hintergrund dazu</h2>
+				<ul>
+					{querverweise.map((s) => (
+						<li>
+							<a href={s.href}>{s.titel}</a>
+						</li>
+					))}
+				</ul>
+			</>
+		)
+	}
+
+	{
+		aehnliche.length > 0 && (
+			<>
+				<h2>Passt gut dazu</h2>
+				<ul>
+					{aehnliche.map((x) => (
+						<li>
+							<a href={`/bausteine/${x.slug}/`}>{x.name}</a>
+							{x.kurz && <span class="grau"> – {x.kurz}</span>}
+						</li>
+					))}
+				</ul>
+			</>
+		)
+	}
+
+	<p class="zurueck"><a href="/bausteine/">← Alle Bausteine</a></p>
+</StarlightPage>
+
+<style>
+	.kopf {
+		display: grid;
+		gap: 1.5rem;
+		margin-bottom: 2rem;
+	}
+	@media (min-width: 45rem) {
+		.kopf {
+			grid-template-columns: minmax(12rem, 18rem) 1fr;
+			align-items: start;
+		}
+	}
+	.bild {
+		width: 100%;
+		height: auto;
+		border-radius: var(--swn-radius);
+		background: var(--swn-schulen-hell);
+		padding: 0.75rem;
+	}
+	.kurz {
+		margin: 0 0 1rem;
+		font-size: var(--sl-text-lg);
+		color: var(--sl-color-white);
+	}
+	.fakten {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0;
+	}
+	.fakten div {
+		display: grid;
+		grid-template-columns: 8.5rem 1fr;
+		gap: 0.75rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+		font-size: var(--sl-text-sm);
+	}
+	.fakten dt {
+		font-weight: 700;
+		color: var(--sl-color-gray-2);
+	}
+	.fakten dd {
+		margin: 0;
+		color: var(--sl-color-white);
+	}
+	.paywall {
+		padding: 1.5rem;
+		border-radius: var(--swn-radius);
+		background: var(--swn-schulen-hell);
+		border: 2px solid var(--swn-gelb);
+	}
+	.paywall-titel {
+		font-weight: 700;
+		font-size: var(--sl-text-lg);
+		margin: 0 0 0.5rem;
+	}
+	.quelle,
+	.grau {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+	.zurueck {
+		margin-top: 2.5rem;
+	}
+</style>

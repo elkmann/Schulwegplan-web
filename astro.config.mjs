@@ -30,6 +30,7 @@ export default defineConfig({
 				{ label: 'Grundlagen', items: [{ autogenerate: { directory: 'grundlagen' } }] },
 				{ label: 'für Kommunen', items: [{ autogenerate: { directory: 'kommunen' } }] },
 				{ label: 'für Schulen', items: [{ autogenerate: { directory: 'schulen' } }] },
+				{ label: 'Bausteine-Katalog', link: '/bausteine/' },
 			],
 		}),
 	],
