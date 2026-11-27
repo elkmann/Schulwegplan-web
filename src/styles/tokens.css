@@ -1,0 +1,63 @@
+/*
+ * Design-Tokens SchulwegNAVI
+ * Alle Farben, Schriften und Abstände werden hier zentral gepflegt.
+ * Komponenten verwenden nur diese Variablen, keine festen Farbwerte.
+ */
+
+:root {
+	/* Schrift – selbst gehostet über @fontsource, keine Google-Fonts-Einbindung */
+	--sl-font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	/* Markenfarben */
+	--swn-gelb: #f5c518;
+	--swn-gelb-dunkel: #8a6a00;
+	--swn-braun: #3b2f1e;
+
+	/* Bereichsfarben (wie die Notion-Kategorien) */
+	--swn-grundlagen: #2f7d4f;
+	--swn-kommunen: #8b5e34;
+	--swn-schulen: #9a7200;
+	--swn-eltern: #2b6cb0;
+
+	/* Weiche Hintergründe je Bereich, z. B. für Kacheln */
+	--swn-grundlagen-hell: #e8f3ec;
+	--swn-kommunen-hell: #f4ece3;
+	--swn-schulen-hell: #fbf3d6;
+	--swn-eltern-hell: #e6eef8;
+
+	--swn-radius: 0.75rem;
+	--swn-schatten: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.06);
+}
+
+/* Dunkelmodus (Starlight-Standard) */
+:root {
+	--sl-color-accent-low: #3a2f05;
+	--sl-color-accent: #c99a00;
+	--sl-color-accent-high: #ffe58a;
+}
+
+/* Hellmodus */
+:root[data-theme='light'] {
+	--sl-color-accent-low: #fbf0c4;
+	--sl-color-accent: #8a6a00;
+	--sl-color-accent-high: #3b2f1e;
+	--sl-color-white: #1d1a14;
+	--sl-color-gray-1: #2b2720;
+	--sl-color-black: #ffffff;
+}
+
+:root[data-theme='dark'] {
+	--swn-grundlagen: #6cc492;
+	--swn-kommunen: #d6a878;
+	--swn-schulen: #f5c518;
+	--swn-eltern: #7fb2ec;
+	--swn-grundlagen-hell: #16281e;
+	--swn-kommunen-hell: #2a2117;
+	--swn-schulen-hell: #2b2408;
+	--swn-eltern-hell: #15212f;
+}
+
+/* Ruhiger, gut lesbarer Fließtext */
+.sl-markdown-content {
+	line-height: 1.7;
+}

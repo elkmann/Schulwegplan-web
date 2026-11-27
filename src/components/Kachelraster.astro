@@ -1,0 +1,14 @@
+---
+/** Responsives Raster für Kacheln (1–3 Spalten). */
+---
+
+<div class="raster not-content"><slot /></div>
+
+<style>
+	.raster {
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		margin-block: 1.5rem 2.5rem;
+	}
+</style>

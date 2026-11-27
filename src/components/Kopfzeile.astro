@@ -1,0 +1,125 @@
+---
+/**
+ * Kopfzeile: Logo · Hauptnavigation · Suche · Hell/Dunkel · CTA.
+ * Ersetzt Starlights Header und nutzt dessen Bausteine weiter.
+ */
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { ctaLink, hauptnavigation } from '../navigation';
+
+const pfad = Astro.url.pathname;
+const istAktiv = (href: string) => pfad === href || pfad.startsWith(href);
+---
+
+<div class="kopfzeile">
+	<div class="titel"><SiteTitle /></div>
+
+	<nav class="hauptnav print:hidden" aria-label="Hauptnavigation">
+		<ul>
+			{
+				hauptnavigation.map((item) => (
+					<li>
+						<a
+							href={item.href}
+							data-bereich={item.bereich}
+							aria-current={istAktiv(item.href) ? 'page' : undefined}
+						>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+
+	<div class="rechts print:hidden">
+		<Search />
+		<div class="sl-hidden md:sl-flex theme"><ThemeSelect /></div>
+		<a class="cta" href={ctaLink.href}>{ctaLink.label}</a>
+	</div>
+</div>
+
+<style>
+	.kopfzeile {
+		display: flex;
+		align-items: center;
+		gap: var(--sl-nav-gap);
+		height: 100%;
+	}
+	.titel {
+		min-width: 0;
+		overflow: clip;
+		padding: 0.25rem;
+		margin: -0.25rem;
+		flex-shrink: 1;
+	}
+	.hauptnav {
+		display: none;
+	}
+	.hauptnav ul {
+		display: flex;
+		gap: 0.25rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.hauptnav a {
+		display: block;
+		padding: 0.4rem 0.7rem;
+		border-radius: 999px;
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+		font-size: var(--sl-text-sm);
+		white-space: nowrap;
+	}
+	.hauptnav a:hover {
+		color: var(--sl-color-white);
+		background: var(--sl-color-gray-6);
+	}
+	.hauptnav a[aria-current='page'] {
+		color: var(--sl-color-white);
+		font-weight: 700;
+		box-shadow: inset 0 -3px 0 var(--bereich-farbe, var(--sl-color-accent));
+		border-radius: 0;
+	}
+	.hauptnav a[data-bereich='grundlagen'] { --bereich-farbe: var(--swn-grundlagen); }
+	.hauptnav a[data-bereich='kommunen'] { --bereich-farbe: var(--swn-kommunen); }
+	.hauptnav a[data-bereich='schulen'] { --bereich-farbe: var(--swn-schulen); }
+
+	.rechts {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		margin-inline-start: auto;
+	}
+	.theme {
+		align-items: center;
+	}
+	.cta {
+		display: none;
+		padding: 0.45rem 0.9rem;
+		border-radius: 999px;
+		background: var(--swn-gelb);
+		color: var(--swn-braun);
+		font-weight: 700;
+		font-size: var(--sl-text-sm);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.cta:hover {
+		filter: brightness(0.95);
+	}
+	.cta:focus-visible,
+	.hauptnav a:focus-visible {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: 2px;
+	}
+
+	@media (min-width: 72rem) {
+		.hauptnav,
+		.cta {
+			display: block;
+		}
+	}
+</style>

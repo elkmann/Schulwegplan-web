@@ -1,0 +1,62 @@
+---
+/**
+ * Fußzeile: Zurück/Weiter (Starlight) und rechtliche Links.
+ * Ersetzt Starlights Footer.
+ */
+import Pagination from 'virtual:starlight/components/Pagination';
+import { fusszeilenLinks } from '../navigation';
+
+const jahr = new Date().getFullYear();
+---
+
+<footer>
+	<Pagination />
+	<div class="unten">
+		<p>© {jahr} SchulwegNAVI · Elkmann Mobilitätskonzepte</p>
+		<nav aria-label="Rechtliches und Kontakt">
+			<ul>
+				{fusszeilenLinks.map((l) => (
+					<li><a href={l.href}>{l.label}</a></li>
+				))}
+			</ul>
+		</nav>
+	</div>
+</footer>
+
+<style>
+	footer {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+	.unten {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.75rem 2rem;
+		margin-top: 2rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.unten p {
+		margin: 0;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	a {
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+	a:hover {
+		color: var(--sl-color-white);
+		text-decoration: underline;
+	}
+</style>
