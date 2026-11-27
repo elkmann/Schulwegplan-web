@@ -1,0 +1,89 @@
+# Website bauen und per FTP auf All-Inkl hochladen.
+#
+# - Jeder Push auf main aktualisiert die VORSCHAU (neu.schulwegplan.de, für Suchmaschinen gesperrt).
+# - Die LIVE-Seite (schulwegplan.de) wird nur von Hand aktualisiert:
+#   GitHub → Actions → „Website veröffentlichen“ → „Run workflow“ → Ziel „live“.
+#   Dort gibt es auch den „Neu bauen“-Knopf nach Änderungen in Supabase (Bausteine, Atlas).
+#
+# Benötigte Secrets (GitHub → Settings → Secrets and variables → Actions):
+#   SUPABASE_URL, SUPABASE_SECRET_KEY
+#   FTP_SERVER, FTP_BENUTZER, FTP_PASSWORT
+#   FTP_ORDNER_VORSCHAU, FTP_ORDNER_LIVE   (aus Sicht des FTP-Benutzers, z. B. /vorschau/ und /live/ – siehe VEROEFFENTLICHUNG.md)
+
+name: Website veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ziel:
+        description: 'Wohin veröffentlichen?'
+        type: choice
+        options: [vorschau, live]
+        default: vorschau
+
+concurrency:
+  group: veroeffentlichen-${{ github.event.inputs.ziel || 'vorschau' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  bauen-und-hochladen:
+    runs-on: ubuntu-24.04
+    environment: ${{ github.event.inputs.ziel || 'vorschau' }}
+    env:
+      ZIEL: ${{ github.event.inputs.ziel || 'vorschau' }}
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Daten aus Supabase holen und Website bauen
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VORSCHAU: ${{ env.ZIEL == 'vorschau' && '1' || '0' }}
+        run: npm run build
+
+      - name: Ergebnis prüfen
+        run: |
+          test -f dist/index.html
+          test -f dist/.htaccess
+          test -d dist/pagefind
+          echo "Seiten: $(find dist -name index.html | wc -l)"
+          if [ "$ZIEL" = "vorschau" ]; then grep -q 'Disallow: /' dist/robots.txt; fi
+
+      - name: lftp installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Per FTP (verschlüsselt) hochladen
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_BENUTZER: ${{ secrets.FTP_BENUTZER }}
+          FTP_PASSWORT: ${{ secrets.FTP_PASSWORT }}
+          FTP_ORDNER: ${{ env.ZIEL == 'live' && secrets.FTP_ORDNER_LIVE || secrets.FTP_ORDNER_VORSCHAU }}
+        run: |
+          # Sicherung: niemals ins Wurzelverzeichnis des Webspace spiegeln (--delete würde dort alles löschen)
+          case "$FTP_ORDNER" in
+            ""|"/"|"."|"./") echo "FTP_ORDNER ist leer oder '/'. Abbruch."; exit 1 ;;
+          esac
+          lftp -u "$FTP_BENUTZER","$FTP_PASSWORT" "$FTP_SERVER" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate yes;
+            set net:max-retries 3;
+            mirror --reverse --delete --verbose=1 --parallel=4 --exclude-glob .git* --exclude ^\.well-known/ dist/ $FTP_ORDNER;
+            bye
+          "
+          echo "Veröffentlicht: $ZIEL → $FTP_ORDNER"

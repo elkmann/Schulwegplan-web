@@ -19,7 +19,7 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 - Astro 7 + Starlight, statischer Output (`output: 'static'`, `trailingSlash: 'always'`, Sprache `de`).
 - Node.js liegt unter `~/.local/node/bin`. Vor `npm`-Befehlen: `export PATH="$HOME/.local/node/bin:$PATH"`.
 - Entwicklung: `npm run dev` (http://localhost:4321), Build: `npm run build` → `dist/`.
-- Hosting: All-Inkl per FTP (Phase 7). Zur Laufzeit gibt es keine Server-Abhängigkeit.
+- Hosting: All-Inkl per FTP, gebaut und hochgeladen von der GitHub Action `.github/workflows/veroeffentlichen.yml` (Vorschau `neu.schulwegplan.de` automatisch, Live nur von Hand). Anleitung: `VEROEFFENTLICHUNG.md`. `VORSCHAU=1` beim Build sperrt Suchmaschinen aus. Zur Laufzeit gibt es keine Server-Abhängigkeit.
 
 ## Inhalte
 

@@ -2,6 +2,9 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+// Vorschau-Modus für die Testseite (neu.schulwegplan.de): VORSCHAU=1 → noindex + gesperrte robots.txt
+const VORSCHAU = process.env.VORSCHAU === '1';
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://schulwegplan.de',
@@ -20,6 +23,7 @@ export default defineConfig({
 			favicon: '/favicon.svg',
 			// Schriften früh laden, damit beim Erstaufruf kein Text nachrutscht
 			head: [
+				...(VORSCHAU ? [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }] : []),
 				...['atkinson-hyperlegible-latin-400-normal', 'atkinson-hyperlegible-latin-700-normal', 'viga-latin-400-normal'].map((f) => ({
 					tag: 'link',
 					attrs: { rel: 'preload', href: `/fonts/${f}.woff2`, as: 'font', type: 'font/woff2', crossorigin: '' },
