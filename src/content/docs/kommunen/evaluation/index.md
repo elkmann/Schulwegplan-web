@@ -28,8 +28,8 @@ Gemessen wird mit **zwei Kennzahlen**, einmal vor den Maßnahmen und danach einm
 
 | Kennzahl | Was sie zeigt | Wie erhoben |
 | --- | --- | --- |
-| **Elterntaxi-Quote** | Anteil der Kinder, die mit dem Auto gebracht werden | Handzeichenabfrage in den Klassen, ergänzt durch eine Zählung der Bring-Pkw vor Schulbeginn |
-| **Aktiver Anteil** | Anteil der Kinder, die zu Fuß, mit Rad, Roller oder Bus kommen | Handzeichenabfrage in den Klassen („Wie bist du heute gekommen?“), möglichst an mehreren Tagen einer Woche |
+| **Elterntaxi-Quote** | Anteil der Kinder, die mit dem Auto bis zur Schule gebracht werden | Wöchentlich im Klassen-Logbuch (Freitags-Ritual: „Wie bist du diese Woche gekommen?“), ergänzt durch eine Zählung am Schultor |
+| **Aktiver Anteil** | Anteil der Kinder, die zu Fuß, mit Roller, Rad oder Bus eigenständig kommen | Klassen-Tracker und Klassen-Logbuch, Vorher-Nachher-Vergleich je Schuljahr |
 
 Beide Erhebungen kosten wenig Zeit, lassen sich jedes Jahr wiederholen und sind über Schulen hinweg vergleichbar. Auf breite Eltern- oder Schülerbefragungen wird bewusst verzichtet: Sie zeigen über Schulen und Kommunen hinweg nahezu gleiche Muster, wecken Erwartungen und erzeugen lange Wunschlisten. Rückmeldungen von Eltern und Kindern kommen über Planungswerkstatt, Wirkstatt, Begehung und Schulteam.
 
@@ -42,7 +42,7 @@ Beide Erhebungen kosten wenig Zeit, lassen sich jedes Jahr wiederholen und sind 
 
 #### Schulische Ebene
 
-- Das **Schulteam** führt Zählung und Handzeichenabfrage durch, schaut einmal im Jahr mit Kommune und Elternvertretung zurück und schreibt den **Schulweg-Kompass** fort.
+- Das **Schulteam** sorgt dafür, dass Klassen-Logbuch und Klassen-Tracker geführt werden, wertet sie aus, schaut einmal im Jahr mit Kommune und Elternvertretung zurück und schreibt den **Schulweg-Kompass** fort.
 
 #### Ziele formulieren
 

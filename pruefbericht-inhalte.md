@@ -95,7 +95,7 @@ Hier brauche ich deine Entscheidung. Die Vorschläge folgen dem Modell.
 
 **Offen, braucht dich**
 
-1. ~~COM-B-Atlas~~ **erledigt (27.11.2026):** Im Atlas (Supabase) sind 7 Maßnahmen und 2 Ansatzpunkte ohne Befragungen formuliert. Schülerbeteiligung läuft jetzt über Wirkstatt und Begehung bzw. Workshop, Monitoring und ÖPNV-Abstimmung über Handzeichenabfragen und Zählungen, Busschule und Schulstraße über Rückmeldungen. **Die Atlas-Webseite zeigt noch den alten, eingebetteten Datenstand und muss neu veröffentlicht werden.**
+1. ~~COM-B-Atlas~~ **erledigt (27.11.2026):** Im Atlas (Supabase) sind 7 Maßnahmen und 2 Ansatzpunkte ohne Befragungen formuliert. Schülerbeteiligung läuft jetzt über Wirkstatt und Begehung bzw. Workshop, Monitoring und ÖPNV-Abstimmung über Handzeichenabfragen und Zählungen, Busschule und Schulstraße über Rückmeldungen. Dazu die Kennzahl „Elterntaxi-Quote“ (comb_kennzahlen) ohne Elternbefragung. Die Atlas-Webseite ist mit dem neuen Datenstand neu veröffentlicht (Version 5).
 2. **Doppelte Seiten in Notion** („Verhaltenspsychologische Grundlagen“, „Evaluation“) bitte in Notion aufräumen. Für die Website ist das erledigt.
 3. **Datenschutzerklärung** nennt noch Notion, notaku und Airtable als Dienste. Sie muss vor dem Umzug auf All-Inkl (Phase 7) neu gefasst werden, spätestens mit den Konten in Phase 4.
 4. **Quellen ohne Ersatz:** Bei Pace-Car-Programm, 7-Day Makeover, Chalk-Footprints, Front-yard Activations und Kita-to-School ist die Quelle jetzt leer. Falls du die Originalquellen kennst, bitte in Supabase eintragen.
