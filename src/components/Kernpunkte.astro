@@ -1,0 +1,59 @@
+---
+/**
+ * „Auf einen Blick“: wenige Kernaussagen als kompaktes Raster.
+ * <Kernpunkte punkte={[{ titel: 'Steuerungsgruppe', text: '…' }, …]} />
+ */
+interface Punkt {
+	titel: string;
+	text: string;
+}
+interface Props {
+	punkte: Punkt[];
+	label?: string;
+}
+const { punkte, label = 'Auf einen Blick' } = Astro.props;
+---
+
+<ul class="kernpunkte not-content" aria-label={label}>
+	{
+		punkte.map((p) => (
+			<li>
+				<p class="titel">{p.titel}</p>
+				<p class="text">{p.text}</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.kernpunkte {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: 1px;
+		list-style: none;
+		margin: 1.25rem 0 2rem;
+		padding: 0;
+		background: var(--sl-color-hairline);
+		border: 1px solid var(--sl-color-hairline);
+		border-top: 4px solid var(--swn-kommunen);
+		border-radius: var(--swn-radius);
+		overflow: hidden;
+	}
+	li {
+		margin: 0;
+		padding: 1rem 1.1rem;
+		background: var(--sl-color-black);
+	}
+	.titel {
+		margin: 0 0 0.3rem;
+		font-family: var(--swn-display);
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-white);
+	}
+	.text {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		line-height: 1.5;
+		color: var(--sl-color-gray-2);
+	}
+</style>

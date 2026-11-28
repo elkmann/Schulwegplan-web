@@ -45,14 +45,14 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 - Bereichsfarben: Grundlagen grün (`--swn-grundlagen`), Kommunen braun (`--swn-kommunen`), Schulen ocker (`--swn-schulen`), Eltern blau (`--swn-eltern`). Für Hintergründe gibt es jeweils eine `-hell`-Variante.
 - Schriften, selbst gehostet über `@fontsource`: **Viga** für Überschriften (`--swn-display`), **Atkinson Hyperlegible** für Fließtext. **Keine Google-Fonts-Einbindung, keine externen CDNs.**
 - Bildmarke: `src/assets/elch.svg` auf hellem Grund, `src/assets/elch-hell.svg` im Dunkelmodus. Nie die dunkle Marke auf dunklem Grund, nicht verzerren oder umfärben.
-- Illustrationen: **Open Peeps** (CC0, Pablo Stanley) unter `public/medien/illustrationen/` (Lizenz in `LIZENZ.md`). Schwarz-weiße Strichfiguren, auf hellem Feld oder im Dunkelmodus per `filter: invert(1)` umgekehrt. Open Peeps enthält nur Erwachsene, keine Kinder.
+- **Keine Figuren-Illustrationen** (z. B. Open Peeps oder Stock-Strichmännchen) – von Carsten ausdrücklich abgelehnt. Gestaltung über Typografie, Bereichsfarben, Signalgelb und die Elch-Bildmarke.
 - Kategorien von Karten werden mit einem farbigen **oberen** Rand (3–6 px) markiert, nicht mit einem Seitenbalken. Keine Verläufe, keine Emojis in Bedienelementen.
 - Hell- und Dunkelmodus müssen beide funktionieren. Kontraste nach WCAG 2.1 AA (Text ≥ 4,5:1).
 
 ## Komponenten (`src/components/`)
 
 - `Kopfzeile.astro` (mit Handymenü für Seiten ohne Seitenleiste), `HandyMenueFuss.astro`, `Seitentitel.astro` (Brotkrümel, Bereichsfarbe, Zugangs-Badge) und `Fusszeile.astro` ersetzen die Starlight-Komponenten Header, MobileMenuFooter, PageTitle und Footer.
-- Für Inhalte (in `.mdx`-Seiten importierbar): `Zielgruppenkachel` + `Kachelraster`, `Schrittleiste` (Abläufe und Phasen), `Zitat`, `Downloadbox`, `NeuImNavi` (zuletzt aktualisierte Seiten), `Kompass` (gelbes Kompass-Icon), `BausteinKarte`.
+- Für Inhalte (in `.mdx`-Seiten importierbar): `Zielgruppenkachel` + `Kachelraster`, `Schrittleiste` (Abläufe und Phasen), `Kernpunkte` („Auf einen Blick“), `Zitat`, `Downloadbox`, `NeuImNavi` (zuletzt aktualisierte Seiten), `Kompass` (gelbes Kompass-Icon), `BausteinKarte`.
 - Interaktivität nur als kleine Insel, wo sie wirklich nötig ist (z. B. der Filterkatalog).
 
 ## Datenschutz und Sicherheit
