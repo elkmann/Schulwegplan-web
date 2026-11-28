@@ -27,3 +27,7 @@ pnpm-debug.log*
 
 # lokale Prüfwerkzeuge
 public/_pruefung/
+
+# Original-Bilder (werden von Claude verkleinert nach public/medien/)
+bilder-eingang/*
+!bilder-eingang/LIESMICH.md

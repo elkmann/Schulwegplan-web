@@ -7,7 +7,8 @@
  * - nur Einträge mit veroeffentlicht = true
  * - Volltext (beschreibung, material) nur für zugang = 'offen'; geschützte Bausteine
  *   erscheinen mit Vorschau, ihr Inhalt bleibt in Supabase (Bezahlschranke Phase 4)
- * - Bilder aus dem privaten Bucket `airtable` → public/medien/bausteine/<slug>.webp
+ * - Bilder aus dem privaten Bucket `airtable` → public/medien/bausteine/<slug>.webp,
+ *   transparente Bereiche werden weiß gefüllt (sonst im Dunkelmodus unsichtbare Linien)
  * - vereinheitlicht Filterwerte (Klassenstufen, Beteiligte, Handlungsfelder, Dauer)
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -175,7 +176,7 @@ async function main() {
 				const pfad = z.bild_pfad.split('/').map(encodeURIComponent).join('/');
 				const b = await fetch(`${URL_}/storage/v1/object/airtable/${pfad}`, { headers: kopf });
 				if (b.ok) {
-					await sharp(Buffer.from(await b.arrayBuffer())).resize({ width: 800, withoutEnlargement: true }).webp({ quality: 80 }).toFile(ziel);
+					await sharp(Buffer.from(await b.arrayBuffer())).resize({ width: 800, withoutEnlargement: true }).flatten({ background: '#ffffff' }).webp({ quality: 80 }).toFile(ziel);
 					bilderNeu++;
 				} else {
 					console.warn(`⚠ Bild fehlt für „${z.name}“ (${b.status})`);
@@ -185,7 +186,7 @@ async function main() {
 			// kleines Vorschaubild für die Karten im Katalog (schnelleres Laden auf dem Handy)
 			const klein = join(BILDER, `${z.slug}-klein.webp`);
 			if (existsSync(ziel) && !existsSync(klein)) {
-				await sharp(ziel).resize({ width: 440, withoutEnlargement: true }).webp({ quality: 72 }).toFile(klein);
+				await sharp(ziel).resize({ width: 440, withoutEnlargement: true }).flatten({ background: '#ffffff' }).webp({ quality: 72 }).toFile(klein);
 			}
 			if (existsSync(klein)) bildKlein = `/medien/bausteine/${z.slug}-klein.webp`;
 		}

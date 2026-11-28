@@ -80,9 +80,11 @@ const suchtext = [b.name, b.kurz, b.handlungsfeldRoh, b.federfuehrend, ...b.ziel
 	.karte[hidden] {
 		display: none;
 	}
+	/* Sketchnotes stehen auf Weiß – auch im Dunkelmodus, sonst verschwinden die Linien */
 	.bild {
 		aspect-ratio: 4 / 3;
-		background: var(--swn-schulen-hell);
+		background: #ffffff;
+		border-bottom: 1px solid var(--sl-color-hairline);
 		display: grid;
 		place-items: center;
 	}
