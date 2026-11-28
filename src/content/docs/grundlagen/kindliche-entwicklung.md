@@ -2,7 +2,7 @@
 title: "Kindliche Entwicklung im Straßenverkehr"
 description: "Was Kinder im Straßenverkehr in welchem Alter können – von der Vorschule bis zur Sekundarstufe – und was das für Schulwegplanung und Verkehrserziehung heißt."
 bereich: grundlagen
-reihenfolge: 40
+reihenfolge: 25
 parent: "grundlagen"
 zugang: offen
 tags: []

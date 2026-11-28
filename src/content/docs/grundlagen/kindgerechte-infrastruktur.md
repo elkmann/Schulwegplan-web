@@ -14,7 +14,7 @@ quelle:
   alterPfad: "/kindgerechteinfrastruktur"
 ---
 
-**Mobilität vom Kinder her denken**  
+**Mobilität vom Kind her denken**  
 
 ## Warum das wichtig ist
 

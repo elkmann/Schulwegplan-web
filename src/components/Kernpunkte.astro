@@ -10,11 +10,13 @@ interface Punkt {
 interface Props {
 	punkte: Punkt[];
 	label?: string;
+	/** Bereichsfarbe der oberen Kante */
+	bereich?: 'grundlagen' | 'kommunen' | 'schulen' | 'eltern';
 }
-const { punkte, label = 'Auf einen Blick' } = Astro.props;
+const { punkte, label = 'Auf einen Blick', bereich = 'kommunen' } = Astro.props;
 ---
 
-<ul class="kernpunkte not-content" aria-label={label}>
+<ul class="kernpunkte not-content" aria-label={label} data-bereich={bereich}>
 	{
 		punkte.map((p) => (
 			<li>
@@ -35,10 +37,14 @@ const { punkte, label = 'Auf einen Blick' } = Astro.props;
 		padding: 0;
 		background: var(--sl-color-hairline);
 		border: 1px solid var(--sl-color-hairline);
-		border-top: 4px solid var(--swn-kommunen);
+		border-top: 4px solid var(--bereich-farbe, var(--swn-kommunen));
 		border-radius: var(--swn-radius);
 		overflow: hidden;
 	}
+	.kernpunkte[data-bereich='grundlagen'] { --bereich-farbe: var(--swn-grundlagen); }
+	.kernpunkte[data-bereich='kommunen'] { --bereich-farbe: var(--swn-kommunen); }
+	.kernpunkte[data-bereich='schulen'] { --bereich-farbe: var(--swn-schulen); }
+	.kernpunkte[data-bereich='eltern'] { --bereich-farbe: var(--swn-eltern); }
 	li {
 		margin: 0;
 		padding: 1rem 1.1rem;
