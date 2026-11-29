@@ -28,6 +28,8 @@ const seitenSchema = z.object({
 	tags: z.array(z.string()).default([]),
 	/** Pfad zu einem Bild unter `public/medien/`, z. B. `/medien/grundlagen/titel.webp`. */
 	bild: z.string().optional(),
+	/** Alt-Text zum Bild (beschreibt, was zu sehen ist) */
+	bildAlt: z.string().optional(),
 	/** Datum der letzten inhaltlichen Änderung. */
 	aktualisiert: z.coerce.date().optional(),
 	/** Herkunft beim Notion-Import – für Nachimporte und 301-Weiterleitungen alter Pfade. */

@@ -5,6 +5,8 @@ bereich: kommunen
 reihenfolge: 30
 parent: "kommunen"
 zugang: offen
+bild: "/medien/bilder/mobilitaetsmanagerin.webp"
+bildAlt: "Eine Mobilitätsmanagerin mit einem Plan unter dem Arm winkt freundlich."
 tags: []
 aktualisiert: 2026-11-27
 sidebar:

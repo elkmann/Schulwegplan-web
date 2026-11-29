@@ -5,6 +5,8 @@ bereich: kommunen
 reihenfolge: 50
 parent: "kommunen/konzept"
 zugang: offen
+bild: "/medien/bilder/praesentation-steuerungsgruppe.webp"
+bildAlt: "Eine Frau stellt an einer Flipchart ein Schaubild vor."
 tags: []
 aktualisiert: 2026-11-27
 quelle:

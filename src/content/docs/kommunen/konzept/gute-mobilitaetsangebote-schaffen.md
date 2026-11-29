@@ -5,6 +5,8 @@ bereich: kommunen
 reihenfolge: 40
 parent: "kommunen/konzept"
 zugang: offen
+bild: "/medien/bilder/bus-einstieg.webp"
+bildAlt: "Zwei Kinder mit Ranzen steigen an einer Haltestelle in den Bus."
 tags: []
 aktualisiert: 2026-05-19
 quelle:

@@ -114,6 +114,14 @@ h1#_top,
 	border-radius: var(--swn-radius);
 }
 
+/* Startseite: Kopfbild auf weißer Fläche (Zeichnung), auch im Dunkelmodus */
+.hero img {
+	background: #ffffff;
+	border-radius: 1rem;
+	padding: 1rem;
+	height: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	* {
 		transition: none !important;

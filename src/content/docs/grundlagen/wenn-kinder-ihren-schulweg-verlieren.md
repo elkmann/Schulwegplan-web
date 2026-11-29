@@ -5,6 +5,8 @@ bereich: grundlagen
 reihenfolge: 20
 parent: "grundlagen"
 zugang: offen
+bild: "/medien/bilder/elterntaxi.webp"
+bildAlt: "Ein Kind sitzt allein auf dem Rücksitz eines Autos."
 tags: []
 aktualisiert: 2026-05-19
 sidebar:

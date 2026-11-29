@@ -46,6 +46,7 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 - Schriften, selbst gehostet über `@fontsource`: **Viga** für Überschriften (`--swn-display`), **Atkinson Hyperlegible** für Fließtext. **Keine Google-Fonts-Einbindung, keine externen CDNs.**
 - Bildmarke: `src/assets/elch.svg` auf hellem Grund, `src/assets/elch-hell.svg` im Dunkelmodus. Nie die dunkle Marke auf dunklem Grund, nicht verzerren oder umfärben.
 - **Keine Figuren-Illustrationen** (z. B. Open Peeps oder Stock-Strichmännchen) – von Carsten ausdrücklich abgelehnt. Gestaltung über Typografie, Bereichsfarben, Signalgelb und die Elch-Bildmarke.
+- **Bilder kommen nur von Carsten** (Zeichnungen in `public/medien/bilder/`, je `name.webp` und `name-klein.webp`, immer auf weißem Grund – auch im Dunkelmodus). Seitenbild per Frontmatter `bild`/`bildAlt` (zeigt `Seitentitel.astro` unter der Überschrift), Kachelbild per `bild` an `Zielgruppenkachel`. Neue Zuordnungen vorher vorschlagen.
 - Kategorien von Karten werden mit einem farbigen **oberen** Rand (3–6 px) markiert, nicht mit einem Seitenbalken. Keine Verläufe, keine Emojis in Bedienelementen.
 - Hell- und Dunkelmodus müssen beide funktionieren. Kontraste nach WCAG 2.1 AA (Text ≥ 4,5:1).
 

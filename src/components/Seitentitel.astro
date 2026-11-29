@@ -6,7 +6,7 @@
 import { getCollection } from 'astro:content';
 
 const { entry } = Astro.locals.starlightRoute;
-const { title, bereich, zugang } = entry.data;
+const { title, bereich, zugang, bild, bildAlt } = entry.data as typeof entry.data & { bild?: string; bildAlt?: string };
 
 // Titel aller Seiten nach ID, um Zwischenebenen zu benennen.
 const titelJeId = new Map((await getCollection('docs')).map((s) => [s.id, s.data.title]));
@@ -35,6 +35,13 @@ const kruemel = teile.slice(0, -1).map((_, i) => {
 
 <h1 id="_top" data-bereich={bereich}>{title}</h1>
 {zugang !== 'offen' && <p class="zugang">{zugang === 'pro' ? 'Pro' : 'Basic'}</p>}
+{
+	bild && (
+		<figure class="seitenbild">
+			<img src={bild} alt={bildAlt ?? ''} loading="eager" decoding="async" />
+		</figure>
+	)
+}
 
 <style>
 	h1 {
@@ -72,6 +79,28 @@ const kruemel = teile.slice(0, -1).map((_, i) => {
 	}
 	.kruemel a:hover {
 		text-decoration: underline;
+	}
+	/* Bild zur Seite: immer auf Weiß (Zeichnungen), feste Höhe gegen Nachrutschen beim Laden */
+	.seitenbild {
+		display: flex;
+		justify-content: center;
+		margin: 1.25rem 0 0;
+		padding: 0.75rem;
+		height: 15rem;
+		border-radius: var(--swn-radius);
+		background: #ffffff;
+		border: 1px solid var(--sl-color-hairline);
+	}
+	.seitenbild img {
+		height: 100%;
+		width: auto;
+		max-width: 100%;
+		object-fit: contain;
+	}
+	@media (max-width: 50rem) {
+		.seitenbild {
+			height: 11rem;
+		}
 	}
 	.zugang {
 		display: inline-block;

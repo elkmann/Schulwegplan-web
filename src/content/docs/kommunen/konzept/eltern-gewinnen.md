@@ -5,6 +5,8 @@ bereich: kommunen
 reihenfolge: 20
 parent: "kommunen/konzept"
 zugang: offen
+bild: "/medien/bilder/elternteil-winkt.webp"
+bildAlt: "Eine Mutter mit Kaffeetasse winkt zum Abschied."
 tags: []
 aktualisiert: 2026-11-27
 quelle:

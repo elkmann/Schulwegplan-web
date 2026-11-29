@@ -27,9 +27,19 @@ const gibtGeschuetzte = bausteine.some((b) => b.zugang !== 'offen');
 		tableOfContents: false,
 	}}
 >
+	<div class="kopf-intro">
+	<img
+		class="kopfbild"
+		src="/medien/bilder/kind-fahrrad-klein.webp"
+		alt="Ein Kind mit Helm und Ranzen fährt Fahrrad."
+		width="343"
+		height="380"
+		loading="eager"
+	/>
 	<p class="einleitung">
 		Hier findest du {bausteine.length} erprobte Ideen für Unterricht, Aktionen und Elternarbeit rund um den Schulweg. Wähle mit den Filtern aus, was zu deiner Klasse und deiner Zeit passt – der Link im Browser merkt sich deine Auswahl, so kannst du ihn teilen.
 	</p>
+	</div>
 
 	<div class="katalog not-content">
 		<form class="filter" id="filter" aria-label="Bausteine filtern" role="search">
@@ -176,6 +186,25 @@ const gibtGeschuetzte = bausteine.some((b) => b.zugang !== 'offen');
 </script>
 
 <style>
+	.kopf-intro {
+		display: flex;
+		gap: 1.5rem;
+		align-items: center;
+	}
+	.kopfbild {
+		flex: none;
+		width: 8.5rem;
+		height: auto;
+		padding: 0.5rem;
+		border-radius: var(--swn-radius);
+		background: #ffffff;
+		border: 1px solid var(--sl-color-hairline);
+	}
+	@media (max-width: 40rem) {
+		.kopfbild {
+			width: 6rem;
+		}
+	}
 	.einleitung {
 		max-width: 46rem;
 		color: var(--sl-color-gray-2);

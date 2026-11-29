@@ -5,6 +5,8 @@ bereich: kommunen
 reihenfolge: 20
 parent: "kommunen"
 zugang: offen
+bild: "/medien/bilder/alle-beteiligten.webp"
+bildAlt: "Kinder mit Ranzen und Erwachsene stehen nebeneinander in einer Reihe."
 tags: []
 aktualisiert: 2026-11-27
 sidebar:

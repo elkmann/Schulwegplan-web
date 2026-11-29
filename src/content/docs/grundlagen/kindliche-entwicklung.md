@@ -5,6 +5,8 @@ bereich: grundlagen
 reihenfolge: 25
 parent: "grundlagen"
 zugang: offen
+bild: "/medien/bilder/kind-springt-pfuetze.webp"
+bildAlt: "Ein Mädchen in Regenjacke springt fröhlich in eine Pfütze."
 tags: []
 aktualisiert: 2026-11-27
 sidebar:

@@ -5,6 +5,8 @@ bereich: grundlagen
 reihenfolge: 30
 parent: "grundlagen"
 zugang: offen
+bild: "/medien/bilder/regen-pfuetze-rad.webp"
+bildAlt: "Kinder sind im Regen unterwegs, eines springt in eine Pfütze, eines fährt Fahrrad."
 tags: []
 aktualisiert: 2026-11-27
 sidebar:

@@ -3,17 +3,27 @@
  * Kachel für einen Einstieg auf der Startseite:
  * farbiger Bereichsstreifen, Titel, kurze Beschreibung, CTA.
  * Die ganze Kachel ist klickbar, der Linktext bleibt sprechend.
+ * Optional ein Bild oben auf weißer Fläche (rein schmückend, daher alt="").
  */
 interface Props {
 	titel: string;
 	href: string;
 	cta: string;
 	bereich: 'grundlagen' | 'kommunen' | 'schulen' | 'eltern' | 'start';
+	/** Bild unter /medien/bilder/, am besten die „-klein“-Fassung */
+	bild?: string;
 }
-const { titel, href, cta, bereich } = Astro.props;
+const { titel, href, cta, bereich, bild } = Astro.props;
 ---
 
 <article class="kachel not-content" data-bereich={bereich}>
+	{
+		bild && (
+			<div class="bildflaeche" aria-hidden="true">
+				<img src={bild} alt="" loading="lazy" decoding="async" />
+			</div>
+		)
+	}
 	<h3><a href={href}>{titel}</a></h3>
 	<div class="text"><slot /></div>
 	<span class="cta" aria-hidden="true">{cta} →</span>
@@ -44,6 +54,21 @@ const { titel, href, cta, bereich } = Astro.props;
 	.kachel[data-bereich='schulen'] { --bereich-farbe: var(--swn-schulen); --bereich-hell: var(--swn-schulen-hell); }
 	.kachel[data-bereich='eltern'] { --bereich-farbe: var(--swn-eltern); --bereich-hell: var(--swn-eltern-hell); }
 
+	.bildflaeche {
+		display: flex;
+		justify-content: center;
+		height: 9.5rem;
+		margin: -1.5rem -1.5rem 0.4rem;
+		padding: 0.75rem;
+		background: #ffffff;
+		border-bottom: 1px solid var(--sl-color-hairline);
+	}
+	.bildflaeche img {
+		height: 100%;
+		width: auto;
+		max-width: 100%;
+		object-fit: contain;
+	}
 	h3 {
 		margin: 0;
 		font-size: var(--sl-text-h4);
