@@ -84,8 +84,15 @@ Nach 2–3 Minuten ist die Seite unter `https://neu.schulwegplan.de` erreichbar.
 - **Bausteine oder Atlas in Supabase geändert:** Actions → „Website veröffentlichen“ → Run workflow. Das ist der „Neu bauen“-Knopf.
 - **Live schalten:** Run workflow mit Ziel `live`. Empfehlung: In GitHub unter Settings → Environments → `live` eine Freigabe („Required reviewers“) einstellen, dann muss jeder Live-Lauf bestätigt werden.
 
-## Vor dem Live-Gang (Phase 8) noch offen
+## Live-Gang (Phase 8)
 
-- **Datenschutzerklärung** neu fassen: Hosting bei All-Inkl statt Notion/notaku, Airtable entfernen, Supabase nur beim Bauen (kein Aufruf aus dem Browser).
-- **Kontaktformular:** Die Kontaktseite bindet ein Formular von **tally.so** ein (externer Dienst, überträgt Daten an Tally). Entweder in der Datenschutzerklärung aufführen oder durch eine einfache E-Mail-Adresse ersetzen.
-- Meta-Descriptions freigeben (`freigabe-meta-descriptions.md`).
+Erledigt (03.12.2026): Datenschutzerklärung neu (All-Inkl, keine Cookies, kein Tracking), Kontaktseite mit E-Mail statt Tally-Formular, Meta-Descriptions freigegeben.
+
+DNS bleibt bei **Cloudflare** – nur als Nameserver, **ohne Proxy** (graue Wolke). Damit laufen keine Besucherdaten über Cloudflare, und Let’s Encrypt bei All-Inkl funktioniert.
+
+1. **Live-Ordner befüllen:** GitHub → Actions → „Website veröffentlichen“ → Run workflow → Ziel `live`. Lädt nach `/schulwegplan/live/`; die alte Seite bleibt bis Schritt 3 erreichbar.
+2. **KAS → Domain:** `schulwegplan.de` bearbeiten, Zielverzeichnis `/schulwegplan/live/`. Falls `www` als eigene Subdomain existiert: ebenfalls auf `/schulwegplan/live/` (die `.htaccess` leitet www → ohne www weiter).
+3. **Cloudflare → DNS:** Die bisherigen Einträge für `schulwegplan.de` (`@`) und `www` (zeigen heute auf bullet.so) löschen bzw. ändern auf: Typ `A`, Ziel `85.13.140.164`, **Proxy aus**. Unter Rules/Workers/Page Rules alte Weiterleitungen für schulwegplan.de entfernen.
+4. **KAS → SSL:** Für `schulwegplan.de` und `www.schulwegplan.de` Let’s Encrypt aktivieren, sobald die DNS-Einträge greifen (meist wenige Minuten). Bis dahin kann der Browser kurz eine Zertifikatswarnung zeigen.
+5. **Prüfen:** Startseite, einige alte Adressen (Weiterleitungen), `robots.txt` (muss erlauben), Sitemap. Danach in der Google Search Console die Sitemap `https://schulwegplan.de/sitemap-index.xml` einreichen.
+6. bullet.so/Notion-Veröffentlichung kündigen bzw. abschalten, erst nachdem alles läuft.

@@ -6,89 +6,67 @@ reihenfolge: 91
 parent: "startseite"
 zugang: offen
 tags: []
-aktualisiert: 2026-05-19
+aktualisiert: 2026-12-03
 quelle:
   notionId: "2c771820f86181ddae7fee68c472e1b7"
 ---
 
-**1. Allgemeines**
+## Kurz gesagt
 
-Ich nehme den Schutz Ihrer persönlichen Daten sehr ernst. Personenbezogene Daten werden vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung behandelt.
+schulwegplan.de setzt **keine Cookies**, nutzt **kein Tracking und keine Analysedienste** und lädt **keine Inhalte von fremden Servern** nach. Schriften und Bilder liegen auf demselben Server wie die Website. Verarbeitet werden nur die Daten, die technisch nötig sind, um dir die Seiten auszuliefern.
 
-**2. Verantwortlicher Anbieter**
+## Verantwortlich
 
-Elkmann Mobilitätskonzepte
+Elkmann Mobilitätskonzepte<br />
+Dipl.-Ing. (FH) Carsten Elkmann<br />
+Friedrichstraße 62<br />
+44137 Dortmund<br />
+E-Mail: [info@elkmann.ruhr](mailto:info@elkmann.ruhr)
 
-Dipl.-Ing. (FH) Carsten Elkmann
+## Hosting und Server-Logfiles
 
-Friedrichstraße 62
+Die Website wird bei der ALL-INKL.COM – Neue Medien Münnich, Hauptstraße 68, 02742 Friedersdorf, gehostet. Die Server stehen in Deutschland. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
 
-44137 Dortmund
+Wenn du eine Seite aufrufst, speichert der Server automatisch Zugriffsdaten (Server-Logfiles):
 
-info@elkmann.ruhr
+- IP-Adresse (gekürzt bzw. anonymisiert)
+- Datum und Uhrzeit des Zugriffs
+- aufgerufene Seite bzw. Datei und übertragene Datenmenge
+- Browsertyp und -version, Betriebssystem
+- die zuvor besuchte Seite (Referrer), sofern dein Browser sie übermittelt
 
-**3. Zugriffsdaten (Server-Logfiles)**
+Diese Daten werden nur genutzt, um die Website sicher und stabil zu betreiben, und nicht mit anderen Daten zusammengeführt. Rechtsgrundlage ist das berechtigte Interesse an einem sicheren Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO). Die Logfiles werden nach kurzer Zeit automatisch gelöscht.
 
-Beim Besuch dieser Website werden automatisch Daten erfasst, wie:
+Die Verbindung ist per TLS (https) verschlüsselt.
 
-– IP-Adresse (gekürzt)
+## Cookies und Speicher im Browser
 
-– Datum und Uhrzeit des Zugriffs
+Es werden keine Cookies gesetzt. Wenn du über den Schalter in der Kopfzeile zwischen hellem und dunklem Modus wechselst, merkt sich dein Browser diese Einstellung lokal (Local Storage). Sie wird nicht an den Server übertragen und du kannst sie jederzeit über die Browsereinstellungen löschen. Die Filter im Bausteine-Katalog stehen nur in der Adresszeile (URL) und werden nirgends gespeichert.
 
-– aufgerufene Seite
+## Suche
 
-– Browsertyp und -version
+Die Suche auf der Website läuft vollständig in deinem Browser. Deine Suchbegriffe werden nicht an den Server oder an Dritte übertragen.
 
-Diese Daten dienen ausschließlich dem Betrieb, der Sicherheit und der Optimierung der Website und lassen keine Rückschlüsse auf Ihre Person zu.
+## Kontakt per E-Mail
 
-**4. Cookies**
+Wenn du mir eine E-Mail schreibst, verarbeite ich deine Angaben, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Die Daten werden nicht ohne deine Zustimmung weitergegeben und gelöscht, wenn sie für die Bearbeitung nicht mehr nötig sind und keine gesetzlichen Aufbewahrungspflichten bestehen.
 
-Diese Website verwendet technisch notwendige Cookies (z. B. zur Seitennavigation oder Darstellung).
+## Links zu anderen Websites
 
-Sofern Sie in die Nutzung von Analyse-Cookies einwilligen, werden zudem Cookies von Google Analytics gesetzt, um die Nutzung der Website statistisch auszuwerten. Die Speicherung dieser Cookies erfolgt ausschließlich auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können Ihre Einwilligung jederzeit für die Zukunft widerrufen, z. B. über die Cookie-Einstellungen dieser Website.
+Die Seiten enthalten Links zu externen Angeboten, zum Beispiel zu Quellen und Materialien. Erst wenn du einen solchen Link anklickst, verlässt du schulwegplan.de. Für die Datenverarbeitung dort ist der jeweilige Anbieter verantwortlich.
 
-**5. Externe Dienste (Notaku, Notion, Airtable)**
+## Deine Rechte
 
-Die Inhalte dieser Seite werden mit Notaku aus Notion veröffentlicht. Beim Aufruf können Daten an Server von Notaku und Notion Labs Inc. übermittelt werden.
+Du hast das Recht auf
 
-Ich nutze zudem Airtable zur Bereitstellung einzelner Inhalte beziehungsweise Formulare. Beim Aufruf der verlinkten Airtable-Seite werden Daten an Airtable (Formagrid Inc.) übermittelt. Dabei können unter anderem IP‑Adresse, Browserdaten und gegebenenfalls eingegebene Formulardaten verarbeitet werden. Die Übermittlung kann in die USA erfolgen. Rechtsgrundlagen sind je nach Einsatz Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) oder mein berechtigtes Interesse an einer effizienten Bereitstellung von Inhalten (Art. 6 Abs. 1 lit. f DSGVO). Soweit erforderlich, bestehen Auftragsverarbeitungsverträge und es kommen EU‑Standardvertragsklauseln zum Einsatz.
+- Auskunft über die zu dir gespeicherten Daten (Art. 15 DSGVO),
+- Berichtigung (Art. 16 DSGVO) und Löschung (Art. 17 DSGVO),
+- Einschränkung der Verarbeitung (Art. 18 DSGVO),
+- Datenübertragbarkeit (Art. 20 DSGVO),
+- Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen (Art. 21 DSGVO).
 
-Weitere Informationen:
+Eine formlose E-Mail an [info@elkmann.ruhr](mailto:info@elkmann.ruhr) genügt. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf.
 
-- [notaku.so](http://notaku.so/)
-- [https://www.notion.so/help/data-and-privacy](https://www.notion.so/help/data-and-privacy)
-- [https://airtable.com/appzz4NSGtT187oNS/tblISvkULMtXvn5kQ/viwnTdiLFKtn4EYC9?blocks=hide](https://airtable.com/appzz4NSGtT187oNS/tblISvkULMtXvn5kQ/viwnTdiLFKtn4EYC9?blocks=hide)
-**5.1 Google Analytics (GA4)**
+## Änderungen
 
-Ich verwende Google Analytics 4 („GA4“) zur Reichweitenmessung und zur statistischen Analyse der Nutzung dieser Website. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Im Rahmen der Nutzung können Daten an Server der Google LLC in den USA übertragen werden.
-
-- Verarbeitete Daten: u. a. Seitenaufrufe, Klickpfade, ungefähre Standortdaten, Browser- und Geräteinformationen, Referrer-URL, Spracheinstellungen, Interaktionen auf der Seite. Es werden pseudonyme Nutzer-IDs und Ereignisdaten verarbeitet.
-- IP‑Anonymisierung: In GA4 ist IP‑Anonymisierung standardmäßig aktiviert. Ihre IP‑Adresse wird vor der Speicherung gekürzt.
-- Rechtsgrundlage: Die Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Sie können Ihre Einwilligung jederzeit über die Cookie‑Einstellungen auf dieser Website widerrufen.
-- Speicher- und Löschfristen: Ereignisdaten werden in GA4 je nach Konfiguration typischerweise 2 bis 14 Monate gespeichert. Aggregierte Reports können länger vorliegen.
-- Drittlandtransfer: Soweit Daten in die USA übertragen werden, stützt sich dies auf geeignete Garantien, etwa EU‑Standardvertragsklauseln von Google.
-- Opt‑Out: Sie können die Speicherung durch GA4 verhindern, indem Sie Ihre Einwilligung in den Cookie‑Einstellungen widerrufen oder das Browser‑Add‑on zur Deaktivierung von Google Analytics nutzen: [https://tools.google.com/dlpage/gaoptout](https://tools.google.com/dlpage/gaoptout)
-- Weitere Informationen: Datenschutzhinweise von Google: [https://policies.google.com/privacy](https://policies.google.com/privacy) und Informationen zu Google Analytics: [https://support.google.com/analytics/answer/6004245](https://support.google.com/analytics/answer/6004245)
-**6. Kontaktaufnahme**
-
-Wenn Sie mir per E-Mail schreiben, werden Ihre Angaben zwecks Bearbeitung der Anfrage gespeichert. Eine Weitergabe erfolgt nicht ohne Ihre ausdrückliche Zustimmung.
-
-**7. Ihre Rechte**
-
-Sie haben jederzeit das Recht auf:
-
-– Auskunft über gespeicherte Daten
-
-– Berichtigung oder Löschung
-
-– Einschränkung der Verarbeitung
-
-– Widerspruch gegen die Verarbeitung
-
-– Datenübertragbarkeit
-
-– Beschwerde bei einer Datenschutzaufsichtsbehörde
-
-**8. Änderungen dieser Datenschutzerklärung**
-
-Ich behalte mir vor, diese Datenschutzerklärung anzupassen. Es gilt jeweils die aktuell hier veröffentlichte Version.
+Wenn sich die Website oder die eingesetzte Technik ändert, passe ich diese Datenschutzerklärung an. Es gilt die hier veröffentlichte Fassung (Stand: Dezember 2026).
