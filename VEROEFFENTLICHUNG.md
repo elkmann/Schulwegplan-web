@@ -35,9 +35,9 @@ Tatsächliche Ordnerstruktur auf dem Webspace (geprüft am 06.12.2026) – der F
 
 Im KAS gehören also `neu.schulwegplan.de` → `/neu.schulwegplan.de/vorschau/` und `schulwegplan.de` → `/neu.schulwegplan.de/live/`. Der Ordnername ist nur intern und für Besucher unsichtbar.
 
-1. KAS → **Dateien** (oder per FTP-Programm): Ordner `/schulwegplan/vorschau/` und `/schulwegplan/live/` anlegen.
-2. KAS → **Domain** → **Subdomain anlegen**: `neu` bei `schulwegplan.de`, Zielverzeichnis `/schulwegplan/vorschau/`. **SSL** (Let’s Encrypt) aktivieren.
-3. KAS → **FTP** → **Neuer FTP-Benutzer**, Verzeichnis **`/schulwegplan/`**. Dieser Zugang sieht nur diesen Ordner, nicht den restlichen Webspace (z. B. die Schulwegcheck-App).
+1. KAS → **Dateien** (oder per FTP-Programm): Ordner `vorschau/` und `live/` im Wurzelordner des FTP-Zugangs anlegen (bei uns `/neu.schulwegplan.de/`; der Workflow legt sie sonst selbst an).
+2. KAS → **Domain** → **Subdomain anlegen**: `neu` bei `schulwegplan.de`, Zielverzeichnis `/neu.schulwegplan.de/vorschau/`. **SSL** (Let’s Encrypt) aktivieren.
+3. KAS → **FTP** → **Neuer FTP-Benutzer**, Verzeichnis **`/neu.schulwegplan.de/`**. Dieser Zugang sieht nur diesen Ordner, nicht den restlichen Webspace (z. B. die Schulwegcheck-App).
    Notieren: Server (z. B. `w0xxxxxx.kasserver.com`), Benutzername, Passwort.
 
 ### 3. DNS bei Cloudflare (du)
