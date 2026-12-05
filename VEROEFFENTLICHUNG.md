@@ -25,13 +25,15 @@ Der Ablauf steht in `.github/workflows/veroeffentlichen.yml`: Daten aus Supabase
 
 ### 2. Ordner, Subdomain und FTP-Zugang bei All-Inkl (du, im KAS)
 
-Empfohlene Ordnerstruktur auf dem Webspace – ein gemeinsamer Ordner mit zwei Unterordnern:
+Tatsächliche Ordnerstruktur auf dem Webspace (geprüft am 06.12.2026) – der FTP-Zugang für GitHub beginnt im Ordner, den All-Inkl für die Subdomain angelegt hat:
 
 ```
-/schulwegplan/
-   ├── vorschau/   ← neu.schulwegplan.de
-   └── live/       ← schulwegplan.de (erst in Phase 8)
+/neu.schulwegplan.de/      ← Wurzel des FTP-Zugangs für GitHub
+   ├── vorschau/           ← neu.schulwegplan.de
+   └── live/               ← schulwegplan.de und www.schulwegplan.de
 ```
+
+Im KAS gehören also `neu.schulwegplan.de` → `/neu.schulwegplan.de/vorschau/` und `schulwegplan.de` → `/neu.schulwegplan.de/live/`. Der Ordnername ist nur intern und für Besucher unsichtbar.
 
 1. KAS → **Dateien** (oder per FTP-Programm): Ordner `/schulwegplan/vorschau/` und `/schulwegplan/live/` anlegen.
 2. KAS → **Domain** → **Subdomain anlegen**: `neu` bei `schulwegplan.de`, Zielverzeichnis `/schulwegplan/vorschau/`. **SSL** (Let’s Encrypt) aktivieren.
@@ -62,7 +64,7 @@ GitHub → Repo → **Settings** → **Secrets and variables** → **Actions** �
 | `FTP_ORDNER_VORSCHAU` | `/vorschau/` | Ordnerstruktur aus Schritt 2 |
 | `FTP_ORDNER_LIVE` | `/live/` | Ordnerstruktur aus Schritt 2 |
 
-Aus Sicht des FTP-Benutzers ist `/schulwegplan/` die Wurzel. Der Workflow bricht ab, wenn ein Zielordner leer oder `/` ist, damit `--delete` nie den ganzen Bereich leert.
+Aus Sicht des FTP-Benutzers ist `/neu.schulwegplan.de/` die Wurzel. Der Workflow bricht ab, wenn ein Zielordner leer oder `/` ist, damit `--delete` nie den ganzen Bereich leert.
 
 Claude trägt diese Werte nicht selbst ein. Zugangsdaten und Schlüssel gibst nur du ein.
 
@@ -90,8 +92,8 @@ Erledigt (03.12.2026): Datenschutzerklärung neu (All-Inkl, keine Cookies, kein 
 
 DNS bleibt bei **Cloudflare** – nur als Nameserver, **ohne Proxy** (graue Wolke). Damit laufen keine Besucherdaten über Cloudflare, und Let’s Encrypt bei All-Inkl funktioniert.
 
-1. **Live-Ordner befüllen:** GitHub → Actions → „Website veröffentlichen“ → Run workflow → Ziel `live`. Lädt nach `/schulwegplan/live/`; die alte Seite bleibt bis Schritt 3 erreichbar.
-2. **KAS → Domain:** `schulwegplan.de` bearbeiten, Zielverzeichnis `/schulwegplan/live/`. Falls `www` als eigene Subdomain existiert: ebenfalls auf `/schulwegplan/live/` (die `.htaccess` leitet www → ohne www weiter).
+1. **Live-Ordner befüllen:** GitHub → Actions → „Website veröffentlichen“ → Run workflow → Ziel `live`. Lädt nach `/neu.schulwegplan.de/live/`; die alte Seite bleibt bis Schritt 3 erreichbar.
+2. **KAS → Domain:** `schulwegplan.de` bearbeiten, Zielverzeichnis `/neu.schulwegplan.de/live/`. Falls `www` als eigene Subdomain existiert: ebenfalls auf `/neu.schulwegplan.de/live/` (die `.htaccess` leitet www → ohne www weiter).
 3. **Cloudflare → DNS:** Die bisherigen Einträge für `schulwegplan.de` (`@`) und `www` (zeigen heute auf bullet.so) löschen bzw. ändern auf: Typ `A`, Ziel `85.13.140.164`, **Proxy aus**. Unter Rules/Workers/Page Rules alte Weiterleitungen für schulwegplan.de entfernen.
 4. **KAS → SSL:** Für `schulwegplan.de` und `www.schulwegplan.de` Let’s Encrypt aktivieren, sobald die DNS-Einträge greifen (meist wenige Minuten). Bis dahin kann der Browser kurz eine Zertifikatswarnung zeigen.
 5. **Prüfen:** Startseite, einige alte Adressen (Weiterleitungen), `robots.txt` (muss erlauben), Sitemap. Danach in der Google Search Console die Sitemap `https://schulwegplan.de/sitemap-index.xml` einreichen.
