@@ -25,11 +25,18 @@ const jahr = new Date().getFullYear();
 
 <script>
 	// Breite Tabellen sind waagrecht scrollbar: per Tastatur erreichbar machen (WCAG 2.1.1)
-	document.querySelectorAll<HTMLTableElement>('.sl-markdown-content table').forEach((t) => {
+	// Die Beschriftung muss je Tabelle eindeutig sein (mehrere Regionen mit gleichem Namen verwirren Screenreader)
+	document.querySelectorAll<HTMLTableElement>('.sl-markdown-content table').forEach((t, i) => {
 		if (t.scrollWidth > t.clientWidth + 2) {
+			let el: Element | null = t;
+			let ueberschrift = '';
+			while ((el = el.previousElementSibling ?? el.parentElement?.previousElementSibling ?? null)) {
+				const h = el.matches('h2, h3, h4') ? el : el.querySelector('h2, h3, h4');
+				if (h) { ueberschrift = h.textContent?.trim() ?? ''; break; }
+			}
 			t.tabIndex = 0;
 			t.setAttribute('role', 'region');
-			t.setAttribute('aria-label', 'Tabelle, waagrecht scrollbar');
+			t.setAttribute('aria-label', `Tabelle ${i + 1}${ueberschrift ? ` zu „${ueberschrift}“` : ''}, waagrecht scrollbar`);
 		}
 	});
 	// Checklisten aus Markdown („- [ ]“): Kästchen mit dem Text des Punktes beschriften

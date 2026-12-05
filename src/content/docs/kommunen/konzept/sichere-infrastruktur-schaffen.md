@@ -14,3 +14,5 @@ quelle:
 - Analyse und Verbesserung von Wegen, Querungen, Haltestellen
 - Berücksichtigung kindlicher Perspektiven im Verkehrsraum
 - Zusammenarbeit mit Kommune, Polizei, Straßenbaulastträgern
+
+Welche Rechtsgrundlagen für Schulstraßen, Tempo 30, Zebrastreifen, Gehwege und Haltverbote gelten, findest du im [Rechtsrahmen für sichere Schulwege](/kommunen/rechtsrahmen/).

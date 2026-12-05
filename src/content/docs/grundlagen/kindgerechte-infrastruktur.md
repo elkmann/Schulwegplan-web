@@ -51,7 +51,7 @@ Kurz: Es wird Verhaltensanpassung erwartet, statt die Infrastruktur kindgerecht 
 ### **🚦 2 · Baulich trennen & Tempo 30**
 
 - **Geh- & Radwege** abschirmen, **Tempo 30 / Verkehrsberuhigung** im Umfeld von Kitas, Schulen, Spielplätzen.
-- Spielräume der StVO-Novelle vom Oktober 2024 nutzen: Streckenbezogenes Tempo 30 lässt sich an hochfrequentierten Schulwegen, Fußgängerüberwegen und Spielplätzen leichter anordnen, Lücken zwischen Tempo-30-Abschnitten bis 500 m schließen.
+- Spielräume der StVO-Novelle vom Oktober 2024 nutzen: Streckenbezogenes Tempo 30 lässt sich an hochfrequentierten Schulwegen, Fußgängerüberwegen und Spielplätzen leichter anordnen, Lücken zwischen Tempo-30-Abschnitten bis 500 m schließen. Die Fundstellen stehen im [Rechtsrahmen für sichere Schulwege](/kommunen/rechtsrahmen/).
 ### **📉 3 · Tempo durchsetzen**
 
 - Kombination aus **baulichen Maßnahmen**, **stationärer Überwachung** & **Dialogdisplays**.
