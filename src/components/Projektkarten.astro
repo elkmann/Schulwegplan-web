@@ -22,7 +22,7 @@ const liste = projekte.filter((p) => p.gruppe === gruppe).sort((a, b) => b.jahr 
 					</div>
 				)}
 				<p class="kopf">
-					<span class="jahr">{p.jahr}</span>
+					<span class="jahr">{p.jahr}</span>{' '}
 					<span class="feld">{p.handlungsfeld}</span>
 				</p>
 				<h4>{p.href ? <a href={p.href}>{p.titel}</a> : p.titel}</h4>

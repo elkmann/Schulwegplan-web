@@ -155,7 +155,7 @@ Für besondere Momente. Selten, groß, emotional. Beispiele: "Mein erster Schulw
 
 _Minute 1–5: Emotionaler Impuls (→ Standardpräsentation)_
 
-Kurze Präsentation (max. 5 Folien) durch Schulleitung oder Mobilitätsmanagerin. Kein Vortrag über Verkehrssicherheit, sondern emotionaler Einstieg: Was gewinnt ein Kind, das seinen Schulweg selbst geht? Freundschaften, Selbstständigkeit, Stolz, Bewegung. Optional: 30-Sekunden-Zitat eines Zweitklässlers ("Ich geh alleine und das ist cool"). Kernbotschaft: "Ihr Kind kann das. Und wir helfen Ihnen dabei." Abschluss mit Verweis auf Schulwebsite / [schulwegplan.de](http://schulwegplan.de/).
+Kurze Präsentation (max. 5 Folien) durch Schulleitung oder Mobilitätsmanagerin. Kein Vortrag über Verkehrssicherheit, sondern emotionaler Einstieg: Was gewinnt ein Kind, das seinen Schulweg selbst geht? Freundschaften, Selbstständigkeit, Stolz, Bewegung. Optional: 30-Sekunden-Zitat eines Zweitklässlers ("Ich geh alleine und das ist cool"). Kernbotschaft: "Ihr Kind kann das. Und wir helfen Ihnen dabei." Abschluss mit Verweis auf Schulwebsite / [schulwegplan.de](https://schulwegplan.de/).
 
 _Minute 5–7: Übergabe Schulwegplan + Mobi-Logbuch_
 
@@ -205,7 +205,7 @@ Zusammenfassung: "Sie haben drei Dinge in der Hand: Den Schulwegplan mit dem sic
 2. Was die Schule tut (Schulwegplan, Mobi-Logbuch, Schulwegtraining in der ersten Schulwoche)
 3. Was Sie als Eltern tun können (Schulweg üben, loslassen, Schulweg-Buddy finden)
 4. Sommerferien-Challenge (5× Schulweg gemeinsam gehen, im Mobi-Logbuch eintragen)
-5. Wo Sie mehr erfahren (Schulwebsite, [schulwegplan.de](http://schulwegplan.de/), Ansprechperson)
+5. Wo Sie mehr erfahren (Schulwebsite, [schulwegplan.de](https://schulwegplan.de/), Ansprechperson)
 **Gestaltung:** Modern, emotional, wenig Text. Bilder von Kindern auf dem Schulweg (echte Fotos oder hochwertige Illustrationen, keine Stock-Bilder). Schulspezifisch anpassbar (Logo, Schulname, lokale Besonderheiten). Wird als editierbare Vorlage bereitgestellt (PowerPoint/Keynote/Canva).
 
 **Bereitstellung:** Zentral durch das Mobilitätsmanagement / die Kommune. Schulleitungen erhalten die Präsentation mit kurzer Moderationsanleitung.

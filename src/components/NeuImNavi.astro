@@ -31,7 +31,7 @@ const datum = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month
 			<li data-bereich={s.data.bereich}>
 				<span class="meta">
 					{bereichLabel[s.data.bereich]} · aktualisiert am {datum(s.data.aktualisiert!)}
-				</span>
+				</span>{' '}
 				<a href={`/${s.id}/`}>{s.data.title}</a>
 			</li>
 		))

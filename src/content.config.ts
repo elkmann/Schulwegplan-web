@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
-import { docsLoader } from '@astrojs/starlight/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 
 /**
  * Content Collection „seiten“.
@@ -46,4 +46,6 @@ export const collections = {
 		loader: docsLoader(),
 		schema: docsSchema({ extend: seitenSchema }),
 	}),
+	/** Texte der Oberfläche (`src/content/i18n/de.json`). Ohne sie zeigt die Suche englische Meldungen. */
+	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
 };

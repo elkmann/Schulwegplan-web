@@ -127,7 +127,7 @@ Akteure mit **hohem Einfluss und hoher Betroffenheit** (Eltern, Schulen, Verwalt
 
 ![](/medien/kommunen/rollen/01-stakeholder-im-schulischen-mobilitatsmanagement-uberarbeitet.webp)
 
-### Stakeholderanalyse_Schulisches_Mobilitätsmanagement
+### Stakeholderanalyse
 
 | Beteiligte | Typische Persona | Erreichbar über | Betroffenheit | Einfluss | Kommunikationsrolle | Kommunikationsziel | Rolle im Kommunikationsprozess | Bedarf | Rolle |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
