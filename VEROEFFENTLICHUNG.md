@@ -71,7 +71,7 @@ Claude trägt diese Werte nicht selbst ein. Zugangsdaten und Schlüssel gibst nu
 ### 5. Erster Lauf
 
 GitHub → **Actions** → „Website veröffentlichen“ → **Run workflow** → Ziel `vorschau`.
-Nach 2–3 Minuten ist die Seite unter `https://neu.schulwegplan.de` erreichbar.
+Nach 5 bis 10 Minuten ist die Seite unter `https://neu.schulwegplan.de` erreichbar.
 
 **Prüfen auf der Vorschau:**
 - Startseite, Katalog mit Filtern, Suche (oben rechts)
@@ -85,6 +85,7 @@ Nach 2–3 Minuten ist die Seite unter `https://neu.schulwegplan.de` erreichbar.
 - **Texte ändern:** Datei in `src/content/docs/` bearbeiten (mit Claude Code), committen und pushen → die Vorschau aktualisiert sich automatisch.
 - **Bausteine oder Atlas in Supabase geändert:** Actions → „Website veröffentlichen“ → Run workflow. Das ist der „Neu bauen“-Knopf.
 - **Live schalten:** Run workflow mit Ziel `live`. Empfehlung: In GitHub unter Settings → Environments → `live` eine Freigabe („Required reviewers“) einstellen, dann muss jeder Live-Lauf bestätigt werden.
+- **Es startet kein Lauf, oder er bleibt auf „Queued“ stehen:** auf [githubstatus.com](https://www.githubstatus.com/history) nachsehen, ob GitHub Actions gestört ist. Nach der Störung den Lauf mit „Run workflow“ neu starten. So war es am 07.12.2026. Der hängen gebliebene Eintrag von damals ist harmlos.
 
 ## Live-Gang (Phase 8)
 
@@ -110,6 +111,7 @@ DNS bleibt bei **Cloudflare**, für schulwegplan.de nur als Nameserver **ohne Pr
 
 - [ ] Sitemap `https://schulwegplan.de/sitemap-index.xml` in der Google Search Console einreichen.
 - [ ] AV-Vertrag mit All-Inkl: Die Datenschutzerklärung nennt ihn. Bei Verträgen seit dem 19.09.2022 gehört er automatisch dazu. Bei älteren Verträgen: MembersArea → Stammdaten → Auftragsverarbeitung, dort prüfen oder abschließen ([All-Inkl-FAQ](https://all-inkl.com/wichtig/faq)).
+- [ ] Logfiles bei All-Inkl: Die Datenschutzerklärung sagt, dass IP-Adressen gekürzt und die Logfiles nach kurzer Zeit gelöscht werden. Beides hängt von der Einstellung im KAS ab, voreingestellt sind 190 Tage ([KAS-Dokumentation](https://kasapi.kasserver.com/documentation/reference/update_accountsettings)). KAS → Einstellungen → Logs & Statistiken: die Option wählen, bei der die letzten beiden Stellen der IP-Adresse gekürzt werden, und als Löschfrist 7 Tage eintragen. Die Einstellung gilt für den ganzen KAS-Account. Danach die Frist in der Datenschutzerklärung nennen.
 - [ ] Datenschutzerklärung: entscheiden, ob die Weiterleitung von elkmann.ruhr über Cloudflare erwähnt wird.
 - [ ] Ab 20.12.2026 (14 Tage stabiler Betrieb): bullet.so kündigen. Die Website lädt nichts mehr von bullet.so, Notion, Tally oder Airtable (geprüft am 07.12.2026).
 - [ ] Notion-Seiten mit dem Hinweis „Quelle jetzt: Git-Repo“ versehen, damit nicht doppelt gepflegt wird.
