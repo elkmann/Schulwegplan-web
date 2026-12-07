@@ -228,8 +228,8 @@ Jede Phase endet mit einem lauffähigen Stand und einem Commit.
 - Vorab unter Subdomain testen (z. B. `neu.schulwegplan.de`).
 
 ### Phase 8 – Umzug & Kündigungen
-- DNS von schulwegplan.de auf All-Inkl umstellen (prüfen, wo die Domain heute verwaltet wird; bei Cloudflare ggf. Nameserver zurück zu All-Inkl).
-- Nach 14 Tagen stabilem Betrieb: bullet.so kündigen, Cloudflare-Zone entfernen.
+- **Erledigt am 06.12.2026:** schulwegplan.de und www zeigen auf All-Inkl. Das DNS bleibt bei Cloudflare, nur als Nameserver ohne Proxy (Einzelheiten: `VEROEFFENTLICHUNG.md`).
+- Nach 14 Tagen stabilem Betrieb (ab 20.12.2026): bullet.so kündigen. Die Cloudflare-Zone **bleibt**: Dort liegt das DNS, ohne sie ist die Seite nicht erreichbar.
 - Notion-Seiten im Workspace mit Hinweis „Quelle jetzt: Git-Repo“ versehen, damit nicht doppelt gepflegt wird.
 
 ---

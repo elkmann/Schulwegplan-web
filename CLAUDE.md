@@ -19,7 +19,7 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 - Astro 7 + Starlight, statischer Output (`output: 'static'`, `trailingSlash: 'always'`, Sprache `de`).
 - Node.js liegt unter `~/.local/node/bin`. Vor `npm`-Befehlen: `export PATH="$HOME/.local/node/bin:$PATH"`.
 - Entwicklung: `npm run dev` (http://localhost:4321), Build: `npm run build` → `dist/`.
-- Hosting: All-Inkl per FTP, gebaut und hochgeladen von der GitHub Action `.github/workflows/veroeffentlichen.yml` (Vorschau `neu.schulwegplan.de` automatisch, Live nur von Hand). Anleitung: `VEROEFFENTLICHUNG.md`. `VORSCHAU=1` beim Build sperrt Suchmaschinen aus. Zur Laufzeit gibt es keine Server-Abhängigkeit.
+- Hosting: All-Inkl per FTP, gebaut und hochgeladen von der GitHub Action `.github/workflows/veroeffentlichen.yml` (Vorschau `neu.schulwegplan.de` automatisch, Live nur von Hand). schulwegplan.de ist seit dem 06.12.2026 live. Das DNS liegt bei Cloudflare ohne Proxy (Zone nicht löschen). Anleitung: `VEROEFFENTLICHUNG.md`. `VORSCHAU=1` beim Build sperrt Suchmaschinen aus. Zur Laufzeit gibt es keine Server-Abhängigkeit.
 
 ## Inhalte
 
@@ -27,6 +27,7 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 - Das Schema steht in `src/content.config.ts`. Pflichtfelder sind `title` und `description`, dazu kommen `bereich`, `reihenfolge`, `parent`, `zugang`, `tags`, `bild` und `aktualisiert`.
 - Die Seitenleiste wird je Bereich aus den Ordnern erzeugt und nach `reihenfolge` sortiert (`src/seitenleiste.ts`). `sidebar.order` wird nicht verwendet.
 - Die Hauptnavigation, der CTA und die Links in der Fußzeile werden zentral in `src/navigation.ts` gepflegt.
+- Die Meldungen der Suche stehen in `src/content/i18n/de.json`. Ohne diese Datei erscheinen sie auf Englisch.
 - Bilder liegen unter `public/medien/<slug>/`, vorzugsweise als WebP mit Alt-Text.
 - Nach dem Notion-Export (Phase 2) ist **Git die Quelle der Wahrheit**. Notion ist dann nicht mehr maßgeblich.
 

@@ -1,6 +1,6 @@
 # Veröffentlichung schulwegplan.de
 
-Stand: 27.11.2026
+Stand: 07.12.2026
 
 Die Website wird auf GitHub gebaut und per verschlüsseltem FTP auf den All-Inkl-Webspace geladen.
 Es gibt zwei Ziele:
@@ -48,7 +48,7 @@ Die Nameserver von schulwegplan.de zeigen derzeit auf Cloudflare. Damit `neu.sch
 2. Cloudflare → schulwegplan.de → **DNS** → **Add record**: Typ `A`, Name `neu`, IPv4 = All-Inkl-IP, **Proxy aus** (graue Wolke, „DNS only“), damit Let’s Encrypt bei All-Inkl funktioniert.
 3. Falls All-Inkl auch eine IPv6-Adresse nennt: zusätzlich einen `AAAA`-Eintrag.
 
-Die eigentliche Umstellung von schulwegplan.de selbst kommt erst in Phase 8.
+Wie schulwegplan.de selbst eingerichtet ist, steht unten im Abschnitt „Live-Gang (Phase 8)“.
 
 ### 4. Secrets bei GitHub eintragen (du)
 
@@ -88,13 +88,28 @@ Nach 2–3 Minuten ist die Seite unter `https://neu.schulwegplan.de` erreichbar.
 
 ## Live-Gang (Phase 8)
 
-Erledigt (03.12.2026): Datenschutzerklärung neu (All-Inkl, keine Cookies, kein Tracking), Kontaktseite mit E-Mail statt Tally-Formular, Meta-Descriptions freigegeben.
+**schulwegplan.de ist seit dem 06.12.2026 live.** Geprüft am 07.12.2026: alle 110 Seiten und eingebundenen Dateien, die Weiterleitungen der alten Adressen, Suche, Zertifikat und elkmann.ruhr.
 
-DNS bleibt bei **Cloudflare** – nur als Nameserver, **ohne Proxy** (graue Wolke). Damit laufen keine Besucherdaten über Cloudflare, und Let’s Encrypt bei All-Inkl funktioniert.
+### So ist es eingerichtet
 
-1. **Live-Ordner befüllen:** GitHub → Actions → „Website veröffentlichen“ → Run workflow → Ziel `live`. Lädt nach `/neu.schulwegplan.de/live/`; die alte Seite bleibt bis Schritt 3 erreichbar.
-2. **KAS → Domain:** `schulwegplan.de` bearbeiten, Zielverzeichnis `/neu.schulwegplan.de/live/`. Falls `www` als eigene Subdomain existiert: ebenfalls auf `/neu.schulwegplan.de/live/` (die `.htaccess` leitet www → ohne www weiter).
-3. **Cloudflare → DNS:** Die bisherigen Einträge für `schulwegplan.de` (`@`) und `www` (zeigen heute auf bullet.so) löschen bzw. ändern auf: Typ `A`, Ziel `85.13.140.164`, **Proxy aus**. Unter Rules/Workers/Page Rules alte Weiterleitungen für schulwegplan.de entfernen.
-4. **KAS → SSL:** Für `schulwegplan.de` und `www.schulwegplan.de` Let’s Encrypt aktivieren, sobald die DNS-Einträge greifen (meist wenige Minuten). Bis dahin kann der Browser kurz eine Zertifikatswarnung zeigen.
-5. **Prüfen:** Startseite, einige alte Adressen (Weiterleitungen), `robots.txt` (muss erlauben), Sitemap. Danach in der Google Search Console die Sitemap `https://schulwegplan.de/sitemap-index.xml` einreichen.
-6. bullet.so/Notion-Veröffentlichung kündigen bzw. abschalten, erst nachdem alles läuft.
+| Was | Wo | Einstellung |
+|---|---|---|
+| `schulwegplan.de` und `www` | Cloudflare → schulwegplan.de → DNS | je ein `A`-Eintrag auf `85.13.140.164`, **Proxy aus** (graue Wolke) |
+| Zielordner | KAS → Domain → schulwegplan.de | `/neu.schulwegplan.de/live/` |
+| Zertifikat | KAS → Domain → schulwegplan.de → SSL-Schutz | Let’s Encrypt, gilt für `schulwegplan.de` **und** `www.schulwegplan.de`, verlängert sich selbst |
+| www → ohne www, http → https, alte Adressen | `public/.htaccess` | 301-Weiterleitungen |
+| `elkmann.ruhr` und `www.elkmann.ruhr` | Cloudflare → elkmann.ruhr → Redirect Rules | 301 auf `https://schulwegplan.de/ueber-mich/` |
+
+DNS bleibt bei **Cloudflare**, für schulwegplan.de nur als Nameserver **ohne Proxy**. So laufen dort keine Besucherdaten über Cloudflare, und Let’s Encrypt bei All-Inkl funktioniert. Aufrufe von elkmann.ruhr gehen für die Weiterleitung dagegen über Cloudflare.
+
+**Die Cloudflare-Zonen nicht löschen.** Sonst sind beide Adressen nicht mehr erreichbar, bei elkmann.ruhr auch die E-Mails.
+
+**Falls `www` einmal im Zertifikat fehlt:** All-Inkl nimmt `www` automatisch auf, aber nur, wenn `www` beim Beantragen schon auf All-Inkl zeigt. Dann unter SSL-Schutz das Let’s-Encrypt-Zertifikat neu beziehen (so behoben am 06.12.2026).
+
+### Noch offen
+
+- [ ] Sitemap `https://schulwegplan.de/sitemap-index.xml` in der Google Search Console einreichen.
+- [ ] AV-Vertrag mit All-Inkl: Die Datenschutzerklärung nennt ihn. Bei Verträgen seit dem 19.09.2022 gehört er automatisch dazu. Bei älteren Verträgen: MembersArea → Stammdaten → Auftragsverarbeitung, dort prüfen oder abschließen ([All-Inkl-FAQ](https://all-inkl.com/wichtig/faq)).
+- [ ] Datenschutzerklärung: entscheiden, ob die Weiterleitung von elkmann.ruhr über Cloudflare erwähnt wird.
+- [ ] Ab 20.12.2026 (14 Tage stabiler Betrieb): bullet.so kündigen. Die Website lädt nichts mehr von bullet.so, Notion, Tally oder Airtable (geprüft am 07.12.2026).
+- [ ] Notion-Seiten mit dem Hinweis „Quelle jetzt: Git-Repo“ versehen, damit nicht doppelt gepflegt wird.
