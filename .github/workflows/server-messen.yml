@@ -41,9 +41,7 @@ jobs:
       - name: Abrufen
         run: |
           U="https://neu.schulwegplan.de/$NAME.php"
-          echo "== Messung =="; curl -sS --max-time 60 -w '\nStatus %{http_code}, %{time_total}s\n' "$U"
-          echo "== Strom (Zeitstempel je Zeile) =="; curl -sSN --max-time 30 "$U?strom=1" | while IFS= read -r z; do [ -n "$z" ] && echo "$(date +%S.%N | cut -c1-6) $z"; done
-          for n in 20 45 90; do echo "== warte $n =="; curl -sS --max-time 120 -w '\nStatus %{http_code}, %{time_total}s\n' "$U?warte=$n" | head -c 400; done
+          for n in 20 45 55 90; do echo "== warte $n =="; curl -sS --max-time 120 -o antwort.txt -w 'Status %{http_code}, %{time_total}s\n' "$U?warte=$n" || true; head -c 300 antwort.txt; echo; done
       - name: Wieder löschen
         if: always()
         run: |
