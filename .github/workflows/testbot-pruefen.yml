@@ -1,0 +1,56 @@
+# Baut und prüft den Testbot auf dem Entwicklungszweig, ohne etwas zu veröffentlichen.
+# Auf main übernimmt das der Workflow „Website veröffentlichen“.
+name: Testbot prüfen
+
+on:
+  push:
+    branches: [testbot]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testbot-pruefen
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Vorschau bauen
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VORSCHAU: '1'
+        run: npm run build
+
+      - name: composer.lock erzeugen, falls sie noch fehlt
+        run: |
+          if [ ! -f bot/composer.lock ]; then composer update --working-dir=bot --no-install --no-interaction; fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composer-lock
+          path: bot/composer.lock
+          retention-days: 3
+
+      - name: Testbot bauen und prüfen
+        run: bash bot/skripte/bauen.sh
+
+      - name: Mit PHP 8.5 prüfen (wie auf dem Server)
+        env:
+          PHP: docker run --rm --network host --user 1001:127 -v ${{ github.workspace }}:${{ github.workspace }} php:8.5-cli php
+        run: |
+          docker pull -q php:8.5-cli
+          $PHP -v
+          node --test bot/test/
