@@ -1,0 +1,53 @@
+# Misst einmalig, was der All-Inkl-Server für den Testbot kann. Läuft nur auf dem Zweig „testbot“.
+name: Server messen
+
+on:
+  push:
+    branches: [testbot]
+    paths: ['bot/messung/**', '.github/workflows/server-messen.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  messen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: vorschau
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_BENUTZER: ${{ secrets.FTP_BENUTZER }}
+      FTP_PASSWORT: ${{ secrets.FTP_PASSWORT }}
+      FTP_ORDNER: ${{ secrets.FTP_ORDNER_VORSCHAU }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP auf GitHub
+        run: php -v; composer --version; php -m | tr '\n' ' '
+      - name: Messskript vorbereiten
+        run: |
+          NAME="messung-$(openssl rand -hex 16)"
+          echo "NAME=$NAME" >> "$GITHUB_ENV"
+          php -l bot/messung/messung.php
+          cp bot/messung/messung.php "$NAME.php"
+          php -d phar.readonly=0 -r '$p = new Phar($argv[1]); $p["wert.php"] = "<?php return \"geladen\";"; $p->setStub("<?php __HALT_COMPILER();");' "$NAME.phar"
+          ls -la "$NAME".*
+      - name: lftp installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Hochladen
+        run: |
+          lftp -u "$FTP_BENUTZER","$FTP_PASSWORT" "$FTP_SERVER" -e "
+            set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes; set net:max-retries 3;
+            put -O $FTP_ORDNER $NAME.php; put -O $FTP_ORDNER $NAME.phar; bye"
+      - name: Abrufen
+        run: |
+          U="https://neu.schulwegplan.de/$NAME.php"
+          echo "== Messung =="; curl -sS --max-time 60 -w '\nStatus %{http_code}, %{time_total}s\n' "$U"
+          echo "== Strom (Zeitstempel je Zeile) =="; curl -sSN --max-time 30 "$U?strom=1" | while IFS= read -r z; do [ -n "$z" ] && echo "$(date +%S.%N | cut -c1-6) $z"; done
+          for n in 20 45 90; do echo "== warte $n =="; curl -sS --max-time 120 -w '\nStatus %{http_code}, %{time_total}s\n' "$U?warte=$n" | head -c 400; done
+      - name: Wieder löschen
+        if: always()
+        run: |
+          lftp -u "$FTP_BENUTZER","$FTP_PASSWORT" "$FTP_SERVER" -e "
+            set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes; set net:max-retries 3;
+            rm -f $FTP_ORDNER$NAME.php; rm -f $FTP_ORDNER$NAME.phar; cls -1 / ; bye"
+          curl -s -o /dev/null -w 'nach dem Löschen: %{http_code}\n' "https://neu.schulwegplan.de/$NAME.php"
