@@ -14,12 +14,6 @@ use Anthropic\Client;
  */
 final class Antwort
 {
-    /** Preise in US-Dollar je Million Token, Stand 08.12.2026: platform.claude.com/docs/en/about-claude/pricing */
-    public const MODELLE = [
-        'claude-opus-5-5' => ['effort' => 'low', 'ausweichen' => true, 'ein' => 4.0, 'schreiben' => 5.0, 'lesen' => 0.2, 'aus' => 20.0],
-        'claude-haiku-5-5' => ['effort' => 'medium', 'ausweichen' => false, 'ein' => 0.1, 'schreiben' => 0.125, 'lesen' => 0.01, 'aus' => 0.5],
-    ];
-
     private const MAX_TOKEN = 4000;
     private const MAX_NACHSUCHEN = 2;
     private const WEBSITE = 'https://schulwegplan.de';
@@ -51,6 +45,7 @@ final class Antwort
     /** @param array<string, mixed> $index */
     public function __construct(
         private readonly Client $claude,
+        private readonly Auswahl $auswahl,
         private readonly Suche $suche,
         private readonly array $index,
         private readonly string $anweisung,
@@ -63,7 +58,7 @@ final class Antwort
      */
     public function geben(string $frage, array $verlauf, string $modell): array
     {
-        $m = self::MODELLE[$modell];
+        ['effort' => $effort, 'ausweichen' => $ausweichen] = Modelle::LISTE[$modell];
         $nachrichten = $this->nachrichten($frage, $verlauf);
 
         for ($nachgesucht = 0; ; ++$nachgesucht) {
@@ -74,17 +69,11 @@ final class Antwort
                 messages: $nachrichten,
                 tools: [self::WERKZEUG],
                 toolChoice: ['type' => $nachgesucht < self::MAX_NACHSUCHEN ? 'auto' : 'none'],
-                outputConfig: ['effort' => $m['effort']],
-                // Lehnt Opus eine harmlose Frage irrtümlich ab, versucht es die API von selbst mit einem anderen Modell
-                fallbacks: $m['ausweichen'] ? 'default' : null,
-                betas: $m['ausweichen'] ? ['server-side-fallback-2026-07-01'] : null,
+                outputConfig: ['effort' => $effort],
+                fallbacks: $ausweichen ? 'default' : null,
+                betas: $ausweichen ? ['server-side-fallback-2026-07-01'] : null,
             );
-            $this->kosten += (
-                $antwort->usage->inputTokens * $m['ein']
-                + ($antwort->usage->cacheCreationInputTokens ?? 0) * $m['schreiben']
-                + ($antwort->usage->cacheReadInputTokens ?? 0) * $m['lesen']
-                + $antwort->usage->outputTokens * $m['aus']
-            ) / 1_000_000;
+            $this->kosten += Modelle::kosten($modell, $antwort->usage);
 
             if ('tool_use' !== $antwort->stopReason) {
                 break;
@@ -118,12 +107,7 @@ final class Antwort
     private function nachrichten(string $frage, array $verlauf): array
     {
         // Der Anfang ist bei jeder Frage gleich. Claude merkt ihn sich fünf Minuten lang, das senkt die Kosten.
-        $seiten = array_map(static fn (array $s): array => ['adresse' => $s['adresse'], 'titel' => $s['titel'], 'text' => $s['titel']], $this->index['seiten']);
-        $bausteine = array_map(static fn (array $b): array => $b + ['titel' => explode(': ', $b['text'])[0]], $this->index['bausteine']);
-        $anfang = [
-            $this->liste('Übersicht aller Seiten', $seiten),
-            $this->liste('Katalog aller Bausteine für Unterricht, Aktionen und Elternarbeit', $bausteine) + ['cacheControl' => ['type' => 'ephemeral']],
-        ];
+        $anfang = [$this->liste('Übersicht aller Seiten', $this->index['seiten']) + ['cacheControl' => ['type' => 'ephemeral']]];
 
         $nachrichten = [];
         foreach ($verlauf as $runde) {
@@ -131,10 +115,15 @@ final class Antwort
             $nachrichten[] = ['role' => 'assistant', 'content' => $runde['antwort']];
             $anfang = [];
         }
+
+        $auswahl = $this->auswahl->treffen($frage, $verlauf);
+        $this->kosten += $this->auswahl->kosten();
+        $bausteine = $auswahl['bausteine'] ?? $this->index['bausteine']; // ohne Auswahl lieber der ganze Katalog
         $vorige = $verlauf ? $verlauf[array_key_last($verlauf)]['frage'] : '';
         $nachrichten[] = ['role' => 'user', 'content' => [
             ...$anfang,
-            ...$this->abschnitte($this->suche->suchen($frage, $vorige)),
+            ...($bausteine ? [$this->liste('Bausteine aus dem Katalog', $bausteine)] : []),
+            ...$this->abschnitte($this->suche->suchen($frage, $vorige, zuerst: $auswahl['abschnitte'] ?? [])),
             ['type' => 'text', 'text' => 'Heute ist der ' . date('d.m.Y') . ".\n\nFrage:\n" . $frage],
         ]];
 

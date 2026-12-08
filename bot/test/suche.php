@@ -1,8 +1,9 @@
 <?php
 
 /**
- * Misst, wie oft die Suche zu den Fragen in fragen.json eine erwartete Seite liefert.
- * Unter 85 % bricht die Prüfung ab. Aufruf nach paket.php: php bot/test/suche.php
+ * Misst, wie oft die Wortsuche zu den Fragen in fragen.json eine erwartete Seite liefert („erwartet“). Unter 85 % bricht die Prüfung ab.
+ * Die Auswahl durch das kleine Modell (Auswahl.php) ist nicht dabei, sie kostet Geld. Für sie sind die Einträge unter „abschnitte“ gedacht.
+ * Aufruf nach paket.php: php bot/test/suche.php
  */
 
 declare(strict_types=1);
@@ -26,5 +27,5 @@ foreach ($fragen as $f) {
     }
 }
 $quote = $gefunden / count($fragen);
-printf("Suche: %d von %d Fragen finden eine erwartete Seite (%.0f %%), %.1f ms je Frage\n", $gefunden, count($fragen), 100 * $quote, 1000 * (microtime(true) - $start) / count($fragen));
+printf("Wortsuche: %d von %d Fragen finden eine erwartete Seite (%.0f %%), %.1f ms je Frage\n", $gefunden, count($fragen), 100 * $quote, 1000 * (microtime(true) - $start) / count($fragen));
 exit($quote >= 0.85 ? 0 : 1);

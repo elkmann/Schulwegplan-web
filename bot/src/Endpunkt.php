@@ -72,7 +72,7 @@ final class Endpunkt
             throw new Abgewiesen(400, 'frage', 'Schreib bitte eine Frage in das Feld.');
         }
         $modell = self::text($anfrage, 'modell', 50);
-        if (!isset(Antwort::MODELLE[$modell])) {
+        if (!isset(Modelle::LISTE[$modell])) {
             throw new Abgewiesen(400, 'modell', 'Dieses Modell kennt der Testbot nicht.');
         }
         $verlauf = self::verlauf($anfrage['verlauf'] ?? []);
@@ -97,7 +97,8 @@ final class Endpunkt
         );
 
         try {
-            $antwort = (new Antwort($claude, new Suche($index), $index, (string) file_get_contents(dirname(__DIR__) . '/anweisung.md')))->geben($frage, $verlauf, $modell);
+            $anweisung = (string) file_get_contents(dirname(__DIR__) . '/anweisung.md');
+            $antwort = (new Antwort($claude, new Auswahl($claude, $index), new Suche($index), $index, $anweisung))->geben($frage, $verlauf, $modell);
         } catch (APIConnectionException $e) {
             throw new Abgewiesen(504, 'verbindung', 'Claude antwortet gerade nicht. Versuch es in einer Minute noch einmal.', $e);
         } catch (APIStatusException $e) {

@@ -6,9 +6,10 @@
  * Bewusst aus dem fertigen HTML und nicht aus den Rohdaten: Der Bot kennt damit genau das,
  * was öffentlich auf der Website steht. Geschützte Inhalte (zugang basic/pro) stehen dort nicht.
  *
- * Ergebnis: { seiten: [{ adresse, titel, beschreibung }],
- *             bausteine: [{ adresse, text }],
- *             abschnitte: [{ adresse, titel, pfad, text }] }
+ * Ergebnis: { seiten: [{ adresse, titel, text }],
+ *             bausteine: [{ adresse, titel, text }],
+ *             abschnitte: [{ adresse, titel, pfad, text }],
+ *             verzeichnis: 'Inhaltsverzeichnis der Abschnitte mit Nummern' }
  */
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -20,8 +21,8 @@ const ZIEL = 1500;
 const MAX = 2400;
 const MIN = 250;
 
-// Seiten, die dem Bot nichts bringen (der Katalog kommt als eigene Liste, siehe bausteine)
-const AUSLASSEN = new Set(['/404/', '/testbot/', '/bausteine/']);
+const AUSLASSEN = new Set(['/404/', '/testbot/']);
+const KATALOG = '/bausteine/'; // Filterseite: Der Bot soll sie verlinken können, ihre Karten stehen schon in den Baustein-Seiten
 const QUERVERWEISE = new Set(['Hintergrund dazu', 'Passt gut dazu']);
 
 const UEBERSPRINGEN = new Set(['script', 'style', 'svg', 'nav', 'footer', 'img', 'button', 'template', 'noscript', 'input', 'select', 'iframe']);
@@ -177,6 +178,45 @@ function abschnitteDerSeite(adresse, titel, inhalt) {
 		}));
 }
 
+// Inhaltsverzeichnis: so viel Textanfang und so viele Stichwörter je Abschnitt
+const ANFANG = 150;
+const STICHWOERTER = 9;
+
+/**
+ * Inhaltsverzeichnis aller Abschnitte, nach Seiten gruppiert. Daraus wählt ein kleines Modell aus, was zu einer Frage passt
+ * (src/Auswahl.php). Die Nummer vor jeder Zeile ist die Position in der Liste der Abschnitte.
+ */
+function verzeichnis(abschnitte) {
+	// Stichwörter sind Hauptwörter, die hier oft und in den anderen Abschnitten selten vorkommen.
+	// Was anderswo kleingeschrieben steht, war nur ein Satzanfang („Wenn“, „Deshalb“).
+	const texte = abschnitte.map((a) => a.text.replace(/https?:\S+/g, ' '));
+	const klein = new Set(texte.flatMap((t) => t.match(/(?<![\p{L}\p{M}])\p{Ll}[\p{L}\p{M}]{3,}/gu) ?? []));
+	const woerter = texte.map((t) => (t.match(/(?<![\p{L}\p{M}])\p{Lu}[\p{L}\p{M}]{3,}/gu) ?? []).filter((w) => !klein.has(w.toLowerCase())));
+	const verbreitung = new Map();
+	for (const w of woerter) for (const x of new Set(w)) verbreitung.set(x, (verbreitung.get(x) ?? 0) + 1);
+
+	let seite = '';
+	return abschnitte
+		.map((a, nr) => {
+			const zeile = a.text.replace(/\s+/g, ' ');
+			const anfang = zeile.length > ANFANG ? `${zeile.slice(0, zeile.lastIndexOf(' ', ANFANG))} …` : zeile;
+			const anzahl = new Map();
+			for (const x of woerter[nr]) anzahl.set(x, (anzahl.get(x) ?? 0) + 1);
+			const bekannt = `${a.titel} ${a.pfad} ${anfang}`.toLowerCase();
+			const stichwoerter = [];
+			for (const [x] of [...anzahl].sort(([x, n], [y, m]) => m * Math.log(abschnitte.length / verbreitung.get(y)) - n * Math.log(abschnitte.length / verbreitung.get(x)))) {
+				const stamm = x.toLowerCase().slice(0, Math.max(4, x.length - 2)); // „Schulen“ neben „Schule“ bringt nichts
+				if (bekannt.includes(stamm) || stichwoerter.some((s) => s.toLowerCase().includes(stamm))) continue;
+				if (stichwoerter.push(x) === STICHWOERTER) break;
+			}
+			const kopf = a.titel === seite ? '' : `\n# ${a.adresse.startsWith(KATALOG) ? 'Baustein' : 'Seite'}: ${a.titel}\n`;
+			seite = a.titel;
+			return `${kopf}${nr}${a.pfad ? ` ${a.pfad}` : ''}: ${anfang}${stichwoerter.length ? ` [${stichwoerter.join(', ')}]` : ''}`;
+		})
+		.join('\n')
+		.trim();
+}
+
 function finden(n, bedingung) {
 	if (n.type === ELEMENT_NODE && bedingung(n)) return n;
 	for (const k of n.children ?? []) {
@@ -205,23 +245,27 @@ export async function abschnitteAus(dist) {
 		if (!h1) continue; // Weiterleitungsseiten haben keinen Inhalt
 		const titel = einzeilig(h1);
 		const beschreibung = entschluesseln(finden(baum, (n) => n.name === 'meta' && n.attributes.name === 'description')?.attributes.content ?? '').trim();
+		if (adresse === KATALOG) {
+			seiten.push({ adresse, titel, text: `${titel}: ${beschreibung}` });
+			continue;
+		}
 		let inhalt = stuecke(haupt).filter((s) => s.ebene !== 1);
 		// Querverweise am Ende der Baustein-Seiten weglassen, sie verwässern nur die Suche
-		const ende = adresse.startsWith('/bausteine/') ? inhalt.findIndex((s) => QUERVERWEISE.has(s.titel)) : -1;
+		const ende = adresse.startsWith(KATALOG) ? inhalt.findIndex((s) => QUERVERWEISE.has(s.titel)) : -1;
 		if (ende > 0) inhalt = inhalt.slice(0, ende);
 		const teile = abschnitteDerSeite(adresse, titel, inhalt);
 		abschnitte.push(...teile);
-		if (adresse.startsWith('/bausteine/')) {
+		if (adresse.startsWith(KATALOG)) {
 			const fakt = (name) => inhalt.find((s) => s.text?.startsWith(`${name}: `))?.text.slice(name.length + 2);
 			const eckdaten = [beschreibung, fakt('Zielgruppe'), fakt('Handlungsfeld'), fakt('Dauer') && `Dauer ${fakt('Dauer')}`, fakt('Aufwand') && `Aufwand ${fakt('Aufwand')}`];
-			bausteine.push({ adresse, text: `${titel}: ${eckdaten.filter(Boolean).join(' · ')}` });
+			bausteine.push({ adresse, titel, text: `${titel}: ${eckdaten.filter(Boolean).join(' · ')}` });
 		} else {
-			seiten.push({ adresse, titel, beschreibung });
+			seiten.push({ adresse, titel, text: titel });
 			// Die Kurzbeschreibung fasst die ganze Seite zusammen und hilft der Suche
 			if (teile[0] && beschreibung) teile[0].text = `${beschreibung}\n${teile[0].text}`;
 		}
 	}
-	return { seiten, bausteine, abschnitte };
+	return { seiten, bausteine, abschnitte, verzeichnis: verzeichnis(abschnitte) };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -232,5 +276,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	await mkdir(path.dirname(ziel), { recursive: true });
 	await writeFile(ziel, JSON.stringify(d, null, '\t'));
 	const zeichen = d.abschnitte.reduce((s, a) => s + a.text.length, 0);
-	console.log(`${d.seiten.length} Seiten, ${d.bausteine.length} Bausteine, ${d.abschnitte.length} Abschnitte (im Mittel ${Math.round(zeichen / d.abschnitte.length)} Zeichen) → ${ziel}`);
+	console.log(`${d.seiten.length} Seiten, ${d.bausteine.length} Bausteine, ${d.abschnitte.length} Abschnitte (im Mittel ${Math.round(zeichen / d.abschnitte.length)} Zeichen), Verzeichnis ${d.verzeichnis.length} Zeichen → ${ziel}`);
 }

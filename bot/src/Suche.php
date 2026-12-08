@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Schulwegplan\Testbot;
 
 /**
- * Findet die passenden Textabschnitte der Website zu einer Frage.
+ * Wortsuche: findet Textabschnitte der Website, die dieselben oder verwandte Wörter enthalten wie die Frage.
  *
- * Bewertet wird nach BM25 (seltene Wörter zählen mehr, Überschriften mehr als Fließtext). Dazu kommen
+ * Sie ergänzt die Auswahl nach dem Sinn (Auswahl.php), springt ein, wenn diese ausfällt, und beantwortet
+ * die Nachsuchen des Modells. Bewertet wird nach BM25 (seltene Wörter zählen mehr, Überschriften mehr als Fließtext). Dazu kommen
  * Teilwörter („Haltestelle“ findet „Elternhaltestelle“) und die Wortgruppen aus synonyme.json.
  * Die Zahlen sind mit den Fragen in test/fragen.json eingestellt.
  */
@@ -24,7 +25,10 @@ final class Suche
     /** Was in mehr als jedem fünften Abschnitt steht (etwa „Schule“), wird nicht auf Teilwörter erweitert. */
     private const HAEUFIG = 0.2;
 
-    private const MAX_JE_SEITE = 3;
+    private const MAX_JE_SEITE = 5;
+
+    /** So viele Funde der Wortsuche kommen höchstens zu den ausgewählten Abschnitten dazu. */
+    private const ERGAENZUNG = 3;
 
     /** @param array<string, mixed> $index Ergebnis von indexBauen() */
     public function __construct(private readonly array $index) {}
@@ -59,10 +63,11 @@ final class Suche
 
     /**
      * @param list<int> $ohne Nummern von Abschnitten, die nicht noch einmal geliefert werden sollen
+     * @param list<int> $zuerst Nummern von Abschnitten, die auf jeden Fall vorn stehen
      *
      * @return array<int, array{adresse: string, titel: string, pfad: string, text: string}> beste zuerst, Schlüssel = Nummer des Abschnitts
      */
-    public function suchen(string $frage, string $vorigeFrage = '', array $ohne = [], int $anzahl = 8, int $maxZeichen = 11000): array
+    public function suchen(string $frage, string $vorigeFrage = '', array $ohne = [], array $zuerst = [], int $anzahl = 10, int $maxZeichen = 12_000): array
     {
         $gewichte = $this->gewichte($frage);
         foreach ($this->gewichte($vorigeFrage) as $wort => $gewicht) {
@@ -80,15 +85,20 @@ final class Suche
             }
         }
         arsort($punkte);
+        $funde = array_keys($punkte);
+        if ($zuerst) {
+            $funde = [...$zuerst, ...array_slice(array_diff($funde, $zuerst), 0, self::ERGAENZUNG)];
+        }
 
         $aus = [];
         $jeSeite = [];
         $zeichen = 0;
-        foreach (array_keys($punkte) as $nr) {
+        foreach ($funde as $nr) {
             $a = $this->index['abschnitte'][$nr];
             $seite = strtok($a['adresse'], '#');
             $laenge = mb_strlen($a['text']);
-            if (in_array($nr, $ohne, true) || ($jeSeite[$seite] ?? 0) >= self::MAX_JE_SEITE || ($aus && $zeichen + $laenge > $maxZeichen)) {
+            $zuViele = ($jeSeite[$seite] ?? 0) >= self::MAX_JE_SEITE && !in_array($nr, $zuerst, true);
+            if ($zuViele || in_array($nr, $ohne, true) || ($aus && $zeichen + $laenge > $maxZeichen)) {
                 continue;
             }
             $aus[$nr] = $a;
