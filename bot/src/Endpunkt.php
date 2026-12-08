@@ -111,11 +111,14 @@ final class Endpunkt
     private static function apiFehler(APIStatusException $e): Abgewiesen
     {
         error_log('Testbot: Claude-API ' . $e->status . ' ' . $e::class . ' ' . $e->getRequestID());
-        $eigenesLimit = 400 === $e->status && str_contains((string) json_encode($e->body), 'You have reached your specified');
+        // Für diese beiden Fälle gibt es keinen eigenen Fehlercode, nur den Text
+        $text = (string) json_encode($e->body);
+        $eigenesLimit = str_contains($text, 'You have reached your specified');
+        $keinGuthaben = 402 === $e->status || str_contains($text, 'credit balance is too low');
 
         return match (true) {
             $eigenesLimit, $e instanceof EnforcedSpendLimitReachedException => new Abgewiesen(503, 'ausgabenlimit', 'Das Ausgabenlimit im Claude-Konto ist erreicht. Bis es erhöht wird oder der neue Monat beginnt, antwortet der Testbot nicht.', $e),
-            402 === $e->status => new Abgewiesen(503, 'guthaben', 'Im Claude-Konto fehlt Guthaben oder eine gültige Zahlungsart.', $e),
+            $keinGuthaben => new Abgewiesen(503, 'guthaben', 'Im Claude-Konto fehlt Guthaben oder eine gültige Zahlungsart.', $e),
             401 === $e->status, 403 === $e->status => new Abgewiesen(503, 'schluessel', 'Claude nimmt den Schlüssel nicht an. Prüfe den Eintrag ANTHROPIC_API_KEY bei GitHub.', $e),
             in_array($e->status, [429, 503, 529], true) => new Abgewiesen(503, 'ausgelastet', 'Claude ist gerade ausgelastet. Versuch es in einer Minute noch einmal.', $e),
             default => new Abgewiesen(502, 'claude', "Claude konnte die Frage nicht bearbeiten (Fehler $e->status). Versuch es bitte noch einmal.", $e),

@@ -9,6 +9,8 @@
 #   SUPABASE_URL, SUPABASE_SECRET_KEY
 #   FTP_SERVER, FTP_BENUTZER, FTP_PASSWORT
 #   FTP_ORDNER_VORSCHAU, FTP_ORDNER_LIVE   (aus Sicht des FTP-Benutzers, z. B. /vorschau/ und /live/ – siehe VEROEFFENTLICHUNG.md)
+# Nur für den Testbot auf der Vorschau (bot/LIESMICH.md), ohne sie meldet er „noch nicht eingerichtet“:
+#   ANTHROPIC_API_KEY, BOT_ZUGANGSCODE
 
 name: Website veröffentlichen
 
@@ -63,9 +65,49 @@ jobs:
           test -d dist/pagefind
           echo "Seiten: $(find dist -name index.html | wc -l)"
           if [ "$ZIEL" = "vorschau" ]; then grep -q 'Disallow: /' dist/robots.txt; fi
+          if [ "$ZIEL" = "live" ] && { [ -e dist/testbot ] || [ -e dist/bot ]; }; then
+            echo "::error::Die Live-Fassung enthält Teile des Testbots. Abbruch."; exit 1
+          fi
+
+      # Der Testbot läuft nur auf der Vorschau. Scheitert einer seiner Schritte, geht die Website trotzdem online.
+      - name: Testbot bauen und prüfen
+        id: testbot
+        if: env.ZIEL == 'vorschau'
+        continue-on-error: true
+        run: bash bot/skripte/bauen.sh
+
+      - name: Zugangsdaten des Testbots
+        if: steps.testbot.outcome == 'success'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BOT_ZUGANGSCODE: ${{ secrets.BOT_ZUGANGSCODE }}
+        run: php bot/skripte/zugang.php
 
       - name: lftp installieren
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Testbot hochladen (in den Nachbarordner der Vorschau, außerhalb des Webordners)
+        if: steps.testbot.outcome == 'success'
+        continue-on-error: true
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_BENUTZER: ${{ secrets.FTP_BENUTZER }}
+          FTP_PASSWORT: ${{ secrets.FTP_PASSWORT }}
+          FTP_ORDNER: ${{ secrets.FTP_ORDNER_VORSCHAU }}
+        run: |
+          case "$FTP_ORDNER" in
+            ""|"/"|"."|"./") echo "FTP_ORDNER_VORSCHAU ist leer oder '/'. Abbruch."; exit 1 ;;
+          esac
+          # daten/ enthält die Zähler des Servers und bleibt deshalb stehen
+          lftp -u "$FTP_BENUTZER","$FTP_PASSWORT" "$FTP_SERVER" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate yes;
+            set net:max-retries 3;
+            mirror --reverse --delete --verbose=1 --exclude ^daten/ bot/paket/server/ ${FTP_ORDNER%/}-bot;
+            bye
+          "
 
       - name: Per FTP (verschlüsselt) hochladen
         env:

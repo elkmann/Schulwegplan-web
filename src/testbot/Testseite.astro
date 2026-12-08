@@ -1,0 +1,699 @@
+---
+/**
+ * Testseite der Frage-und-Antwort-Hilfe: /testbot/, nur in der Vorschau (eingebunden in astro.config.mjs).
+ * Die Fragen beantwortet bot/web/frage.php. Zugangscode und Gespräch stehen nur im Arbeitsspeicher der Seite,
+ * im Browser wird nichts gespeichert. Das fertige Protokoll lässt sich herunterladen.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const beispiele = [
+	'Dürfen wir vor der Grundschule Tempo 30 anordnen?',
+	'Welche Aktion passt zu einer 2. Klasse und dauert höchstens eine Schulstunde?',
+	'Ab wann kann mein Kind allein zur Schule gehen?',
+];
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Testbot',
+		description: 'Interne Testseite: Eine KI beantwortet Fragen zu den Inhalten von schulwegplan.de.',
+		template: 'splash',
+		tableOfContents: false,
+		pagefind: false,
+	}}
+>
+	<p class="testbot-einleitung">
+		Hier probieren wir aus, wie gut eine KI Fragen zum sicheren Schulweg beantwortet. Die Seite gibt es nur auf der Vorschau. Stell am besten
+		echte Fragen aus Kommunen, Schulen und Familien und bewerte jede Antwort.
+	</p>
+
+	<div class="testbot not-content">
+		<section class="hinweis" aria-labelledby="hinweis-titel">
+			<h2 id="hinweis-titel">Hier antwortet eine KI</h2>
+			<ul>
+				<li>Die Antworten schreibt Claude, eine KI von Anthropic. Sie stützt sich nur auf die Texte dieser Website, kann sich aber irren. Prüfe wichtige Angaben auf den verlinkten Seiten.</li>
+				<li>Gib keine Namen, Adressen oder Angaben zu einzelnen Kindern ein. Deine Fragen gehen zur Verarbeitung an Anthropic in den USA.</li>
+				<li>Diese Seite speichert nichts. Wenn du sie schließt oder neu lädst, ist das Gespräch weg. Lade vorher das Protokoll herunter, dann behältst du Antworten und Bewertungen.</li>
+			</ul>
+		</section>
+
+		<section id="gespraech" aria-label="Gespräch"></section>
+
+		<form id="formular" novalidate>
+			<details class="zugang" id="zugang" open>
+				<summary>Zugang und Modell</summary>
+				<div class="felder">
+					<label class="feld">
+						<span>Zugangscode</span>
+						<input type="password" id="code" autocomplete="current-password" aria-describedby="meldung" />
+					</label>
+					<label class="feld">
+						<span>Modell und Kosten je Frage</span>
+						<select id="modell">
+							<option value="claude-opus-5-5">Opus 5.5 – gründlich, 3–6 US-Cent</option>
+							<option value="claude-haiku-5-5">Haiku 5.5 – sparsam, unter 1 US-Cent</option>
+						</select>
+					</label>
+				</div>
+			</details>
+
+			<p class="meldung" id="meldung" role="alert" hidden></p>
+
+			<label class="feld">
+				<span>Deine Frage</span>
+				<textarea id="frage" rows="3" enterkeyhint="send" aria-describedby="frage-hinweis meldung"></textarea>
+			</label>
+			<p class="klein" id="frage-hinweis">Höchstens 600 Zeichen. Mit der Eingabetaste schickst du die Frage ab, mit Umschalt und Eingabetaste beginnst du eine neue Zeile.</p>
+
+			<div class="beispiele" id="beispiele">
+				<p class="klein" id="beispiele-titel">Zum Ausprobieren:</p>
+				<ul aria-labelledby="beispiele-titel">
+					{beispiele.map((b) => <li><button type="button" class="neben">{b}</button></li>)}
+				</ul>
+			</div>
+
+			<div class="knoepfe">
+				<button type="submit" class="haupt" id="senden">Frage stellen</button>
+				<button type="button" class="neben" id="neu" hidden>Neues Gespräch</button>
+				<button type="button" class="neben" id="protokoll" hidden>Protokoll herunterladen</button>
+			</div>
+			<p class="klein" id="status" role="status"></p>
+		</form>
+
+		<p class="klein">Du möchtest lieber einen Menschen fragen? Schreib uns über die <a href="/kontakt/">Kontaktseite</a>.</p>
+	</div>
+</StarlightPage>
+
+<script>
+	interface Antwort {
+		teile: { text: string; quellen: number[] }[];
+		quellen: { titel: string; adresse: string }[];
+		kosten: number;
+		vorauswahl: boolean;
+		nachgesucht: number;
+		gekuerzt: boolean;
+		modell: string;
+		sekunden: number;
+	}
+	interface Runde extends Antwort {
+		frage: string;
+		gespraech: number;
+		zeit: Date;
+		bewertung: string;
+		anmerkung: string;
+	}
+
+	const ENDPUNKT = '/bot/frage.php';
+	const BEWERTUNGEN = ['gut', 'teilweise richtig', 'falsch oder unbrauchbar'];
+	// So viele Zeichen nimmt der Server an (bot/src/Endpunkt.php)
+	const MAX_FRAGE = 600;
+	const MAX_ANTWORT = 6000;
+
+	const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+	const formular = $<HTMLFormElement>('formular');
+	const code = $<HTMLInputElement>('code');
+	const modell = $<HTMLSelectElement>('modell');
+	const feld = $<HTMLTextAreaElement>('frage');
+	const senden = $<HTMLButtonElement>('senden');
+	const meldung = $('meldung');
+	const status = $('status');
+
+	const runden: Runde[] = [];
+	let gespraech = 1;
+	let laeuft = false;
+	let gesichert = true;
+
+	const zahl = (n: number, stellen: number) => n.toLocaleString('de-DE', { maximumFractionDigits: stellen });
+	const cent = (dollar: number) => `${zahl(dollar * 100, dollar < 0.001 ? 2 : 1)} US-Cent`;
+	const zeitpunkt = (d: Date) => `${d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })}, ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`;
+	const modellname = (m: string) => [...modell.options].find((o) => o.value === m)?.text.split(' –')[0] ?? m;
+	const angaben = (r: Runde) =>
+		[
+			modellname(r.modell),
+			`${zahl(r.sekunden, 1)} Sekunden`,
+			cent(r.kosten),
+			r.vorauswahl ? '' : 'ohne Vorauswahl durch das kleine Modell',
+			['', 'einmal nachgesucht', 'zweimal nachgesucht'][r.nachgesucht],
+		].filter(Boolean);
+
+	function element<K extends keyof HTMLElementTagNameMap>(name: K, klasse = '', ...inhalt: (Node | string)[]) {
+		const e = document.createElement(name);
+		if (klasse) e.className = klasse;
+		e.append(...inhalt);
+		return e;
+	}
+	function quellenlink(q: Antwort['quellen'][number], ...inhalt: string[]) {
+		const a = element('a', '', ...inhalt);
+		a.href = q.adresse;
+		a.target = '_blank';
+		a.rel = 'noopener';
+		return a;
+	}
+
+	/**
+	 * Antwort als ein Text. Die Fundstellen stehen als Platzhalter (private Unicode-Zeichen) hinter der belegten Stelle.
+	 * Belegen mehrere Sätze hintereinander dasselbe, steht die Fundstelle nur hinter dem letzten.
+	 */
+	const PLATZHALTER = 0xe000;
+	function mitPlatzhaltern(a: Antwort) {
+		return a.teile
+			.map((t, i) => {
+				const text = t.text.replace(/[\uE000-\uF8FF]/g, '');
+				const danach = a.teile[i + 1];
+				const gehtWeiter = danach && String(danach.quellen) === String(t.quellen) && !/\n\s*$/.test(text) && !/^\s*\n/.test(danach.text);
+				const marken = gehtWeiter ? '' : t.quellen.map((n) => String.fromCharCode(PLATZHALTER + n)).join('');
+				return text.trimEnd() + marken + text.slice(text.trimEnd().length);
+			})
+			.join('');
+	}
+
+	/** Fettdruck und Fundstellen einer Zeile. Alles entsteht als Textknoten, aus einer Antwort kann also nie HTML werden. */
+	function zeile(text: string, a: Antwort): (Node | string)[] {
+		return text.split(/(\*\*.+?\*\*|[\uE000-\uF8FF])/).flatMap((stueck): (Node | string)[] => {
+			if (/^\*\*.+\*\*$/.test(stueck)) return [element('strong', '', ...zeile(stueck.slice(2, -2), a))];
+			if (/^[\uE000-\uF8FF]$/.test(stueck)) {
+				const nr = stueck.charCodeAt(0) - PLATZHALTER;
+				const q = a.quellen[nr - 1];
+				if (!q) return [];
+				const link = quellenlink(q, String(nr));
+				link.className = 'fund';
+				link.setAttribute('aria-label', `Fundstelle ${nr}: ${q.titel}`);
+				return [link];
+			}
+			return stueck ? [stueck.replaceAll('**', '')] : [];
+		});
+	}
+
+	/** Absätze und Aufzählungen, mehr Formatierung gibt es in den Antworten nicht. */
+	function aufbauen(a: Antwort) {
+		const aus = element('div', 'antwort');
+		let liste: HTMLOListElement | HTMLUListElement | null = null;
+		let offen: HTMLElement | null = null; // Absatz oder Listenpunkt, den die nächste Zeile fortsetzt
+		for (const z of mitPlatzhaltern(a).split('\n')) {
+			const text = z.trim().replace(/^#+\s+/, '');
+			if (!text) {
+				offen = null;
+				continue;
+			}
+			const punkt = text.match(/^(?:[-•–*]|(\d+)[.)])\s+(.*)$/);
+			if (punkt) {
+				const art = punkt[1] ? 'ol' : 'ul';
+				if (liste?.localName !== art) aus.append((liste = element(art)));
+				offen = element('li', '', ...zeile(punkt[2], a));
+				if (punkt[1]) (offen as HTMLLIElement).value = Number(punkt[1]);
+				liste!.append(offen);
+			} else if (offen) {
+				offen.append(' ', ...zeile(text, a));
+			} else {
+				liste = null;
+				aus.append((offen = element('p', '', ...zeile(text, a))));
+			}
+		}
+		return aus;
+	}
+
+	function rundeAnzeigen(r: Runde) {
+		const nr = runden.indexOf(r) + 1;
+		const titel = element('h2', 'frage', r.frage);
+		titel.id = `frage-${nr}`;
+		const runde = element('article', 'runde', titel, element('p', 'klein', 'Antwort der KI'), aufbauen(r));
+		runde.setAttribute('aria-labelledby', titel.id);
+		runde.tabIndex = -1;
+
+		if (r.gekuerzt) runde.append(element('p', 'meldung', 'Die Antwort ist zu lang geworden und hier abgeschnitten.'));
+		if (r.quellen.length) {
+			const liste = element('ol', 'quellen', ...r.quellen.map((q) => element('li', '', quellenlink(q, q.titel))));
+			liste.setAttribute('aria-label', 'Fundstellen');
+			runde.append(element('p', 'klein', 'Fundstellen auf der Website (öffnen sich in einem neuen Tab):'), liste);
+		} else {
+			runde.append(element('p', 'klein', 'Zu dieser Antwort nennt die KI keine Fundstelle.'));
+		}
+		runde.append(element('p', 'klein', angaben(r).join(' · ')));
+
+		const bewertung = element('fieldset', 'bewertung', element('legend', '', 'Wie gut ist die Antwort?'));
+		for (const b of BEWERTUNGEN) {
+			const knopf = element('input');
+			knopf.type = 'radio';
+			knopf.name = `bewertung-${nr}`;
+			knopf.addEventListener('change', () => {
+				r.bewertung = b;
+				gesichert = false;
+			});
+			bewertung.append(element('label', 'option', knopf, element('span', '', b)));
+		}
+		const anmerkung = element('input');
+		anmerkung.type = 'text';
+		anmerkung.maxLength = 500;
+		anmerkung.autocomplete = 'off';
+		anmerkung.addEventListener('input', () => {
+			r.anmerkung = anmerkung.value.trim();
+			gesichert = false;
+		});
+		bewertung.append(element('label', 'feld', element('span', '', 'Was fehlt oder stimmt nicht?'), anmerkung));
+		runde.append(bewertung);
+
+		const verlauf = $('gespraech');
+		if (nr > 1 && runden[nr - 2].gespraech !== r.gespraech) verlauf.append(element('p', 'trenner', 'Neues Gespräch'));
+		verlauf.append(runde);
+		runde.focus({ preventScroll: true });
+		runde.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+	}
+
+	function zeigeMeldung(text: string, art = '') {
+		meldung.textContent = text;
+		meldung.hidden = !text;
+		const codeFalsch = art === 'zugangscode';
+		code.setAttribute('aria-invalid', String(codeFalsch));
+		if (codeFalsch) {
+			$<HTMLDetailsElement>('zugang').open = true;
+			code.focus();
+			code.select();
+		}
+		if (text) meldung.scrollIntoView({ block: 'nearest' });
+	}
+
+	async function fragen() {
+		const frage = feld.value.trim();
+		if (laeuft || senden.disabled) return;
+		if (!code.value.trim()) return zeigeMeldung('Gib zuerst den Zugangscode ein.', 'zugangscode');
+		if (frage.length < 3 || frage.length > MAX_FRAGE) {
+			zeigeMeldung(frage.length < 3 ? 'Schreib bitte eine Frage in das Feld.' : `Deine Frage hat ${frage.length} Zeichen, möglich sind höchstens ${MAX_FRAGE}. Kürze sie bitte.`);
+			return feld.focus();
+		}
+
+		laeuft = true;
+		zeigeMeldung('');
+		feld.readOnly = true;
+		senden.setAttribute('aria-disabled', 'true');
+		formular.classList.add('wartet');
+		status.textContent = 'Die KI sucht auf der Website und schreibt die Antwort. Das dauert meist 5 bis 20 Sekunden.';
+		try {
+			const verlauf = runden
+				.filter((r) => r.gespraech === gespraech)
+				.slice(-3)
+				.map((r) => ({ frage: r.frage, antwort: [...r.teile.map((t) => t.text).join('').trim()].slice(0, MAX_ANTWORT).join('') }));
+			const r = await fetch(ENDPUNKT, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ zugangscode: code.value, frage, modell: modell.value, verlauf }),
+				signal: AbortSignal.timeout(170_000),
+			});
+			const daten = await r.json().catch(() => null);
+			status.textContent = '';
+			if (!r.ok || !daten?.teile) {
+				zeigeMeldung(daten?.fehler ?? `Der Server hat nicht wie erwartet geantwortet (Fehler ${r.status}). Versuch es bitte noch einmal.`, daten?.art);
+				return;
+			}
+			const runde: Runde = { ...(daten as Antwort), frage, gespraech, zeit: new Date(), bewertung: '', anmerkung: '' };
+			runden.push(runde);
+			gesichert = false;
+			feld.value = '';
+			$('beispiele').hidden = true;
+			$('neu').hidden = $('protokoll').hidden = false;
+			$<HTMLDetailsElement>('zugang').open = false;
+			status.textContent = `Bisher ${runden.length === 1 ? 'eine Frage' : `${runden.length} Fragen`} für zusammen ${cent(runden.reduce((s, x) => s + x.kosten, 0))}.`;
+			rundeAnzeigen(runde);
+		} catch (e) {
+			status.textContent = '';
+			zeigeMeldung(
+				(e as Error).name === 'TimeoutError'
+					? 'Die Antwort hat zu lange gedauert. Versuch es bitte noch einmal.'
+					: 'Der Testbot ist nicht erreichbar. Prüfe deine Internetverbindung und versuch es noch einmal.',
+			);
+		} finally {
+			laeuft = false;
+			feld.readOnly = false;
+			senden.removeAttribute('aria-disabled');
+			formular.classList.remove('wartet');
+		}
+	}
+
+	function protokoll() {
+		const linie = '-'.repeat(72);
+		const kopf = [
+			'Testbot schulwegplan.de – Protokoll',
+			`Stand: ${zeitpunkt(new Date())}`,
+			`${runden.length === 1 ? 'Eine Frage' : `${runden.length} Fragen`}, zusammen ${cent(runden.reduce((s, r) => s + r.kosten, 0))}`,
+			BEWERTUNGEN.map((b) => `${b}: ${runden.filter((r) => r.bewertung === b).length}`).join(', '),
+		];
+		const teile = runden.map((r, i) =>
+			[
+				linie,
+				`Frage ${i + 1} (Gespräch ${r.gespraech}): ${r.frage}`,
+				'',
+				mitPlatzhaltern(r).replaceAll('**', '').replace(/[\uE000-\uF8FF]/g, (z) => ` [${z.charCodeAt(0) - PLATZHALTER}]`).trim(),
+				...(r.gekuerzt ? ['', '(Antwort abgeschnitten, weil sie zu lang wurde)'] : []),
+				'',
+				...r.quellen.map((q, n) => `[${n + 1}] ${q.titel}: https://schulwegplan.de${q.adresse}`),
+				...(r.quellen.length ? [''] : []),
+				`Bewertung: ${r.bewertung || 'keine'}`,
+				`Anmerkung: ${r.anmerkung || 'keine'}`,
+				[zeitpunkt(r.zeit), ...angaben(r)].join(', '),
+				'',
+			].join('\n'),
+		);
+		// Das unsichtbare Zeichen am Anfang sagt TextEdit, dass die Datei in UTF-8 vorliegt. Sonst gehen die Umlaute kaputt.
+		const datei = new Blob(['\uFEFF', [...kopf, '', ...teile].join('\n')], { type: 'text/plain;charset=utf-8' });
+		const link = element('a');
+		link.href = URL.createObjectURL(datei);
+		link.download = `testbot-protokoll-${new Date().toLocaleDateString('sv-SE')}.txt`;
+		link.click();
+		setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+		gesichert = true;
+	}
+
+	formular.addEventListener('submit', (e) => {
+		e.preventDefault();
+		fragen();
+	});
+	feld.addEventListener('keydown', (e) => {
+		if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+		e.preventDefault();
+		fragen();
+	});
+	$('beispiele').addEventListener('click', (e) => {
+		const knopf = (e.target as HTMLElement).closest('button');
+		if (!knopf || laeuft) return;
+		feld.value = knopf.textContent!.trim();
+		feld.focus();
+	});
+	$('neu').addEventListener('click', () => {
+		if (laeuft) return;
+		if (runden.at(-1)?.gespraech === gespraech) gespraech++;
+		status.textContent = 'Neues Gespräch: Bei der nächsten Frage kennt die KI die bisherigen nicht mehr.';
+		feld.focus();
+	});
+	$('protokoll').addEventListener('click', protokoll);
+	addEventListener('beforeunload', (e) => {
+		if (!gesichert) e.preventDefault();
+	});
+
+	function sperren(grund: string) {
+		senden.disabled = true;
+		meldung.textContent = grund;
+		meldung.hidden = false;
+	}
+	fetch(ENDPUNKT)
+		.then((r) => r.json())
+		.then((d) => d.bereit || sperren('Der Testbot ist noch nicht eingerichtet. Es fehlen der Schlüssel für Claude oder der Zugangscode.'))
+		.catch(() => sperren('Der Testbot ist hier nicht installiert oder gerade nicht erreichbar.'));
+</script>
+
+<style is:global>
+	.testbot-einleitung,
+	.testbot {
+		max-width: 46rem;
+	}
+	.testbot-einleitung {
+		color: var(--sl-color-gray-2);
+	}
+	.testbot {
+		display: grid;
+		gap: 1.75rem;
+		margin-top: 1.5rem;
+	}
+	.testbot [hidden] {
+		display: none;
+	}
+	.testbot :focus-visible {
+		outline: 2px solid var(--sl-color-text-accent);
+		outline-offset: 2px;
+	}
+	.testbot .klein {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.testbot a {
+		color: var(--sl-color-text-accent);
+		text-underline-offset: 3px;
+	}
+
+	.testbot .hinweis {
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-top: 4px solid var(--swn-gelb);
+		border-radius: var(--swn-radius);
+	}
+	.testbot .hinweis h2 {
+		margin: 0 0 0.5rem;
+		font-family: var(--swn-display);
+		font-weight: 400;
+		font-size: var(--sl-text-lg);
+		color: var(--sl-color-white);
+	}
+	.testbot .hinweis ul {
+		display: grid;
+		gap: 0.4rem;
+		margin: 0;
+		padding-inline-start: 1.1rem;
+		font-size: var(--sl-text-sm);
+		line-height: 1.55;
+		color: var(--sl-color-gray-2);
+	}
+
+	.testbot #gespraech {
+		display: grid;
+		gap: 2.5rem;
+	}
+	.testbot #gespraech:empty {
+		display: none;
+	}
+	.testbot .trenner {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.testbot .trenner::before,
+	.testbot .trenner::after {
+		content: '';
+		flex: 1;
+		border-top: 1px solid var(--sl-color-hairline);
+	}
+	.testbot .runde {
+		display: grid;
+		gap: 0.9rem;
+		scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+	}
+	.testbot .runde:focus {
+		outline: none;
+	}
+	.testbot .frage {
+		margin: 0;
+		padding: 0.75rem 1rem;
+		border-radius: var(--swn-radius);
+		background: var(--swn-gelb-hell);
+		font-family: var(--sl-font);
+		font-size: var(--sl-text-lg);
+		font-weight: 700;
+		line-height: 1.45;
+		color: var(--sl-color-white);
+		overflow-wrap: anywhere;
+		white-space: pre-line;
+	}
+	.testbot .antwort {
+		display: grid;
+		gap: 0.8rem;
+		line-height: 1.7;
+		color: var(--sl-color-gray-1);
+		overflow-wrap: anywhere;
+	}
+	.testbot .antwort p {
+		margin: 0;
+	}
+	.testbot .antwort :is(ul, ol),
+	.testbot .quellen {
+		display: grid;
+		gap: 0.35rem;
+		margin: 0;
+		padding-inline-start: 1.4rem;
+	}
+	.testbot .quellen {
+		margin-top: -0.5rem;
+		font-size: var(--sl-text-sm);
+	}
+	.testbot .fund {
+		display: inline-block;
+		min-width: 1.5em;
+		margin-inline-start: 0.2em;
+		padding: 0.15em 0.35em;
+		border-radius: 0.4em;
+		background: var(--sl-color-gray-6);
+		font-size: 0.72em;
+		font-weight: 700;
+		line-height: 1.3;
+		text-align: center;
+		text-decoration: none;
+		vertical-align: 0.25em;
+	}
+	.testbot .fund:hover {
+		background: var(--swn-gelb);
+		color: var(--swn-braun);
+	}
+
+	.testbot .bewertung {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.25rem;
+		margin: 0;
+		padding: 0.75rem 1rem 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: var(--swn-radius);
+	}
+	.testbot .bewertung legend {
+		padding: 0 0.4rem;
+		margin-inline-start: -0.4rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+	.testbot .bewertung .feld {
+		flex-basis: 100%;
+	}
+	.testbot .option {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.2rem 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+		cursor: pointer;
+	}
+	.testbot .option input {
+		width: 1.1rem;
+		height: 1.1rem;
+		margin: 0;
+		accent-color: var(--sl-color-accent);
+	}
+
+	.testbot form {
+		display: grid;
+		gap: 0.75rem;
+		padding: 1rem 1.25rem 1.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: var(--swn-radius);
+		background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+	}
+	.testbot form .klein {
+		color: var(--sl-color-gray-2);
+	}
+	.testbot summary {
+		padding: 0.25rem 0;
+		font-size: var(--sl-text-sm);
+		font-weight: 700;
+		color: var(--sl-color-white);
+		cursor: pointer;
+	}
+	.testbot .felder {
+		display: grid;
+		gap: 0.75rem;
+		margin-top: 0.5rem;
+	}
+	@media (min-width: 40rem) {
+		.testbot .felder {
+			grid-template-columns: 1fr 2fr;
+		}
+	}
+	.testbot .feld {
+		display: grid;
+		gap: 0.3rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+	.testbot .feld :is(input, select, textarea) {
+		width: 100%;
+		min-width: 0;
+		padding: 0.5rem 0.65rem;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 0.5rem;
+		background: var(--sl-color-black);
+		font: inherit;
+		font-size: var(--sl-text-base);
+		font-weight: 400;
+		color: var(--sl-color-white);
+	}
+	.testbot .feld :is(input, select) {
+		height: 2.75rem;
+	}
+	.testbot .feld textarea {
+		resize: vertical;
+		line-height: 1.5;
+	}
+	.testbot .feld textarea:read-only {
+		color: var(--sl-color-gray-3);
+	}
+	.testbot .feld input[aria-invalid='true'] {
+		border-color: var(--sl-color-red);
+	}
+	.testbot .beispiele ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0.4rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.testbot .meldung {
+		margin: 0;
+		padding: 0.65rem 0.9rem;
+		border: 1px solid var(--sl-color-red);
+		border-radius: var(--swn-radius);
+		background: var(--sl-color-black);
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-white);
+		scroll-margin-block: calc(var(--sl-nav-height) + 1rem) 1rem;
+	}
+	.testbot .knoepfe {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-top: 0.25rem;
+	}
+	.testbot :is(.haupt, .neben) {
+		padding: 0.5rem 1.1rem;
+		border-radius: 999px;
+		font: inherit;
+		font-size: var(--sl-text-sm);
+		line-height: 1.4;
+		cursor: pointer;
+	}
+	.testbot .haupt {
+		border: 1px solid var(--swn-gelb);
+		background: var(--swn-gelb);
+		font-weight: 700;
+		color: var(--swn-braun);
+	}
+	.testbot .haupt:hover {
+		background: var(--swn-gelb-hover);
+	}
+	.testbot .haupt:is(:disabled, [aria-disabled='true']) {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+	.testbot .neben {
+		border: 1px solid var(--sl-color-gray-4);
+		background: transparent;
+		text-align: start;
+		color: var(--sl-color-gray-2);
+	}
+	.testbot .neben:hover {
+		border-color: var(--sl-color-gray-2);
+		color: var(--sl-color-white);
+	}
+	.testbot #status:empty {
+		display: none;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.testbot .wartet #status {
+			animation: testbot-warten 1.6s ease-in-out infinite alternate;
+		}
+		@keyframes testbot-warten {
+			from { opacity: 1; }
+			to { opacity: 0.55; }
+		}
+	}
+</style>

@@ -1,5 +1,6 @@
 /**
- * Prüft den fertigen Testbot so, wie er auf dem Server liegt (Webordner „vorschau“, Nachbarordner „vorschau-bot“).
+ * Prüft den fertigen Testbot so, wie er auf dem Server liegt (Webordner „vorschau“, Nachbarordner „vorschau-bot“),
+ * und am Ende die Skripte zugang.php und messen.php.
  * Statt der echten Claude-API antwortet ein nachgebauter Server. Das kostet nichts und braucht keinen Schlüssel.
  * Seiten und Abschnitte für die Prüfungen kommen aus dem Index, damit Textänderungen auf der Website nichts kaputt machen.
  *
@@ -7,16 +8,18 @@
  * Ein anderes PHP lässt sich mit der Umgebungsvariable PHP angeben.
  */
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { execFile, spawn } from 'node:child_process';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { after, before, beforeEach, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 
 const bot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const server = path.join(bot, 'paket/probe');
 const privat = path.join(server, 'vorschau-bot');
+const [PHP, ...PHP_ARGUMENTE] = (process.env.PHP ?? 'php').split(' ');
 const CODE = 'probe-code-123';
 const FRAGE = 'Dürfen wir vor der Grundschule Tempo 30 anordnen?';
 const WEBSITE = 'https://schulwegplan.de';
@@ -69,6 +72,7 @@ const ergebnis = async (werte) => {
 	const a = await fragen(werte);
 	return [a.status, a.art];
 };
+const skript = (argumente, umgebung = {}) => promisify(execFile)(PHP, [...PHP_ARGUMENTE, ...argumente], { env: { ...process.env, ...umgebung } });
 const suchergebnisse = (koerper) =>
 	koerper.messages.flatMap((m) => (Array.isArray(m.content) ? m.content : [])).flatMap((b) => (b.type === 'tool_result' && Array.isArray(b.content) ? b.content : [b])).filter((b) => b.type === 'search_result');
 const abschnitte = (koerper) => suchergebnisse(koerper).filter((b) => b.source.startsWith(WEBSITE));
@@ -97,8 +101,7 @@ before(async () => {
 
 	const port = 20000 + (process.pid % 20000);
 	adresse = `http://127.0.0.1:${port}/bot/frage.php`;
-	const [befehl, ...rest] = (process.env.PHP ?? 'php').split(' ');
-	php = spawn(befehl, [...rest, '-S', `127.0.0.1:${port}`, '-t', path.join(server, 'vorschau')], { stdio: process.env.PHP_AUSGABE ? 'inherit' : 'ignore' });
+	php = spawn(PHP, [...PHP_ARGUMENTE, '-S', `127.0.0.1:${port}`, '-t', path.join(server, 'vorschau')], { stdio: process.env.PHP_AUSGABE ? 'inherit' : 'ignore' });
 	for (let i = 0; i < 100; i++) {
 		if (await fetch(adresse).then(() => true, () => false)) return;
 		await new Promise((ok) => setTimeout(ok, 200));
@@ -219,7 +222,7 @@ test('macht aus Zitaten Links auf die richtigen Seiten', async () => {
 		{ titel: 'Kontakt', adresse: '/kontakt/' },
 	]);
 	assert.equal(a.kosten, 0.03 + KOSTEN_AUSWAHL); // 1.000 × 4 $ + 4.000 × 5 $ + 300 × 20 $ je Million
-	assert.deepEqual([a.modell, a.nachgesucht, a.gekuerzt], ['claude-opus-5-5', 0, false]);
+	assert.deepEqual([a.modell, a.vorauswahl, a.nachgesucht, a.gekuerzt], ['claude-opus-5-5', true, 0, false]);
 });
 
 test('kommt ohne die Auswahl aus, wenn sie fehlschlägt', async () => {
@@ -227,7 +230,8 @@ test('kommt ohne die Auswahl aus, wenn sie fehlschlägt', async () => {
 		auswahlen = [];
 		anfragen = [];
 		auswahl = panne;
-		assert.equal((await fragen({ frage: `Was steht auf der Website zu „${erster.pfad}“?` })).status, 200);
+		const a = await fragen({ frage: `Was steht auf der Website zu „${erster.pfad}“?` });
+		assert.deepEqual([a.status, a.vorauswahl], [200, false]);
 		assert.equal(auswahlen.length, 1, 'kein zweiter Versuch');
 		const funde = suchergebnisse(anfragen[0].koerper);
 		assert.equal(funde.find((f) => f.source === KATALOG).content.length, daten.bausteine.length, 'dann der ganze Katalog');
@@ -300,6 +304,7 @@ test('übersetzt Fehler der Claude-API in verständliche Meldungen', async () =>
 	const faelle = [
 		[fehler(401, 'authentication_error', 'invalid x-api-key'), 503, 'schluessel', 1],
 		[fehler(402, 'billing_error', 'billing'), 503, 'guthaben', 1],
+		[fehler(400, 'invalid_request_error', 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'), 503, 'guthaben', 1],
 		[fehler(400, 'invalid_request_error', 'You have reached your specified workspace API usage limits. You will regain access on 2027-01-01.'), 503, 'ausgabenlimit', 1],
 		[fehler(400, 'invalid_request_error', 'messages: something else'), 502, 'claude', 1],
 		[fehler(429, 'rate_limit_error', 'slow down'), 503, 'ausgelastet', 2],
@@ -358,8 +363,38 @@ test('speichert keine Fragen und Antworten', async () => {
 	assert.deepEqual(readdirSync(privat).sort(), ['bot.phar', 'config.php', 'daten']);
 });
 
-test('das Paket enthält keine Zugangsdaten aus dem Test', () => {
-	const c = readFileSync(path.join(bot, 'paket/server/config.php'), 'utf8');
-	assert.ok(!c.includes('probe-schluessel'));
-	assert.ok(existsSync(path.join(bot, 'paket/server/.htaccess')));
+test('das Paket kommt ohne Zugangsdaten, erst zugang.php schreibt sie hinein', async () => {
+	assert.deepEqual(readdirSync(path.join(bot, 'paket/server')).sort(), ['.htaccess', 'bot.phar']);
+
+	const ziel = path.join(server, 'zugang');
+	const zugang = async (ANTHROPIC_API_KEY, BOT_ZUGANGSCODE) => (await skript([path.join(bot, 'skripte/zugang.php'), ziel], { ANTHROPIC_API_KEY, BOT_ZUGANGSCODE })).stdout;
+	mkdirSync(ziel);
+	const code = `Rad'fahr "prüfung" \\n $x`;
+	const ausgabe = await zugang(' sk-ant-probe ', code);
+	assert.ok(!ausgabe.includes('sk-ant-probe') && !ausgabe.includes(code) && !ausgabe.includes('::'));
+	const { stdout } = await skript(['-r', `echo json_encode(require '${ziel}/config.php');`]);
+	assert.deepEqual(JSON.parse(stdout), { schluessel: 'sk-ant-probe', zugangscode: code });
+	assert.equal(statSync(path.join(ziel, 'config.php')).mode & 0o077, 0, 'nur für den eigenen Benutzer lesbar');
+	assert.match(await zugang('', 'kurz'), /^::notice .*ANTHROPIC_API_KEY fehlt, BOT_ZUGANGSCODE hat weniger als 8 Zeichen/);
+	assert.match(await zugang('geheim-123', code), /^::notice .*beginnt nicht mit „sk-ant-“\n$/);
+});
+
+test('messen.php stellt die Probefragen und schreibt einen Bericht', async () => {
+	const messen = (...was) => skript([path.join(bot, 'skripte/messen.php'), ...was], { ANTHROPIC_API_KEY: 'probe-schluessel', ANTHROPIC_BASE_URL: `http://127.0.0.1:${api.address().port}` });
+	const bericht = () => readFileSync(path.join(bot, 'paket/bericht.md'), 'utf8');
+
+	auswahl = wahl([erster.nr]);
+	assert.match((await messen('auswahl', '3')).stdout, /3 Fragen, 0 Fehler/);
+	assert.deepEqual([auswahlen.length, anfragen.length], [3, 0]);
+	assert.ok(bericht().includes(`Gewählt: ${erster.adresse}`));
+
+	antworten = [nachricht([text('Antwort. ', zitat(WEBSITE + erster.adresse)), text('Ende')])];
+	assert.match((await messen('claude-haiku-5-5', '2')).stdout, /2 Fragen, 0 Fehler/);
+	assert.equal(anfragen.length, 2);
+	assert.ok(bericht().includes('Antwort. [1] Ende'));
+
+	antworten = [fehler(400, 'invalid_request_error', 'So geht das nicht')];
+	await assert.rejects(messen('claude-opus-5-5'), { code: 1 });
+	assert.match(bericht(), /So geht das nicht[\s\S]*Abgebrochen:\*\* 3 Fehler in Folge/);
+	await assert.rejects(messen('claude-fable-5-2'), { code: 1 });
 });

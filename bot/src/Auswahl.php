@@ -5,15 +5,13 @@ declare(strict_types=1);
 namespace Schulwegplan\Testbot;
 
 use Anthropic\Client;
-use Anthropic\Core\Exceptions\APIException;
 use Anthropic\RequestOptions;
 
 /**
  * Sucht aus dem Inhaltsverzeichnis der Website heraus, was zur Frage passt.
  *
  * Das übernimmt ein kleines, günstiges Modell. Es versteht eine Frage auch dann, wenn sie kein Wort mit der Website
- * gemeinsam hat („Siebenjährige“ und „6–7 Jahre“) oder in einer anderen Sprache gestellt ist. Klappt die Auswahl
- * einmal nicht, bleibt die Wortsuche aus Suche.php.
+ * gemeinsam hat („Siebenjährige“ und „6–7 Jahre“) oder in einer anderen Sprache gestellt ist.
  */
 final class Auswahl
 {
@@ -53,16 +51,20 @@ final class Auswahl
     /** @param array<string, mixed> $index */
     public function __construct(private readonly Client $claude, private readonly array $index) {}
 
+    /** Kosten der letzten Auswahl in US-Dollar */
     public function kosten(): float
     {
         return $this->kosten;
     }
 
     /**
+     * Liefert die Nummern der Abschnitte und die Einträge aus dem Katalog, null bei einer unbrauchbaren Antwort.
+     *
      * @param list<array{frage: string, antwort: string}> $verlauf
      *
-     * @return array{abschnitte: list<int>, bausteine: list<array{adresse: string, titel: string, text: string}>}|null Nummern der Abschnitte
-     *                                                                                                                 und Einträge aus dem Katalog, null bei einem Fehler
+     * @return array{abschnitte: list<int>, bausteine: list<array{adresse: string, titel: string, text: string}>}|null
+     *
+     * @throws \Anthropic\Core\Exceptions\APIException
      */
     public function treffen(string $frage, array $verlauf): ?array
     {
@@ -71,24 +73,19 @@ final class Auswahl
             $gespraech .= "Frage davor:\n{$runde['frage']}\n\nAntwort darauf:\n" . mb_strimwidth($runde['antwort'], 0, 600, ' …') . "\n\n";
         }
 
-        try {
-            $antwort = $this->claude->messages->create(
-                model: self::MODELL,
-                maxTokens: 2000,
-                system: [
-                    ['type' => 'text', 'text' => self::ANWEISUNG],
-                    // Das Verzeichnis ist bei jeder Frage gleich. Claude merkt es sich fünf Minuten lang, das senkt die Kosten.
-                    ['type' => 'text', 'text' => $this->index['verzeichnis'], 'cacheControl' => ['type' => 'ephemeral']],
-                ],
-                messages: [['role' => 'user', 'content' => "{$gespraech}Frage:\n$frage"]],
-                outputConfig: ['effort' => 'low', 'format' => self::FORMAT],
-                requestOptions: RequestOptions::with(maxRetries: 0, transporter: new \GuzzleHttp\Client(['timeout' => 15, 'connect_timeout' => 5])),
-            );
-        } catch (APIException $e) {
-            error_log('Testbot: Auswahl nicht möglich, ' . $e::class);
-
-            return null;
-        }
+        $this->kosten = 0.0;
+        $antwort = $this->claude->messages->create(
+            model: self::MODELL,
+            maxTokens: 2000,
+            system: [
+                ['type' => 'text', 'text' => self::ANWEISUNG],
+                // Das Verzeichnis ist bei jeder Frage gleich. Claude merkt es sich fünf Minuten lang, das senkt die Kosten.
+                ['type' => 'text', 'text' => $this->index['verzeichnis'], 'cacheControl' => ['type' => 'ephemeral']],
+            ],
+            messages: [['role' => 'user', 'content' => "{$gespraech}Frage:\n$frage"]],
+            outputConfig: ['effort' => 'low', 'format' => self::FORMAT],
+            requestOptions: RequestOptions::with(maxRetries: 0, transporter: new \GuzzleHttp\Client(['timeout' => 15, 'connect_timeout' => 5])),
+        );
         $this->kosten = Modelle::kosten(self::MODELL, $antwort->usage);
 
         $wahl = null;

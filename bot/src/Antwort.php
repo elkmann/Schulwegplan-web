@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Schulwegplan\Testbot;
 
 use Anthropic\Client;
+use Anthropic\Core\Exceptions\APIException;
 
 /**
  * Stellt die Anfrage an Claude zusammen und macht aus der Antwort Textteile mit Quellen.
@@ -40,6 +41,8 @@ final class Antwort
     /** @var list<int> Nummern der Abschnitte, die Claude schon hat */
     private array $geliefert = [];
 
+    private bool $vorauswahl = false;
+
     private float $kosten = 0.0;
 
     /** @param array<string, mixed> $index */
@@ -54,7 +57,7 @@ final class Antwort
     /**
      * @param list<array{frage: string, antwort: string}> $verlauf
      *
-     * @return array{teile: list<array{text: string, quellen: list<int>}>, quellen: list<array{titel: string, adresse: string}>, kosten: float, nachgesucht: int, gekuerzt: bool}
+     * @return array{teile: list<array{text: string, quellen: list<int>}>, quellen: list<array{titel: string, adresse: string}>, kosten: float, vorauswahl: bool, nachgesucht: int, gekuerzt: bool}
      */
     public function geben(string $frage, array $verlauf, string $modell): array
     {
@@ -94,6 +97,7 @@ final class Antwort
             'teile' => $teile,
             'quellen' => $quellen,
             'kosten' => round($this->kosten, 6),
+            'vorauswahl' => $this->vorauswahl,
             'nachgesucht' => $nachgesucht,
             'gekuerzt' => 'max_tokens' === $antwort->stopReason,
         ];
@@ -116,8 +120,7 @@ final class Antwort
             $anfang = [];
         }
 
-        $auswahl = $this->auswahl->treffen($frage, $verlauf);
-        $this->kosten += $this->auswahl->kosten();
+        $auswahl = $this->auswaehlen($frage, $verlauf);
         $bausteine = $auswahl['bausteine'] ?? $this->index['bausteine']; // ohne Auswahl lieber der ganze Katalog
         $vorige = $verlauf ? $verlauf[array_key_last($verlauf)]['frage'] : '';
         $nachrichten[] = ['role' => 'user', 'content' => [
@@ -128,6 +131,27 @@ final class Antwort
         ]];
 
         return $nachrichten;
+    }
+
+    /**
+     * Klappt die Auswahl nicht, bleibt die Wortsuche.
+     *
+     * @param list<array{frage: string, antwort: string}> $verlauf
+     *
+     * @return array{abschnitte: list<int>, bausteine: list<array{adresse: string, titel: string, text: string}>}|null
+     */
+    private function auswaehlen(string $frage, array $verlauf): ?array
+    {
+        try {
+            $auswahl = $this->auswahl->treffen($frage, $verlauf);
+        } catch (APIException $e) {
+            error_log('Testbot: Auswahl nicht möglich, ' . $e->status . ' ' . $e::class);
+            $auswahl = null;
+        }
+        $this->vorauswahl = null !== $auswahl;
+        $this->kosten += $this->auswahl->kosten();
+
+        return $auswahl;
     }
 
     /**

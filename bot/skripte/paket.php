@@ -2,9 +2,9 @@
 
 /**
  * Baut das Paket für den Server nach bot/paket/server/:
- *   bot.phar    Programm, SDK und Textindex in einer Datei (das SDK allein hat über 4.000 Dateien)
- *   config.php  Schlüssel und Zugangscode aus den Umgebungsvariablen, leer, solange sie fehlen
- *   .htaccess   sperrt den Ordner zusätzlich, falls er doch einmal über das Web erreichbar ist
+ *   bot.phar   Programm, SDK und Textindex in einer Datei (das SDK allein hat über 4.000 Dateien)
+ *   .htaccess  sperrt den Ordner zusätzlich, falls er doch einmal über das Web erreichbar ist
+ * Schlüssel und Zugangscode kommen erst danach mit zugang.php dazu.
  *
  * Aufruf: php -d phar.readonly=0 bot/skripte/paket.php   (siehe bauen.sh)
  */
@@ -47,19 +47,6 @@ $phar->setStub('<?php http_response_code(404); __HALT_COMPILER();');
 $phar->stopBuffering();
 $phar->compressFiles(Phar::GZ);
 
-$config = [
-    'schluessel' => trim((string) getenv('ANTHROPIC_API_KEY')),
-    'zugangscode' => trim((string) getenv('BOT_ZUGANGSCODE')),
-];
-file_put_contents("$ziel/config.php", "<?php\n\nreturn " . var_export($config, true) . ";\n");
-chmod("$ziel/config.php", 0600);
 file_put_contents("$ziel/.htaccess", "Require all denied\n");
 
-printf(
-    "Paket: %d Dateien, %.1f MB, Index %.1f MB, Schlüssel %s, Zugangscode %s\n",
-    count($phar),
-    filesize("$ziel/bot.phar") / 1e6,
-    strlen($index) / 1e6,
-    '' === $config['schluessel'] ? 'fehlt' : 'vorhanden',
-    strlen($config['zugangscode']) >= 8 ? 'vorhanden' : 'fehlt oder kürzer als 8 Zeichen',
-);
+printf("Paket: %d Dateien, %.1f MB, Index %.1f MB\n", count($phar), filesize("$ziel/bot.phar") / 1e6, strlen($index) / 1e6);

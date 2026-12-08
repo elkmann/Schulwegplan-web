@@ -48,6 +48,6 @@ jobs:
       - name: Noch einmal mit PHP 8.5 prüfen, wie auf dem Server
         run: |
           docker pull -q php:8.5-cli
-          export PHP="docker run --rm --init --network host --user $(id -u):$(id -g) -v $PWD:$PWD php:8.5-cli php"
+          export PHP="docker run --rm --init --network host --user $(id -u):$(id -g) -v $PWD:$PWD -e ANTHROPIC_API_KEY -e ANTHROPIC_BASE_URL -e BOT_ZUGANGSCODE php:8.5-cli php"
           $PHP -v
           node --test 'bot/test/*.test.mjs'

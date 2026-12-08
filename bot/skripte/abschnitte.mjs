@@ -34,7 +34,7 @@ const entschluesseln = (t) =>
 		if (e[0] === '#') return String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10));
 		return ENTITAETEN[e.toLowerCase()] ?? ganz;
 	});
-const glaetten = (t) => entschluesseln(t).replace(/­/g, '').replace(/[\s ]+/g, ' ');
+const glaetten = (t) => entschluesseln(t).replace(/\u00AD/g, '').replace(/[\s\u00A0]+/g, ' ');
 
 const klassen = (n) => (n.attributes?.class ?? '').split(/\s+/);
 const weglassen = (n) =>
