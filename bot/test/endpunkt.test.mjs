@@ -2,7 +2,7 @@
  * Prüft den fertigen Testbot so, wie er auf dem Server liegt (Webordner „vorschau“, Nachbarordner „vorschau-bot“).
  * Statt der echten Claude-API antwortet ein nachgebauter Server. Das kostet nichts und braucht keinen Schlüssel.
  *
- * Aufruf nach paket.php: node --test bot/test/
+ * Aufruf nach paket.php: node --test 'bot/test/*.test.mjs'
  * Ein anderes PHP lässt sich mit der Umgebungsvariable PHP angeben.
  */
 import assert from 'node:assert/strict';

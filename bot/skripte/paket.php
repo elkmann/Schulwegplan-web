@@ -29,19 +29,20 @@ if (is_file("$ziel/bot.phar")) {
     unlink("$ziel/bot.phar");
 }
 
-$phar = new Phar("$ziel/bot.phar");
-$phar->startBuffering();
+// Alle Dateien in einem Durchgang packen: addFile() schreibt das Archiv bei jeder einzelnen Datei neu und braucht dafür Minuten
+$inhalt = ['index.json' => "$bot/paket/index.json", 'anweisung.md' => "$bot/anweisung.md"];
 foreach (['src', 'vendor'] as $ordner) {
     $dateien = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$bot/$ordner", FilesystemIterator::SKIP_DOTS));
     foreach ($dateien as $datei) {
         $pfad = $ordner . '/' . str_replace('\\', '/', $dateien->getSubPathname());
         if ('php' === $datei->getExtension() && !preg_match('#/(tests?|examples|docs|bin)/#i', $pfad)) {
-            $phar->addFile($datei->getPathname(), $pfad);
+            $inhalt[$pfad] = $datei->getPathname();
         }
     }
 }
-$phar->addFromString('index.json', $index);
-$phar->addFile("$bot/anweisung.md", 'anweisung.md');
+$phar = new Phar("$ziel/bot.phar");
+$phar->startBuffering();
+$phar->buildFromIterator(new ArrayIterator($inhalt));
 $phar->setStub('<?php http_response_code(404); __HALT_COMPILER();');
 $phar->stopBuffering();
 $phar->compressFiles(Phar::GZ);

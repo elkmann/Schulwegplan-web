@@ -12,7 +12,7 @@ node bot/skripte/abschnitte.mjs dist bot/paket/abschnitte.json
 php -d phar.readonly=0 bot/skripte/paket.php
 
 php bot/test/suche.php
-node --test bot/test/
+node --test 'bot/test/*.test.mjs'
 
 mkdir -p dist/bot
 cp bot/web/frage.php dist/bot/frage.php
