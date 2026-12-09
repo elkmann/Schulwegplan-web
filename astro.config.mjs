@@ -5,12 +5,24 @@ import starlight from '@astrojs/starlight';
 // Vorschau-Modus für die Testseite (neu.schulwegplan.de): VORSCHAU=1 → noindex + gesperrte robots.txt
 const VORSCHAU = process.env.VORSCHAU === '1';
 
+/**
+ * Testbot (bot/LIESMICH.md): Die Testseite /testbot/ gibt es nur in der Vorschau. In der Live-Fassung steckt nichts davon.
+ * @type {import('astro').AstroIntegration}
+ */
+const testbot = {
+	name: 'testbot',
+	hooks: {
+		'astro:config:setup': ({ injectRoute }) => injectRoute({ pattern: '/testbot', entrypoint: './src/testbot/Testseite.astro' }),
+	},
+};
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://schulwegplan.de',
 	output: 'static',
 	trailingSlash: 'always',
 	integrations: [
+		...(VORSCHAU ? [testbot] : []),
 		starlight({
 			title: 'SchulwegNAVI',
 			description:

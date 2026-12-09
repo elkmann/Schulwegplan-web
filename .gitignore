@@ -31,3 +31,7 @@ public/_pruefung/
 # Original-Bilder (werden von Claude verkleinert nach public/medien/)
 bilder-eingang/*
 !bilder-eingang/LIESMICH.md
+
+# Testbot: wird auf GitHub gebaut
+bot/vendor/
+bot/paket/

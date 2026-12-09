@@ -19,7 +19,7 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 - Astro 7 + Starlight, statischer Output (`output: 'static'`, `trailingSlash: 'always'`, Sprache `de`).
 - Node.js liegt unter `~/.local/node/bin`. Vor `npm`-Befehlen: `export PATH="$HOME/.local/node/bin:$PATH"`.
 - Entwicklung: `npm run dev` (http://localhost:4321), Build: `npm run build` → `dist/`.
-- Hosting: All-Inkl per FTP, gebaut und hochgeladen von der GitHub Action `.github/workflows/veroeffentlichen.yml` (Vorschau `neu.schulwegplan.de` automatisch, Live nur von Hand). schulwegplan.de ist seit dem 06.12.2026 live. Das DNS liegt bei Cloudflare ohne Proxy (Zone nicht löschen). Anleitung: `VEROEFFENTLICHUNG.md`. `VORSCHAU=1` beim Build sperrt Suchmaschinen aus. Zur Laufzeit gibt es keine Server-Abhängigkeit.
+- Hosting: All-Inkl per FTP, gebaut und hochgeladen von der GitHub Action `.github/workflows/veroeffentlichen.yml` (Vorschau `neu.schulwegplan.de` automatisch, Live nur von Hand). schulwegplan.de ist seit dem 06.12.2026 live. Das DNS liegt bei Cloudflare ohne Proxy (Zone nicht löschen). Anleitung: `VEROEFFENTLICHUNG.md`. `VORSCHAU=1` beim Build sperrt Suchmaschinen aus. Zur Laufzeit gibt es keine Server-Abhängigkeit, einzige Ausnahme ist der Testbot auf der Vorschau.
 
 ## Inhalte
 
@@ -56,6 +56,14 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 - `Kopfzeile.astro` (mit Handymenü für Seiten ohne Seitenleiste), `HandyMenueFuss.astro`, `Seitentitel.astro` (Brotkrümel, Bereichsfarbe, Zugangs-Badge) und `Fusszeile.astro` ersetzen die Starlight-Komponenten Header, MobileMenuFooter, PageTitle und Footer.
 - Für Inhalte (in `.mdx`-Seiten importierbar): `Zielgruppenkachel` + `Kachelraster`, `Schrittleiste` (Abläufe und Phasen), `Kernpunkte` („Auf einen Blick“), `Zitat`, `Downloadbox`, `NeuImNavi` (zuletzt aktualisierte Seiten), `Kompass` (gelbes Kompass-Icon), `BausteinKarte`.
 - Interaktivität nur als kleine Insel, wo sie wirklich nötig ist (z. B. der Filterkatalog).
+
+## Testbot (`bot/`)
+
+- Frage-und-Antwort-Hilfe mit der Claude-API, nur auf der Vorschau unter `/testbot/`. Aufbau, Einrichtung und Grenzen stehen in `bot/LIESMICH.md`.
+- **Die Live-Fassung enthält nichts davon.** Die Testseite bindet `astro.config.mjs` nur mit `VORSCHAU=1` ein, der Live-Lauf bricht ab, wenn Teile davon im Build liegen.
+- Auf diesem Rechner gibt es kein PHP und es wird keins installiert. Änderungen am Bot auf einem Zweig entwickeln und pushen, dort läuft „Testbot prüfen“.
+- **Jeder echte Aufruf der KI kostet Geld.** Der Lauf „Testbot messen“ startet nur nach Carstens Zustimmung. Die automatischen Prüfungen nutzen eine nachgebaute API.
+- Der Bot kennt nur, was im gebauten HTML steht. Geschützte Inhalte dürfen nie in seinen Textindex gelangen.
 
 ## Datenschutz und Sicherheit
 

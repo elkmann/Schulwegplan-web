@@ -1,0 +1,57 @@
+# Stellt dem Testbot Probefragen mit der echten KI. Das kostet Geld, deshalb läuft es nur von Hand.
+# Der Bericht steht danach in der Zusammenfassung des Laufs. Kosten je Frage: auswahl rund 0,1, Haiku unter 1, Opus 3 bis 6 US-Cent.
+# Bei 5 US-Dollar bricht die Messung von selbst ab.
+name: Testbot messen (kostet Geld)
+
+on:
+  workflow_dispatch:
+    inputs:
+      was:
+        description: 'Was messen?'
+        type: choice
+        options: [auswahl, claude-haiku-5-5, claude-opus-5-5]
+        default: auswahl
+      anzahl:
+        description: 'Wie viele Fragen? (0 = alle)'
+        default: '3'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testbot-messen
+
+jobs:
+  messen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Vorschau bauen
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VORSCHAU: '1'
+        run: npm run build
+
+      - name: Testbot bauen und prüfen
+        run: bash bot/skripte/bauen.sh
+
+      - name: Messen
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WAS: ${{ inputs.was }}
+          ANZAHL: ${{ inputs.anzahl }}
+        run: php bot/skripte/messen.php "$WAS" "$ANZAHL"
+
+      - name: Bericht zeigen
+        if: ${{ !cancelled() }}
+        run: cat bot/paket/bericht.md | tee -a "$GITHUB_STEP_SUMMARY"

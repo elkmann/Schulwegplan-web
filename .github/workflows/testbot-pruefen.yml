@@ -1,0 +1,53 @@
+# Baut und prüft die Website samt Testbot auf Entwicklungszweigen, ohne etwas zu veröffentlichen.
+# Auf main übernimmt das der Workflow „Website veröffentlichen“.
+name: Testbot prüfen
+
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testbot-pruefen-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Live-Fassung bauen, sie darf nichts vom Testbot enthalten
+        env:
+          VORSCHAU: '0'
+        run: |
+          npm run build
+          if grep -rli testbot dist; then echo "::error::Die Live-Fassung enthält Teile des Testbots."; exit 1; fi
+
+      - name: Vorschau bauen
+        env:
+          VORSCHAU: '1'
+        run: npm run build
+
+      - name: Testbot bauen und prüfen
+        run: bash bot/skripte/bauen.sh
+
+      - name: Noch einmal mit PHP 8.5 prüfen, wie auf dem Server
+        run: |
+          docker pull -q php:8.5-cli
+          export PHP="docker run --rm --init --network host --user $(id -u):$(id -g) -v $PWD:$PWD -e ANTHROPIC_API_KEY -e ANTHROPIC_BASE_URL -e BOT_ZUGANGSCODE php:8.5-cli php"
+          $PHP -v
+          node --test 'bot/test/*.test.mjs'

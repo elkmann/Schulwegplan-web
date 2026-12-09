@@ -1,6 +1,6 @@
 # Veröffentlichung schulwegplan.de
 
-Stand: 07.12.2026
+Stand: 09.12.2026
 
 Die Website wird auf GitHub gebaut und per verschlüsseltem FTP auf den All-Inkl-Webspace geladen.
 Es gibt zwei Ziele:
@@ -30,6 +30,7 @@ Tatsächliche Ordnerstruktur auf dem Webspace (geprüft am 06.12.2026) – der F
 ```
 /neu.schulwegplan.de/      ← Wurzel des FTP-Zugangs für GitHub
    ├── vorschau/           ← neu.schulwegplan.de
+   ├── vorschau-bot/       ← Programm des Testbots, nicht über das Web erreichbar (legt der Workflow an)
    └── live/               ← schulwegplan.de und www.schulwegplan.de
 ```
 
@@ -67,6 +68,8 @@ GitHub → Repo → **Settings** → **Secrets and variables** → **Actions** �
 Aus Sicht des FTP-Benutzers ist `/neu.schulwegplan.de/` die Wurzel. Der Workflow bricht ab, wenn ein Zielordner leer oder `/` ist, damit `--delete` nie den ganzen Bereich leert.
 
 Claude trägt diese Werte nicht selbst ein. Zugangsdaten und Schlüssel gibst nur du ein.
+
+Für den Testbot auf der Vorschau gibt es zwei weitere Einträge, `ANTHROPIC_API_KEY` und `BOT_ZUGANGSCODE`. Die Anleitung steht in [bot/LIESMICH.md](bot/LIESMICH.md). Ohne sie läuft alles andere wie gewohnt.
 
 ### 5. Erster Lauf
 
