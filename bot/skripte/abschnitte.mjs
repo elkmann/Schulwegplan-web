@@ -270,7 +270,7 @@ export async function abschnitteAus(dist) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const dist = process.argv[2] ?? 'dist';
-	const ziel = process.argv[3] ?? 'bot/daten/abschnitte.json';
+	const ziel = process.argv[3] ?? 'bot/paket/abschnitte.json';
 	const d = await abschnitteAus(dist);
 	if (d.abschnitte.length < 100 || d.bausteine.length < 10) throw new Error(`Zu wenig Inhalt gefunden (${d.abschnitte.length} Abschnitte, ${d.bausteine.length} Bausteine). Ist ${dist}/ vollständig gebaut?`);
 	await mkdir(path.dirname(ziel), { recursive: true });
