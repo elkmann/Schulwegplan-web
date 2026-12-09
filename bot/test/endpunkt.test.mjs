@@ -393,6 +393,11 @@ test('messen.php stellt die Probefragen und schreibt einen Bericht', async () =>
 	assert.equal(anfragen.length, 2);
 	assert.ok(bericht().includes('Antwort. [1] Ende'));
 
+	anfragen = [];
+	await messen('claude-opus-5-5', '10', '0.1'); // jede Frage kostet hier gut 3 US-Cent
+	assert.equal(anfragen.length, 3);
+	assert.match(bericht(), /3 Fragen, 0 Fehler[\s\S]*Höchstbetrag von 0\.1 US-Dollar erreicht/);
+
 	antworten = [fehler(400, 'invalid_request_error', 'So geht das nicht')];
 	await assert.rejects(messen('claude-opus-5-5'), { code: 1 });
 	assert.match(bericht(), /So geht das nicht[\s\S]*Abgebrochen:\*\* 3 Fehler in Folge/);

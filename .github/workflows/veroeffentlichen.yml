@@ -106,6 +106,7 @@ jobs:
             set ssl:verify-certificate yes;
             set net:max-retries 3;
             mirror --reverse --delete --verbose=1 --exclude ^daten/ bot/paket/server/ ${FTP_ORDNER%/}-bot;
+            cls -l ${FTP_ORDNER%/}-bot/;
             bye
           "
 

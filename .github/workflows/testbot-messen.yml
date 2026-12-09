@@ -1,6 +1,5 @@
 # Stellt dem Testbot Probefragen mit der echten KI. Das kostet Geld, deshalb läuft es nur von Hand.
 # Der Bericht steht danach in der Zusammenfassung des Laufs. Kosten je Frage: auswahl rund 0,1, Haiku unter 1, Opus 3 bis 6 US-Cent.
-# Bei 5 US-Dollar bricht die Messung von selbst ab.
 name: Testbot messen (kostet Geld)
 
 on:
@@ -14,6 +13,9 @@ on:
       anzahl:
         description: 'Wie viele Fragen? (0 = alle)'
         default: '3'
+      hoechstens:
+        description: 'Höchstbetrag in US-Dollar (mit Punkt, z. B. 0.5), dann bricht die Messung ab'
+        default: '1'
 
 permissions:
   contents: read
@@ -50,7 +52,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           WAS: ${{ inputs.was }}
           ANZAHL: ${{ inputs.anzahl }}
-        run: php bot/skripte/messen.php "$WAS" "$ANZAHL"
+          HOECHSTENS: ${{ inputs.hoechstens }}
+        run: php bot/skripte/messen.php "$WAS" "$ANZAHL" "$HOECHSTENS"
 
       - name: Bericht zeigen
         if: ${{ !cancelled() }}

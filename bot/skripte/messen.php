@@ -4,7 +4,7 @@
  * Stellt die Probefragen der echten KI und schreibt einen Bericht nach bot/paket/bericht.md.
  * Das kostet Geld und läuft deshalb nur von Hand über den Workflow „Testbot messen“.
  *
- * Aufruf nach bauen.sh: ANTHROPIC_API_KEY=… php bot/skripte/messen.php <was> [wie viele Fragen, sonst alle]
+ * Aufruf nach bauen.sh: ANTHROPIC_API_KEY=… php bot/skripte/messen.php <was> [wie viele Fragen, 0 = alle] [Höchstbetrag in US-Dollar, sonst 1]
  *   auswahl           nur die Vorauswahl der Abschnitte zu fragen.json, rund 0,1 US-Cent je Frage
  *   claude-haiku-5-5  Antworten auf fragen.json und grenzfaelle.json, unter 1 US-Cent je Frage
  *   claude-opus-5-5   dasselbe mit Opus, 3 bis 6 US-Cent je Frage
@@ -20,8 +20,7 @@ use Schulwegplan\Testbot\Auswahl;
 use Schulwegplan\Testbot\Modelle;
 use Schulwegplan\Testbot\Suche;
 
-const HOECHSTENS = 5.0; // US-Dollar je Lauf, dann ist Schluss
-const FEHLER_IN_FOLGE = 3;
+const FEHLER_IN_FOLGE = 3; // danach bricht die Messung ab
 
 $bot = dirname(__DIR__);
 require "$bot/vendor/autoload.php";
@@ -36,6 +35,7 @@ if ('' === $schluessel || ('auswahl' !== $was && !isset(Modelle::LISTE[$was]))) 
 $lesen = static fn (string $datei): array => json_decode((string) file_get_contents("$bot/$datei"), true, flags: JSON_THROW_ON_ERROR);
 $index = $lesen('paket/index.json');
 $fragen = [...$lesen('test/fragen.json'), ...('auswahl' === $was ? [] : $lesen('test/grenzfaelle.json'))];
+$hoechstens = (float) ($argv[3] ?? 1);
 $alle = count($fragen);
 $anzahl = (int) ($argv[2] ?? 0);
 $anzahl = $anzahl > 0 && $anzahl < $alle ? $anzahl : $alle;
@@ -107,12 +107,13 @@ $messen = 'auswahl' === $was
     };
 
 $bericht = '';
-$kosten = 0.0;
+$kosten = $teuerste = 0.0;
 $zeiten = [];
 $treffer = $bewertet = $fehler = $inFolge = 0;
 foreach ($fragen as $nr => $f) {
-    if ($kosten >= HOECHSTENS || $inFolge >= FEHLER_IN_FOLGE) {
-        $bericht .= "\n**Abgebrochen:** " . ($inFolge ? "$inFolge Fehler in Folge" : HOECHSTENS . ' US-Dollar erreicht') . ".\n";
+    // Angehalten wird so, dass auch die nächste Frage noch in den Höchstbetrag passt
+    if ($kosten + $teuerste > $hoechstens || $inFolge >= FEHLER_IN_FOLGE) {
+        $bericht .= "\n**Abgebrochen:** " . ($inFolge >= FEHLER_IN_FOLGE ? "$inFolge Fehler in Folge" : "Höchstbetrag von $hoechstens US-Dollar erreicht") . ".\n";
         break;
     }
     $start = microtime(true);
@@ -127,6 +128,7 @@ foreach ($fragen as $nr => $f) {
     }
     $sekunden = microtime(true) - $start;
     $kosten += $m['kosten'];
+    $teuerste = max($teuerste, $m['kosten']);
     $zeiten[] = $sekunden;
     $bewertet += (int) (null !== $m['treffer']);
     $treffer += (int) $m['treffer'];

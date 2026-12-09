@@ -67,7 +67,7 @@ GitHub → **Actions** → „Website veröffentlichen“ → **Run workflow** �
 | Kosten je Frage (geschätzt, noch nicht gemessen) | Opus 3 bis 6 US-Cent, Haiku unter 1 US-Cent. Die Testseite zeigt den Betrag zu jeder Antwort. |
 | Fragen | höchstens 100 am Tag für alle zusammen, höchstens 600 Zeichen je Frage |
 | Falsche Zugangscodes | nach 20 in einer Stunde ist der Bot bis zur nächsten vollen Stunde gesperrt |
-| Messlauf | bricht bei 5 US-Dollar ab |
+| Messlauf | bricht beim Höchstbetrag ab, den man beim Start wählt (voreingestellt 1 US-Dollar) |
 | Ausgabenlimit | stellst du im Claude-Konto ein |
 
 ## Abschalten
