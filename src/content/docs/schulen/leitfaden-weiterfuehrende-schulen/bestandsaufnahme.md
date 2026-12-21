@@ -45,6 +45,8 @@ Die Schule kann verschiedene Bausteine kombinieren, um ein umfassendes Bild zu e
 | **Erreichbarkeitsanalyse** | Kartierung der Einzugsbereiche (z.B. "Wer wohnt im 15-Minuten-Radius zu Fuß/Rad?"). | Aufzeigen von Potenzialen für den Umstieg vom Auto auf aktive Mobilität10101010.+2 |
 | **Unfalldatenanalyse** | Auswertung der Unfallatlas-Daten in Kooperation mit der Polizei. | Identifikation von realen Gefahrenschwerpunkten im Umfeld11111111.+2 |
 
+Für die Verkehrsmittel-Erhebung gibt es die [Schulweg-Abfrage](https://modalsplit.schulwegplan.de/): Die Klassen zählen per Handzeichen oder Strichliste, die Lehrkräfte tragen die Zahlen ein, und die Schule sieht aktiven Anteil und Elterntaxi-Quote sofort.
+
 ## 4. Workshop-Design: "Kiez-Detektive"
 
 Um Jugendliche aktiv einzubinden, empfiehlt sich ein interaktiver Workshop zur Bestandsaufnahme.

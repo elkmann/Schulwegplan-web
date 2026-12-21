@@ -33,6 +33,8 @@ Gemessen wird mit **zwei Kennzahlen**, einmal vor den Maßnahmen und danach einm
 
 Beide Erhebungen kosten wenig Zeit, lassen sich jedes Jahr wiederholen und sind über Schulen hinweg vergleichbar. Auf breite Eltern- oder Schülerbefragungen wird bewusst verzichtet: Sie zeigen über Schulen und Kommunen hinweg nahezu gleiche Muster, wecken Erwartungen und erzeugen lange Wunschlisten. Rückmeldungen von Eltern und Kindern kommen über Planungswerkstatt, Wirkstatt, Begehung und Schulteam.
 
+Beide Kennzahlen liefert die [Schulweg-Abfrage](https://modalsplit.schulwegplan.de/). Schulen zählen dort in den Klassen. Kommunen, Kreise und Länder bekommen auf Anfrage einen Lesezugang für die Schulen in ihrem Gebiet.
+
 ## Organisation der Evaluation
 
 ### Kommunale Ebene
