@@ -101,7 +101,9 @@ before(async () => {
 
 	const port = 20000 + (process.pid % 20000);
 	adresse = `http://127.0.0.1:${port}/bot/frage.php`;
-	php = spawn(PHP, [...PHP_ARGUMENTE, '-S', `127.0.0.1:${port}`, '-t', path.join(server, 'vorschau')], { stdio: process.env.PHP_AUSGABE ? 'inherit' : 'ignore' });
+	// Der eingebaute Server nutzt OPcache. Ohne diese Einstellung gilt eine neu geschriebene config.php erst bis zu 2 Sekunden später.
+	const opcache = ['-d', 'opcache.validate_timestamps=1', '-d', 'opcache.revalidate_freq=0'];
+	php = spawn(PHP, [...PHP_ARGUMENTE, ...opcache, '-S', `127.0.0.1:${port}`, '-t', path.join(server, 'vorschau')], { stdio: process.env.PHP_AUSGABE ? 'inherit' : 'ignore' });
 	for (let i = 0; i < 100; i++) {
 		if (await fetch(adresse).then(() => true, () => false)) return;
 		await new Promise((ok) => setTimeout(ok, 200));
@@ -323,8 +325,9 @@ test('übersetzt Fehler der Claude-API in verständliche Meldungen', async () =>
 });
 
 test('sieht eine geänderte config.php sofort, auch wenn OPcache sie schon kennt', async () => {
-	// OPcache nimmt eine PHP-Datei erst auf, wenn sie mindestens 2 Sekunden alt ist, und schaut danach nur alle 2 Sekunden nach,
-	// ob sie sich geändert hat. Die Prüfungen schreiben config.php laufend neu und erwarten die neue Fassung sofort.
+	// OPcache nimmt eine PHP-Datei erst auf, wenn sie mindestens 2 Sekunden alt ist, und schaut danach üblicherweise nur alle
+	// 2 Sekunden nach, ob sie sich geändert hat. Die Prüfungen schreiben config.php laufend neu und erwarten die neue Fassung sofort.
+	// Ohne revalidate_freq=0 beim Start des Servers ging hier die nächste Anfrage noch an die alte Adresse (Lauf vom 21.12.2026).
 	const vorhin = new Date(Date.now() - 60_000);
 	utimesSync(path.join(privat, 'config.php'), vorhin, vorhin);
 	assert.equal((await fragen()).status, 200);
