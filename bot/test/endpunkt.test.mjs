@@ -85,6 +85,8 @@ before(async () => {
 	copyFileSync(path.join(bot, 'paket/server/bot.phar'), path.join(privat, 'bot.phar'));
 
 	api = createServer((req, res) => {
+		// Ohne setEncoding würde jedes Datenpaket einzeln gelesen. Ein Umlaut oder Strich an der Paketgrenze würde dann zu zwei Ersatzzeichen.
+		req.setEncoding('utf8');
 		let roh = '';
 		req.on('data', (d) => (roh += d));
 		req.on('end', () => {
