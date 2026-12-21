@@ -9,7 +9,7 @@
  */
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { after, before, beforeEach, test } from 'node:test';
@@ -318,6 +318,16 @@ test('übersetzt Fehler der Claude-API in verständliche Meldungen', async () =>
 		assert.deepEqual([a.status, a.art, anfragen.length], [status, art, versuche], JSON.stringify(antwort));
 		assert.ok(a.fehler.length > 20 && !a.fehler.includes('probe-schluessel'));
 	}
+	config({ adresse: 'http://127.0.0.1:9' });
+	assert.deepEqual(await ergebnis(), [504, 'verbindung']);
+});
+
+test('sieht eine geänderte config.php sofort, auch wenn OPcache sie schon kennt', async () => {
+	// OPcache nimmt eine PHP-Datei erst auf, wenn sie mindestens 2 Sekunden alt ist, und schaut danach nur alle 2 Sekunden nach,
+	// ob sie sich geändert hat. Die Prüfungen schreiben config.php laufend neu und erwarten die neue Fassung sofort.
+	const vorhin = new Date(Date.now() - 60_000);
+	utimesSync(path.join(privat, 'config.php'), vorhin, vorhin);
+	assert.equal((await fragen()).status, 200);
 	config({ adresse: 'http://127.0.0.1:9' });
 	assert.deepEqual(await ergebnis(), [504, 'verbindung']);
 });
