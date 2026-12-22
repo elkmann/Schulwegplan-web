@@ -57,7 +57,7 @@ Unter [modalsplit.schulwegplan.de](https://modalsplit.schulwegplan.de/) betreibe
 
 Es gibt keine Benutzerkonten und keine Namen von Kindern oder Lehrkräften. Gespeichert werden nur:
 
-- zur Schule: Name, Gemeinde (amtlicher Gemeindeschlüssel) und Schulform,
+- zur Schule: Name, Gemeinde (amtlicher Gemeindeschlüssel), Schulform und, wenn sie aus der amtlichen Schulliste gewählt wurde, die Schulnummer,
 - zu jeder Erhebungsrunde: Titel, Art (Stichtag oder Woche) und Datum,
 - zu jeder Klasse: Bezeichnung (zum Beispiel „3b“), freiwillig die Jahrgangsstufe und die Zahl der Kinder,
 - je Klasse und Tag: wie viele Kinder zu Fuß, mit Rad, Roller, Bus, Bahn oder Auto gekommen sind,
@@ -74,16 +74,17 @@ Wenn ich eine Anfrage freigebe oder ablehne, wird sie aus der Datenbank gelösch
 
 ### Zugangscodes
 
-Statt Konten gibt es Zugangscodes. Der Code für die Koordination der Schule, die Lesecodes für Kommunen, Kreise und Länder und der Code für die Verwaltung werden nur als SHA-256-Hash gespeichert, nicht im Klartext. Der Code für die Lehrkräfte ist lesbar gespeichert, damit die Koordination ihn jederzeit wieder anzeigen kann. Sie kann ihn auch jederzeit durch einen neuen ersetzen. Lesecodes kann ich sperren oder durch neue ersetzen.
+Statt Konten gibt es Zugangscodes. Der Code für die Koordination der Schule, die Lesecodes für Kommunen, Kreise und Länder und der Code für die Verwaltung werden nur als SHA-256-Hash gespeichert, nicht im Klartext. Der Code für die Lehrkräfte ist lesbar gespeichert, damit die Koordination ihn jederzeit wieder anzeigen kann. Sie kann ihn auch jederzeit durch einen neuen ersetzen. Lesecodes kann ich sperren oder durch neue ersetzen. Verliert eine Schule den Code für die Koordination, bekommt sie von mir einen neuen, sobald ich geprüft habe, dass die Anfrage von der Schule kommt.
 
 Der Code steht in der Adresse hinter dem Zeichen „#“. Dieser Teil wird nicht an den Webserver übertragen und steht deshalb nicht in dessen Logfiles. Zur Prüfung geht der Code verschlüsselt an die Datenbank. In deinem Browserverlauf bleibt die Adresse mit dem Code erhalten. Denk daran, wenn du ein Gerät mit anderen teilst.
 
 ### Wer was sieht
 
 - Koordination und Lehrkräfte einer Schule sehen die Zahlen ihrer eigenen Schule.
+- Dass eine Schule angemeldet ist, ist öffentlich sichtbar: Wer bei der Anmeldung eine Kommune auswählt, sieht dort, welche Schulen schon mitmachen. So wird keine Schule doppelt angemeldet. Zahlen stehen dort nicht. Schulen, die ihren Namen selbst eingegeben haben, erscheinen erst nach meiner Freigabe.
 - Neue Schulen prüfe ich. Erst nach meiner Freigabe gehen ihre Zahlen in die Lesezugänge und in die öffentlichen Summen ein.
 - Kommunen, Kreise und Länder können mit einem Lesecode, den ich nach Prüfung an die zuständige Stelle vergebe, die Ergebnisse der freigegebenen Schulen in ihrem Gebiet einzeln und mit dem Namen der Schule sehen. Einzelne Klassen sehen sie nicht.
-- Die öffentliche Übersicht zeigt nur Summen, keine einzelnen Schulen. Eine Summe erscheint erst, wenn mindestens drei Schulen gezählt haben. Das gilt für ganz Deutschland ebenso wie für jedes Land, jeden Kreis und jede Kommune.
+- Die öffentliche Übersicht zeigt Ergebnisse nur als Summen, nicht für einzelne Schulen. Eine Summe erscheint erst, wenn mindestens drei Schulen gezählt haben. Das gilt für ganz Deutschland ebenso wie für jedes Land, jeden Kreis und jede Kommune.
 - Ich selbst sehe in der Verwaltung alle angemeldeten Schulen, die vergebenen Lesezugänge und die offenen Anfragen, um die Abfrage zu betreuen.
 
 ### Datenbank bei Supabase
