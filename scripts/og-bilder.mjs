@@ -1,5 +1,5 @@
 /**
- * Erzeugt die Vorschaubilder (mit dem Kopfbild der Startseite) für soziale Medien (Open Graph, 1200×630) je Bereich:
+ * Erzeugt die Vorschaubilder (mit der Gruppenzeichnung) für soziale Medien (Open Graph, 1200×630) je Bereich:
  * public/medien/og/<bereich>.png
  * Aufruf (einmalig bzw. bei Designänderungen): node scripts/og-bilder.mjs
  * Text in Helvetica Neue (Systemschrift macOS); die Bilder werden committet.
