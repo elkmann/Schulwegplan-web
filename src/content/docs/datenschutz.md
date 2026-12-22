@@ -6,7 +6,7 @@ reihenfolge: 91
 parent: "startseite"
 zugang: offen
 tags: []
-aktualisiert: 2026-12-21
+aktualisiert: 2026-12-22
 quelle:
   notionId: "2c771820f86181ddae7fee68c472e1b7"
 ---
@@ -61,7 +61,8 @@ Es gibt keine Benutzerkonten und keine Namen von Kindern oder Lehrkräften. Gesp
 - zu jeder Erhebungsrunde: Titel, Art (Stichtag oder Woche) und Datum,
 - zu jeder Klasse: Bezeichnung (zum Beispiel „3b“), freiwillig die Jahrgangsstufe und die Zahl der Kinder,
 - je Klasse und Tag: wie viele Kinder zu Fuß, mit Rad, Roller, Bus, Bahn oder Auto gekommen sind,
-- wann ein Eintrag angelegt und zuletzt geändert wurde.
+- wann ein Eintrag angelegt und zuletzt geändert wurde,
+- wann und in welcher Fassung die Koordination der Schule die Nutzungsbedingungen akzeptiert hat, nicht welche Person.
 
 Bitte trag bei Runden und Klassen keine Namen von Personen ein.
 
@@ -69,7 +70,7 @@ Bitte trag bei Runden und Klassen keine Namen von Personen ein.
 
 Kommunen, Kreise und Länder können auf der Seite „Für Kommunen“ einen Lesezugang anfragen. Gespeichert werden dabei das Gebiet, die Bezeichnung der Stelle, die angegebene E-Mail-Adresse und der Zeitpunkt der Anfrage. Ich nutze diese Angaben nur, um zu prüfen, ob die Anfrage von der zuständigen Stelle kommt, und um sie zu beantworten.
 
-Wenn ich eine Anfrage freigebe oder ablehne, wird sie aus der Datenbank gelöscht. Bleibt sie offen, wird sie spätestens nach 90 Tagen automatisch gelöscht. Zu einem freigegebenen Zugang bleiben das Gebiet, die Bezeichnung der Stelle, das Datum und der Hash des Lesecodes gespeichert, nicht die E-Mail-Adresse. Die Einladung mit dem Lesecode schicke ich aus meinem E-Mail-Postfach. Dafür gilt der Abschnitt [Kontakt per E-Mail](#kontakt-per-e-mail).
+Wenn ich eine Anfrage freigebe oder ablehne, wird sie aus der Datenbank gelöscht. Bleibt sie offen, wird sie spätestens nach 90 Tagen automatisch gelöscht. Zu einem freigegebenen Zugang bleiben das Gebiet, die Bezeichnung der Stelle, das Datum, der Hash des Lesecodes und der Zeitpunkt, zu dem die Nutzungsbedingungen akzeptiert wurden, gespeichert, nicht die E-Mail-Adresse. Die Einladung mit dem Lesecode schicke ich aus meinem E-Mail-Postfach. Dafür gilt der Abschnitt [Kontakt per E-Mail](#kontakt-per-e-mail).
 
 ### Zugangscodes
 
@@ -80,7 +81,8 @@ Der Code steht in der Adresse hinter dem Zeichen „#“. Dieser Teil wird nicht
 ### Wer was sieht
 
 - Koordination und Lehrkräfte einer Schule sehen die Zahlen ihrer eigenen Schule.
-- Kommunen, Kreise und Länder können mit einem Lesecode, den ich nach Prüfung an die zuständige Stelle vergebe, die Ergebnisse der Schulen in ihrem Gebiet einzeln und mit dem Namen der Schule sehen. Einzelne Klassen sehen sie nicht.
+- Neue Schulen prüfe ich. Erst nach meiner Freigabe gehen ihre Zahlen in die Lesezugänge und in die öffentlichen Summen ein.
+- Kommunen, Kreise und Länder können mit einem Lesecode, den ich nach Prüfung an die zuständige Stelle vergebe, die Ergebnisse der freigegebenen Schulen in ihrem Gebiet einzeln und mit dem Namen der Schule sehen. Einzelne Klassen sehen sie nicht.
 - Die öffentliche Übersicht zeigt nur Summen, keine einzelnen Schulen. Eine Summe erscheint erst, wenn mindestens drei Schulen gezählt haben. Das gilt für ganz Deutschland ebenso wie für jedes Land, jeden Kreis und jede Kommune.
 - Ich selbst sehe in der Verwaltung alle angemeldeten Schulen, die vergebenen Lesezugänge und die offenen Anfragen, um die Abfrage zu betreuen.
 
@@ -96,7 +98,7 @@ Die Daten bleiben gespeichert, solange die Schule die Abfrage nutzt. Die Koordin
 
 ### Cookies, Speicher im Browser und Schriften
 
-Die Schulweg-Abfrage setzt keine Cookies, nutzt kein Tracking und speichert nichts dauerhaft in deinem Browser. Schriften, Bilder und Programmcode liegen auf dem Server bei All-Inkl. Außer der Datenbank bei Supabase wird nichts von fremden Servern geladen.
+Die Schulweg-Abfrage setzt keine Cookies und nutzt kein Tracking. Hast du die [Nutzungsbedingungen](https://modalsplit.schulwegplan.de/#/nutzungsbedingungen) akzeptiert, merkt sich dein Browser das lokal (Local Storage): die Fassung und einen gekürzten Hash deines Zugangscodes, nicht den Code selbst. Diese Angaben werden nicht übertragen, und du kannst sie jederzeit über die Browsereinstellungen löschen. Sie sind nötig, damit du nicht bei jedem Öffnen neu zustimmen musst (§ 25 Abs. 2 Nr. 2 TDDDG). Schriften, Bilder und Programmcode liegen auf dem Server bei All-Inkl. Außer der Datenbank bei Supabase wird nichts von fremden Servern geladen.
 
 ### Rechtsgrundlage
 
