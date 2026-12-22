@@ -65,18 +65,24 @@ Es gibt keine Benutzerkonten und keine Namen von Kindern oder Lehrkräften. Gesp
 
 Bitte trag bei Runden und Klassen keine Namen von Personen ein.
 
+### Anfragen für einen Lesezugang
+
+Kommunen, Kreise und Länder können auf der Seite „Für Kommunen“ einen Lesezugang anfragen. Gespeichert werden dabei das Gebiet, die Bezeichnung der Stelle, die angegebene E-Mail-Adresse und der Zeitpunkt der Anfrage. Ich nutze diese Angaben nur, um zu prüfen, ob die Anfrage von der zuständigen Stelle kommt, und um sie zu beantworten.
+
+Wenn ich eine Anfrage freigebe oder ablehne, wird sie aus der Datenbank gelöscht. Bleibt sie offen, wird sie spätestens nach 90 Tagen automatisch gelöscht. Zu einem freigegebenen Zugang bleiben das Gebiet, die Bezeichnung der Stelle, das Datum und der Hash des Lesecodes gespeichert, nicht die E-Mail-Adresse. Die Einladung mit dem Lesecode schicke ich aus meinem E-Mail-Postfach. Dafür gilt der Abschnitt [Kontakt per E-Mail](#kontakt-per-e-mail).
+
 ### Zugangscodes
 
-Statt Konten gibt es Zugangscodes. Der Code für die Koordination der Schule, die Lesecodes für Kommunen, Kreise und Länder und der Code für die Verwaltung werden nur als SHA-256-Hash gespeichert, nicht im Klartext. Der Code für die Lehrkräfte ist lesbar gespeichert, damit die Koordination ihn jederzeit wieder anzeigen kann. Sie kann ihn auch jederzeit durch einen neuen ersetzen.
+Statt Konten gibt es Zugangscodes. Der Code für die Koordination der Schule, die Lesecodes für Kommunen, Kreise und Länder und der Code für die Verwaltung werden nur als SHA-256-Hash gespeichert, nicht im Klartext. Der Code für die Lehrkräfte ist lesbar gespeichert, damit die Koordination ihn jederzeit wieder anzeigen kann. Sie kann ihn auch jederzeit durch einen neuen ersetzen. Lesecodes kann ich sperren oder durch neue ersetzen.
 
 Der Code steht in der Adresse hinter dem Zeichen „#“. Dieser Teil wird nicht an den Webserver übertragen und steht deshalb nicht in dessen Logfiles. Zur Prüfung geht der Code verschlüsselt an die Datenbank. In deinem Browserverlauf bleibt die Adresse mit dem Code erhalten. Denk daran, wenn du ein Gerät mit anderen teilst.
 
 ### Wer was sieht
 
 - Koordination und Lehrkräfte einer Schule sehen die Zahlen ihrer eigenen Schule.
-- Kommunen, Kreise und Länder können mit einem Lesecode, den ich vergebe, die Ergebnisse der Schulen in ihrem Gebiet einzeln sehen.
+- Kommunen, Kreise und Länder können mit einem Lesecode, den ich nach Prüfung an die zuständige Stelle vergebe, die Ergebnisse der Schulen in ihrem Gebiet einzeln und mit dem Namen der Schule sehen. Einzelne Klassen sehen sie nicht.
 - Die öffentliche Übersicht zeigt nur Summen, keine einzelnen Schulen. Eine Summe erscheint erst, wenn mindestens drei Schulen gezählt haben. Das gilt für ganz Deutschland ebenso wie für jedes Land, jeden Kreis und jede Kommune.
-- Ich selbst sehe in der Verwaltung alle angemeldeten Schulen, um die Abfrage zu betreuen.
+- Ich selbst sehe in der Verwaltung alle angemeldeten Schulen, die vergebenen Lesezugänge und die offenen Anfragen, um die Abfrage zu betreuen.
 
 ### Datenbank bei Supabase
 
@@ -94,7 +100,7 @@ Die Schulweg-Abfrage setzt keine Cookies, nutzt kein Tracking und speichert nich
 
 ### Rechtsgrundlage
 
-Die eingetragenen Zahlen beziehen sich auf Klassen, nicht auf einzelne Kinder. Soweit trotzdem personenbezogene Daten anfallen, etwa in den Protokollen, ist die Rechtsgrundlage mein berechtigtes Interesse, Schulen ein einfaches Werkzeug für die Erhebung bereitzustellen, anonyme Vergleichswerte zu bilden und die Abfrage sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO).
+Die eingetragenen Zahlen beziehen sich auf Klassen, nicht auf einzelne Kinder. Soweit trotzdem personenbezogene Daten anfallen, etwa in den Protokollen, ist die Rechtsgrundlage mein berechtigtes Interesse, Schulen ein einfaches Werkzeug für die Erhebung bereitzustellen, anonyme Vergleichswerte zu bilden und die Abfrage sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO). Anfragen für einen Lesezugang verarbeite ich, um sie zu prüfen und zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO).
 
 ## Kontakt per E-Mail
 
