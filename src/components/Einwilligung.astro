@@ -133,9 +133,10 @@
 <style>
 	section {
 		position: fixed;
-		z-index: calc(var(--sl-z-index-navbar) + 1);
+		/* Unter Kopfzeile und Handymenü, damit das offene Menü ganz erreichbar bleibt */
+		z-index: var(--sl-z-index-toc);
 		inset: auto 1rem 1rem;
-		max-height: calc(100vh - 2rem);
+		max-height: calc(100vh - var(--sl-nav-height) - var(--sl-mobile-toc-height) - 2rem);
 		overflow-y: auto;
 		padding: 1rem 1.25rem 1.25rem;
 		border: 1px solid var(--sl-color-gray-4);
@@ -150,7 +151,7 @@
 		/* Rechts unten, damit die Seitenleiste frei bleibt */
 		section {
 			left: auto;
-			width: 32rem;
+			width: 30rem;
 		}
 	}
 	/* Solange der Hinweis offen ist, bleiben Impressum und Datenschutz am Seitenende erreichbar */
