@@ -41,6 +41,8 @@ jobs:
     steps:
       - name: Code holen
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # ganzer Verlauf, daraus liest der Upload, wann sich Bilder zuletzt geändert haben
 
       - name: Node.js einrichten
         uses: actions/setup-node@v4
@@ -121,12 +123,40 @@ jobs:
           case "$FTP_ORDNER" in
             ""|"/"|"."|"./") echo "FTP_ORDNER ist leer oder '/'. Abbruch."; exit 1 ;;
           esac
+          # Reihenfolge, damit während des Uploads keine Seite auf eine fehlende Datei verweist:
+          #   1. Stile, Skripte, Suchindex, Bilder und Schriften dazulegen
+          #   2. Seiten austauschen, danach das Verzeichnis der Suche
+          #   3. erst jetzt in den Ordnern aus Schritt 1 löschen, was nicht mehr gebraucht wird
+          # fail-exit: Nach einem Fehler bricht lftp ab, statt mit dem nächsten Befehl weiterzumachen und zu löschen.
+          # overwrite und use-temp-file: Jede Datei wird fertig hochgeladen und dann umbenannt. Sonst löscht lftp sie
+          # zuerst, und sie fehlt, bis sie neu übertragen ist.
+          ziel="${FTP_ORDNER%/}"
+          spiegeln="mirror --reverse --verbose=1 --parallel=4 --exclude-glob .git*"
+          dazulegen=""; ausser=""; aufraeumen=""
+          for ordner in _astro pagefind medien fonts; do
+            dazulegen+="$spiegeln --exclude-glob pagefind-entry.json dist/$ordner/ $ziel/$ordner; "
+            ausser+="--exclude ^$ordner/ "
+            aufraeumen+="$spiegeln --delete dist/$ordner/ $ziel/$ordner; "
+          done
+          # Nach dem Build tragen alle Dateien das Datum von heute, lftp würde deshalb jedes Mal alle übertragen. Mit ihrem
+          # wirklichen Alter überspringt es die unveränderten: Dateien mit Prüfsumme im Namen ändern sich nie (festes
+          # Datum), bei Bildern und Schriften zählt die letzte Änderung in Git.
+          find dist \( -path 'dist/_astro/*' -o -name '*.pf_*' \) -exec touch -d 2020-01-01 {} +
+          git ls-files -z public/medien public/fonts | while IFS= read -r -d '' datei; do
+            touch -c -d "@$(git log -1 --format=%ct -- "$datei")" "dist/${datei#public/}"
+          done
           lftp -u "$FTP_BENUTZER","$FTP_PASSWORT" "$FTP_SERVER" -e "
+            set cmd:fail-exit yes;
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate yes;
             set net:max-retries 3;
-            mirror --reverse --delete --verbose=1 --parallel=4 --exclude-glob .git* --exclude ^\.well-known/ dist/ $FTP_ORDNER;
+            set mirror:overwrite yes;
+            set xfer:use-temp-file yes;
+            $dazulegen
+            $spiegeln --delete $ausser --exclude ^\.well-known/ dist/ $ziel;
+            put -O $ziel/pagefind dist/pagefind/pagefind-entry.json;
+            $aufraeumen
             bye
           "
           echo "Veröffentlicht: $ZIEL → $FTP_ORDNER"

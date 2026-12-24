@@ -1,6 +1,6 @@
 # Veröffentlichung schulwegplan.de
 
-Stand: 09.12.2026
+Stand: 24.12.2026
 
 Die Website wird auf GitHub gebaut und per verschlüsseltem FTP auf den All-Inkl-Webspace geladen.
 Es gibt zwei Ziele:
@@ -11,6 +11,8 @@ Es gibt zwei Ziele:
 | **Live** | `schulwegplan.de` | nur von Hand: GitHub → Actions → „Website veröffentlichen“ → Ziel `live` | erlaubt |
 
 Der Ablauf steht in `.github/workflows/veroeffentlichen.yml`: Daten aus Supabase holen → Astro bauen → Suche (Pagefind) → prüfen → Upload mit `lftp mirror`.
+
+Damit die Website während des Uploads vollständig bleibt, ist die Reihenfolge fest: zuerst Stile, Skripte, Suchindex, Bilder und Schriften, dann die Seiten. Gelöscht wird erst danach, was die neuen Seiten nicht mehr brauchen. Bilder und Schriften, die sich nicht geändert haben, werden übersprungen.
 
 ---
 
@@ -88,6 +90,7 @@ Nach 5 bis 10 Minuten ist die Seite unter `https://neu.schulwegplan.de` erreichb
 - **Texte ändern:** Datei in `src/content/docs/` bearbeiten (mit Claude Code), committen und pushen → die Vorschau aktualisiert sich automatisch.
 - **Bausteine oder Atlas in Supabase geändert:** Actions → „Website veröffentlichen“ → Run workflow. Das ist der „Neu bauen“-Knopf.
 - **Live schalten:** Run workflow mit Ziel `live`. Empfehlung: In GitHub unter Settings → Environments → `live` eine Freigabe („Required reviewers“) einstellen, dann muss jeder Live-Lauf bestätigt werden.
+- **Ein Lauf ist beim Hochladen gescheitert (rotes Kreuz):** Die Website funktioniert weiter, nur können einzelne Seiten schon neu und andere noch alt sein. Den Lauf mit „Run workflow“ neu starten, dann ist alles auf demselben Stand.
 - **Es startet kein Lauf, oder er bleibt auf „Queued“ stehen:** auf [githubstatus.com](https://www.githubstatus.com/history) nachsehen, ob GitHub Actions gestört ist. Nach der Störung den Lauf mit „Run workflow“ neu starten. So war es am 07.12.2026. Der hängen gebliebene Eintrag von damals ist harmlos.
 
 ## Live-Gang (Phase 8)
