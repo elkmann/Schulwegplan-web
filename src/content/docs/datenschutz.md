@@ -6,14 +6,14 @@ reihenfolge: 91
 parent: "startseite"
 zugang: offen
 tags: []
-aktualisiert: 2026-12-22
+aktualisiert: 2026-12-24
 quelle:
   notionId: "2c771820f86181ddae7fee68c472e1b7"
 ---
 
 ## Kurz gesagt
 
-schulwegplan.de setzt **keine Cookies**, nutzt **kein Tracking und keine Analysedienste** und lädt **keine Inhalte von fremden Servern** nach. Schriften und Bilder liegen auf demselben Server wie die Website. Verarbeitet werden nur die Daten, die technisch nötig sind, um dir die Seiten auszuliefern.
+Ohne deine Zustimmung setzt schulwegplan.de **keine Cookies**, nutzt **kein Tracking** und lädt **keine Inhalte von fremden Servern** nach. Nur wenn du zustimmst, misst [Google Analytics](#google-analytics), welche Seiten gelesen werden. Schriften und Bilder liegen auf demselben Server wie die Website. Sonst werden nur die Daten verarbeitet, die technisch nötig sind, um dir die Seiten auszuliefern.
 
 Eine Ausnahme ist die [Schulweg-Abfrage](#schulweg-abfrage) unter modalsplit.schulwegplan.de: Sie speichert die Zahlen, die Schulen eintragen, in einer Datenbank bei Supabase in Frankfurt am Main.
 
@@ -43,7 +43,56 @@ Die Verbindung ist per TLS (https) verschlüsselt.
 
 ## Cookies und Speicher im Browser
 
-Es werden keine Cookies gesetzt. Wenn du über den Schalter in der Kopfzeile zwischen hellem und dunklem Modus wechselst, merkt sich dein Browser diese Einstellung lokal (Local Storage). Sie wird nicht an den Server übertragen und du kannst sie jederzeit über die Browsereinstellungen löschen. Die Filter im Bausteine-Katalog stehen nur in der Adresszeile (URL) und werden nirgends gespeichert.
+Ohne deine Zustimmung werden keine Cookies gesetzt. Wenn du zustimmst, setzt [Google Analytics](#google-analytics) zwei Cookies.
+
+Dein Browser merkt sich außerdem lokal (Local Storage und Session Storage):
+
+- ob du Google Analytics zugestimmt oder es abgelehnt hast (Eintrag „ga-consent“),
+- ob du über den Schalter in der Kopfzeile den hellen oder den dunklen Modus gewählt hast,
+- welche Bereiche der Seitenleiste aufgeklappt sind und wie weit sie gescrollt ist, bis du den Tab schließt.
+
+Diese Angaben sorgen nur dafür, dass die Website deine Auswahl beachtet (§ 25 Abs. 2 Nr. 2 TDDDG). Sie enthalten keine Kennung und werden nicht an den Server übertragen. Du kannst sie jederzeit über die Browsereinstellungen löschen. Die Filter im Bausteine-Katalog stehen nur in der Adresszeile (URL) und werden nirgends gespeichert.
+
+## Google Analytics
+
+Wenn du zustimmst, nutze ich Google Analytics. So sehe ich, welche Seiten gelesen werden und welche Inhalte helfen. Ohne deine Zustimmung wird nichts von Google geladen, und du kannst die Website trotzdem vollständig nutzen.
+
+Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
+
+### Was verarbeitet wird
+
+- welche Seiten du wann aufrufst, wie lange du bleibst und ob du bis zum Ende scrollst,
+- welche Links zu anderen Websites du anklickst und welche Dateien du herunterlädst,
+- ob du die Suche oder die Filter im Bausteine-Katalog benutzt, aber nicht, was du dort eingibst oder auswählst,
+- von welcher Website du kommst (Referrer),
+- Gerätetyp, Betriebssystem, Browser, Bildschirmgröße und Sprache,
+- dein ungefährer Standort (Stadt), abgeleitet aus der IP-Adresse,
+- eine zufällige Kennung aus den Cookies, an der Google Analytics deinen Browser wiedererkennt.
+
+Die IP-Adresse nutzt Google bei Besuchen aus der EU nach eigenen Angaben nur, um den ungefähren Standort zu bestimmen. Danach wird sie gelöscht. Google-Signale und personalisierte Werbung sind abgeschaltet.
+
+### Cookies
+
+| Cookie | Wofür | Dauer |
+| --- | --- | --- |
+| `_ga` | unterscheidet Besucher:innen anhand einer zufälligen Kennung | bis zu 2 Jahre |
+| `_ga_3XRW4EZE6E` | merkt sich den Stand deines Besuchs | bis zu 2 Jahre |
+
+Die Dauer beginnt bei jedem Besuch neu. Die Cookies gelten nur für schulwegplan.de, nicht für die Schulweg-Abfrage. Google liest sie aus, wenn du eine Seite aufrufst.
+
+### Speicherdauer
+
+Google löscht die Daten, die mit den Cookies verknüpft sind, automatisch: spätestens, wenn dein letzter Besuch 14 Monate zurückliegt, beim nächsten monatlichen Löschlauf. Zusammengefasste Berichte ohne diese Kennung bleiben erhalten.
+
+### Übermittlung in die USA
+
+Google erfasst die Daten bei Besuchen aus der EU zuerst auf Servern in der EU und verarbeitet sie dann auch in den USA. Grundlage dafür ist der Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework vom 10. Juli 2023. Google ist nach diesem Rahmen zertifiziert. Mit Google besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO, der auch die Standardvertragsklauseln der EU-Kommission vorsieht.
+
+### Rechtsgrundlage und Widerruf
+
+Rechtsgrundlage ist deine Einwilligung: für die Cookies nach § 25 Abs. 1 TDDDG, für die Verarbeitung der Daten nach Art. 6 Abs. 1 lit. a DSGVO. Du kannst sie jederzeit widerrufen. Klicke dazu am Seitenende auf „Cookie-Einstellungen“ und dann auf „Ablehnen“. Die Cookies werden dann gelöscht und Google Analytics wird nicht mehr geladen. Der Widerruf gilt für die Zukunft, die Verarbeitung bis dahin bleibt rechtmäßig.
+
+Mehr dazu erklärt Google auf der Seite [Wie wir Daten von Websites oder Apps verwenden, auf bzw. in denen unsere Dienste genutzt werden](https://policies.google.com/technologies/partner-sites?hl=de) und in der [Datenschutzerklärung von Google](https://policies.google.com/privacy?hl=de).
 
 ## Suche
 
@@ -121,7 +170,8 @@ Du hast das Recht auf
 - Berichtigung (Art. 16 DSGVO) und Löschung (Art. 17 DSGVO),
 - Einschränkung der Verarbeitung (Art. 18 DSGVO),
 - Datenübertragbarkeit (Art. 20 DSGVO),
-- Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen (Art. 21 DSGVO).
+- Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen (Art. 21 DSGVO),
+- Widerruf einer Einwilligung, jederzeit und mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).
 
 Eine formlose E-Mail an [info@elkmann.ruhr](mailto:info@elkmann.ruhr) genügt. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf.
 

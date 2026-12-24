@@ -1,0 +1,195 @@
+---
+/**
+ * Einwilligung in Google Analytics: Hinweis beim ersten Besuch, später erreichbar über „Cookie-Einstellungen“ in der Fußzeile.
+ * Von Google wird erst nach der Zustimmung etwas geladen. Wer hier etwas ändert, passt auch /datenschutz/#google-analytics an.
+ */
+---
+
+<template id="ga-vorlage">
+	<section id="ga-banner" aria-label="Cookie-Einstellungen" tabindex="-1">
+		<p>
+			Dürfen wir mit Google Analytics messen, welche Seiten helfen? Dabei werden Cookies gesetzt. Google verarbeitet die
+			Daten auch in den USA. Du kannst deine Wahl jederzeit am Seitenende unter „Cookie-Einstellungen“ ändern.{' '}
+			<a href="/datenschutz/#google-analytics">Datenschutz</a>
+		</p>
+		<div class="knoepfe">
+			<button type="button" data-wahl="yes">Zustimmen</button>
+			<button type="button" data-wahl="no">Ablehnen</button>
+		</div>
+	</section>
+</template>
+
+<script>
+	const KENNUNG = 'G-3XRW4EZE6E';
+	const SPEICHER = 'ga-consent';
+
+	const vorlage = document.getElementById('ga-vorlage') as HTMLTemplateElement;
+	const eintrag = document.getElementById('cookie-einstellungen')!;
+	const einstellungen = eintrag.querySelector('button')!;
+	const fenster = window as unknown as Record<string, unknown> & { dataLayer?: unknown[] };
+	/** Entscheidung, mit der diese Seite arbeitet: 'yes', 'no' oder null (noch nicht gefragt) */
+	let stand = gemerkt();
+	let aktiv = false;
+	let ausFusszeile = false;
+
+	function gemerkt() {
+		try {
+			return localStorage.getItem(SPEICHER);
+		} catch {
+			return null;
+		}
+	}
+
+	function merken(wahl: string) {
+		try {
+			localStorage.setItem(SPEICHER, wahl);
+		} catch {
+			// Speicher gesperrt: Die Frage kommt auf der nächsten Seite wieder
+		}
+	}
+
+	function laden() {
+		aktiv = true;
+		const daten = (fenster.dataLayer ??= []);
+		// Google erwartet hier das arguments-Objekt, kein Array
+		function gtag(..._: unknown[]) {
+			daten.push(arguments);
+		}
+		// Einstellungen wirken nur mit „set“ und nur vor „js“, in „config“ übergeht Google sie (gemessen am 24.12.2026)
+		gtag('set', {
+			cookie_domain: 'none', // Cookies nur für diese Website, nicht für die Schulweg-Abfrage (modalsplit.schulwegplan.de)
+			allow_google_signals: false,
+			allow_ad_personalization_signals: false,
+		});
+		gtag('js', new Date());
+		gtag('config', KENNUNG);
+		const skript = document.createElement('script');
+		skript.async = true;
+		skript.src = `https://www.googletagmanager.com/gtag/js?id=${KENNUNG}`;
+		document.head.append(skript);
+	}
+
+	function cookiesLoeschen() {
+		for (const name of document.cookie.split(';').map((c) => c.split('=')[0].trim())) {
+			if (!name.startsWith('_ga')) continue;
+			for (const domain of ['', ';domain=.schulwegplan.de']) document.cookie = `${name}=;max-age=0;path=/${domain}`;
+		}
+	}
+
+	/** Erst abschalten, sonst sendet Google beim Neuladen noch einmal und setzt die Cookies wieder */
+	function neuLaden() {
+		fenster[`ga-disable-${KENNUNG}`] = true;
+		location.reload();
+	}
+
+	function waehlen(wahl: string) {
+		merken(wahl);
+		stand = gemerkt();
+		if (wahl === 'yes') {
+			if (!aktiv) laden();
+			return;
+		}
+		cookiesLoeschen();
+		if (aktiv) neuLaden();
+	}
+
+	function zeigen() {
+		const banner = vorlage.content.querySelector('section')!.cloneNode(true) as HTMLElement;
+		banner.querySelectorAll('button').forEach((knopf) =>
+			knopf.addEventListener('click', () => {
+				banner.remove();
+				if (ausFusszeile) einstellungen.focus();
+				ausFusszeile = false;
+				waehlen(knopf.dataset.wahl!);
+			}),
+		);
+		// Gleich hinter „Zum Inhalt springen“, damit der Hinweis mit Tastatur und Screenreader früh kommt
+		const sprunglink = document.querySelector('body > .sl-skip-link');
+		if (sprunglink) sprunglink.after(banner);
+		else document.body.prepend(banner);
+	}
+
+	// Der Knopf in der Fußzeile erscheint nur mit JavaScript, sonst hätte er keine Wirkung
+	eintrag.hidden = false;
+	einstellungen.addEventListener('click', () => {
+		if (!document.getElementById('ga-banner')) zeigen();
+		ausFusszeile = true;
+		document.getElementById('ga-banner')!.focus({ preventScroll: true });
+	});
+
+	// Die letzte Wahl gilt sofort überall: in anderen Tabs und auf Seiten, die „Zurück“ unverändert aus dem Speicher holt
+	const abgleichen = () => {
+		if (gemerkt() !== stand) neuLaden();
+	};
+	addEventListener('storage', abgleichen);
+	addEventListener('pageshow', abgleichen);
+
+	// Erst laden, wenn alle Skripte der Seite gelaufen sind: Der Katalog nimmt vorher die Auswahl aus alten Adressen (?q=…)
+	if (stand === 'yes') addEventListener('DOMContentLoaded', laden);
+	else cookiesLoeschen();
+	if (!stand) zeigen();
+</script>
+
+<style>
+	section {
+		position: fixed;
+		z-index: calc(var(--sl-z-index-navbar) + 1);
+		inset: auto 1rem 1rem;
+		max-height: calc(100vh - 2rem);
+		overflow-y: auto;
+		padding: 1rem 1.25rem 1.25rem;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: var(--swn-radius);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		box-shadow: var(--swn-schatten);
+		font-size: var(--sl-text-sm);
+		line-height: 1.6;
+	}
+	@media (min-width: 36rem) {
+		/* Rechts unten, damit die Seitenleiste frei bleibt */
+		section {
+			left: auto;
+			width: 32rem;
+		}
+	}
+	/* Solange der Hinweis offen ist, bleiben Impressum und Datenschutz am Seitenende erreichbar */
+	:global(body:has(> #ga-banner)) {
+		padding-bottom: 20rem;
+	}
+	/* … und mit der Tastatur angesteuerte Links rutschen nicht hinter den Hinweis */
+	:global(html:has(#ga-banner)) {
+		scroll-padding-bottom: 16rem;
+	}
+	p {
+		margin: 0 0 1rem;
+	}
+	a {
+		color: var(--sl-color-text-accent);
+	}
+	.knoepfe {
+		display: flex;
+		gap: 0.75rem;
+	}
+	/* Beide Knöpfe sehen gleich aus: Ablehnen muss genauso leicht sein wie Zustimmen */
+	button {
+		flex: 1;
+		min-height: 2.75rem;
+		padding: 0.5rem 1rem;
+		border: 1px solid var(--sl-color-white);
+		border-radius: 999px;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-white);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	button:hover {
+		background: var(--sl-color-gray-6);
+	}
+	@media print {
+		section {
+			display: none;
+		}
+	}
+</style>

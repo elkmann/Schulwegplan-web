@@ -144,7 +144,7 @@ alter table unterricht_aktionen add column zugang text not null default 'offen'
 ### 4.5 Datenschutz
 
 - Mit Konten werden E-Mail-Adressen gespeichert. Supabase-Region Frankfurt, AV-Verträge mit Supabase und Stripe abschließen, Datenschutzerklärung ergänzen.
-- Nur nötige Daten: E-Mail, Organisation, Rolle. Kein Tracking, Sitzung über Supabase Auth (technisch notwendig, kein Cookie-Banner nötig, wenn sonst nichts gesetzt wird; im Rahmen der Datenschutzerklärung prüfen).
+- Nur nötige Daten: E-Mail, Organisation, Rolle. Kein Tracking, Sitzung über Supabase Auth (technisch notwendig, braucht keine Einwilligung; im Rahmen der Datenschutzerklärung prüfen). Den Cookie-Hinweis gibt es seit 24.12.2026 nur wegen Google Analytics.
 - Konto selbst löschbar unter `/konto/`.
 
 > **Offene Entscheidung 2:** Was genau ist Basic, was Pro? Vorschlag: offen = Grundlagen + Vorschau aller Bausteine; Basic = vollständige Bausteine aus öffentlich verfügbaren Quellen + Jahresplan; Pro = eigene Büro-Inhalte, Vorlagen, Toolbox-Module, COM-B-Analysen. Dazu: Preise je Stufe und Organisationstyp.
@@ -220,7 +220,7 @@ Jede Phase endet mit einem lauffähigen Stand und einem Commit.
   `/mobilitatvomkindherdenken/ → /grundlagen/mobilitaet-vom-kind-her-denken/`,
   `/konzept-schulischen-mobilitatsmanagements/management/ → /kommunen/konzept/management/`,
   `/datenschutzerklarung/ → /datenschutz/`, `/uebermich/ → /ueber-mich/` (vollständige Liste aus dem Export-Bericht).
-- Datenschutz: keine Cookies, kein Tracking; falls Statistik gewünscht, selbst gehostetes Plausible/Umami oder All-Inkl-Logauswertung.
+- Datenschutz: ohne Zustimmung keine Cookies und kein Tracking. Statistik mit Google Analytics nach Einwilligung (entschieden am 24.12.2026, `src/components/Einwilligung.astro`).
 
 ### Phase 7 – Veröffentlichung
 - GitHub-Repo (privat) + GitHub Action: `supabase-export` → `astro build` → `pagefind` → Upload per `lftp mirror` auf All-Inkl (Zugangsdaten als Secrets).

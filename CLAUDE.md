@@ -67,8 +67,10 @@ Technische Hinweise zu Astro stehen in `AGENTS.md`.
 
 ## Datenschutz und Sicherheit
 
-- **Im Browser werden keine Daten gespeichert, außer dem Filterzustand** (in der URL, notfalls in `localStorage`). Ausnahme ab Phase 4: die Supabase-Auth-Sitzung.
-- Kein Tracking, keine Cookies von Dritten, keine externen Skripte.
+- **Im Browser werden keine Daten gespeichert, außer dem Filterzustand** (in der URL hinter „#“) und der Entscheidung zu Google Analytics (`ga-consent` in `localStorage`). Ausnahme ab Phase 4: die Supabase-Auth-Sitzung.
+- **Google Analytics nur nach Zustimmung** (von Carsten am 24.12.2026 entschieden). Hinweis, Laden und Widerruf stehen in `src/components/Einwilligung.astro`. Vor der Zustimmung wird nichts von Google geladen.
+- **Suchbegriffe und Filter dürfen nicht bei Google landen:** Eingaben gehören nie in den Teil der Adresse hinter „?“, und Formulare brauchen ein festes `action` (sonst meldet Google die aktuelle Adresse als Ziel mit). Nach Änderungen an Formularen oder Adressen nachmessen und mit `/datenschutz/#google-analytics` abgleichen.
+- Sonst kein Tracking, keine Cookies von Dritten, keine externen Skripte.
 - Der Supabase-Service-Key wird nur lokal (`.env`, nicht im Git) oder als GitHub-Secret verwendet und landet nie im Frontend.
 - Geschützte Inhalte (`zugang: basic|pro`) dürfen ab Phase 4 nicht im ausgelieferten HTML stehen.
 

@@ -42,7 +42,8 @@ const gibtGeschuetzte = bausteine.some((b) => b.zugang !== 'offen');
 	</div>
 
 	<div class="katalog not-content">
-		<form class="filter" id="filter" aria-label="Bausteine filtern" role="search">
+		{/* Ohne action nimmt der Browser die aktuelle Adresse samt Auswahl, und Google Analytics meldet sie als Ziel des Formulars */}
+		<form class="filter" id="filter" action="/bausteine/" aria-label="Bausteine filtern" role="search">
 			<label class="suche">
 				<span>Suchen</span>
 				<input type="search" name="q" placeholder="z. B. Roller, Bus, Eltern" autocomplete="off" />
@@ -112,9 +113,9 @@ const gibtGeschuetzte = bausteine.some((b) => b.zugang !== 'offen');
 	const sortFeld = document.querySelector<HTMLSelectElement>('select[name="sort"]')!;
 	const listen = ['stufe', 'feld', 'wer', 'aufwand', 'dauer'] as const;
 
-	/** URL → Formular */
+	/** URL → Formular. Die Auswahl steht hinter „#“, so erfahren weder der Server noch Google Analytics davon. */
 	function ausUrl() {
-		const p = new URLSearchParams(location.search);
+		const p = new URLSearchParams(location.hash.includes('=') ? location.hash.slice(1) : location.search);
 		form.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach((cb) => {
 			cb.checked = (p.get(cb.name) ?? '').split(',').includes(cb.value);
 		});
@@ -165,8 +166,8 @@ const gibtGeschuetzte = bausteine.some((b) => b.zugang !== 'offen');
 			if (q) p.set('q', q);
 			if (frei) p.set('frei', '1');
 			if (sort) p.set('sort', sort);
-			const neu = p.toString() ? `?${p}` : location.pathname;
-			history.replaceState(null, '', neu);
+			const neu = p.toString();
+			history.replaceState(null, '', location.pathname + (neu ? `#${neu}` : ''));
 		}
 	}
 
@@ -178,7 +179,15 @@ const gibtGeschuetzte = bausteine.some((b) => b.zugang !== 'offen');
 	breit.addEventListener('change', passeAn);
 
 	ausUrl();
-	anwenden(false);
+	// Links im früheren Format (?stufe=…) gleich umschreiben
+	const bisher = new URLSearchParams(location.search);
+	anwenden([...listen, 'q', 'frei', 'sort'].some((name) => bisher.has(name)));
+	// Neuer Filter-Link, während der Katalog schon offen ist
+	addEventListener('hashchange', () => {
+		if (!location.hash.includes('=')) return;
+		ausUrl();
+		anwenden(false);
+	});
 	form.addEventListener('input', () => anwenden());
 	form.addEventListener('change', () => anwenden());
 	form.addEventListener('submit', (e) => e.preventDefault());

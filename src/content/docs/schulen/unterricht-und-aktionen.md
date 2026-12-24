@@ -20,8 +20,8 @@ quelle:
 
 Schnelle Einstiege:
 
-- [Wenig Aufwand für Klasse 1–2](/bausteine/?stufe=1-2&aufwand=1)
-- [Bausteine für die Elternarbeit](/bausteine/?feld=Elternarbeit)
-- [Bausteine für Klasse 3–4 rund um Verkehrssicherheit](/bausteine/?stufe=3-4&feld=Verkehrssicherheit)
+- [Wenig Aufwand für Klasse 1–2](/bausteine/#stufe=1-2&aufwand=1)
+- [Bausteine für die Elternarbeit](/bausteine/#feld=Elternarbeit)
+- [Bausteine für Klasse 3–4 rund um Verkehrssicherheit](/bausteine/#stufe=3-4&feld=Verkehrssicherheit)
 
 Wenige Aktionen, die im Alltag wirken, bringen mehr als viele einzelne Projekte. Plane sie im Schulteam und halte sie im Schulweg-Kompass fest.

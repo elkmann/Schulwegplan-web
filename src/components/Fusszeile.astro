@@ -1,10 +1,11 @@
 ---
 /**
- * Fußzeile: Zurück/Weiter (Starlight) und rechtliche Links.
+ * Fußzeile: Zurück/Weiter (Starlight), rechtliche Links und Cookie-Einstellungen.
  * Ersetzt Starlights Footer.
  */
 import Pagination from 'virtual:starlight/components/Pagination';
 import { fusszeilenLinks } from '../navigation';
+import Einwilligung from './Einwilligung.astro';
 
 const jahr = new Date().getFullYear();
 ---
@@ -18,9 +19,11 @@ const jahr = new Date().getFullYear();
 				{fusszeilenLinks.map((l) => (
 					<li><a href={l.href}>{l.label}</a></li>
 				))}
+				<li id="cookie-einstellungen" hidden><button type="button">Cookie-Einstellungen</button></li>
 			</ul>
 		</nav>
 	</div>
+	<Einwilligung />
 </footer>
 
 <script>
@@ -74,11 +77,20 @@ const jahr = new Date().getFullYear();
 		margin: 0;
 		padding: 0;
 	}
-	a {
+	a,
+	button {
 		color: var(--sl-color-gray-2);
 		text-decoration: none;
 	}
-	a:hover {
+	button {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		cursor: pointer;
+	}
+	a:hover,
+	button:hover {
 		color: var(--sl-color-white);
 		text-decoration: underline;
 	}
